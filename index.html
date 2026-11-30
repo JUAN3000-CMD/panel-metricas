@@ -2109,12 +2109,12 @@
             try {
                 const parsed = JSON.parse(e.target.result);
                 if (!parsed.integridadSHA256) { alert('⛔ Error de seguridad: El archivo JSON no está firmado por el sistema.'); event.target.value = ''; return; }
-                const firmaCalc = await generarFirmaIntegridad({ modulos: parsed.modulos || [], notasCurso: parsed.notasCurso || {}, umbralObjetivo: Number(parsed.umbralObjetivo) || 7.00, metaModulosRequeridos: parsed.metaModulosRequeridos ?? null, eventosCalendario: parsed.eventosCalendario || [] });
+                const firmaCalc = await generarFirmaIntegridad({ modulos: parsed.modulos || [], notasCurso: parsed.notasCurso || {}, umbralObjetivo: (Number.isFinite(Number(parsed.umbralObjetivo)) ? Number(parsed.umbralObjetivo) : 7.00), metaModulosRequeridos: parsed.metaModulosRequeridos ?? null, eventosCalendario: parsed.eventosCalendario || [] });
                 if (firmaCalc !== parsed.integridadSHA256) { alert('⛔ Alerta de seguridad: La firma digital del archivo no coincide.'); event.target.value = ''; return; }
 
                 modulos = sanearModulos(parsed.modulos || []);
                 notasCurso = sanearNotas(parsed.notasCurso || {}, modulos);
-                umbralObjetivo = Number(parsed.umbralObjetivo) || 7.00;
+                umbralObjetivo = (Number.isFinite(Number(parsed.umbralObjetivo)) ? Number(parsed.umbralObjetivo) : 7.00);
                 metaModulosRequeridos = parsed.metaModulosRequeridos ?? null;
                 eventosCalendario = parsed.eventosCalendario || [];
                 if (parsed.ponderacionesPorcentaje && typeof parsed.ponderacionesPorcentaje === 'object') ponderacionesPorcentaje = parsed.ponderacionesPorcentaje;
