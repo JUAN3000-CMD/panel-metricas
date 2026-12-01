@@ -329,8 +329,19 @@
             .input-note, .select-weight, .input-text, .assistant-input { font-size: 16px; }
             .btn-plus { width: 38px; height: 38px; }
             .mobile-bottom-nav { display: flex; }
-            .assistant-fab { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); right: 14px; width: 52px; height: 52px; }
-            .assistant-window { bottom: calc(128px + env(safe-area-inset-bottom, 0px)); right: 12px; width: calc(100vw - 24px); max-width: none; height: 64vh; }
+            .assistant-fab { display: none !important; }
+            .assistant-window {
+                display: flex !important;
+                position: static !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: 520px !important;
+                max-height: 72vh !important;
+                border-radius: 14px !important;
+                box-shadow: var(--shadow-sm) !important;
+                margin-bottom: 14px !important;
+            }
+            .assistant-close { display: none !important; }
             .app-footer { flex-direction: column; align-items: flex-start; padding: 14px; gap: 10px; }
             .footer-meta { width: 100%; justify-content: space-between; }
         }
@@ -522,6 +533,33 @@
             </table>
         </div>
     </div>
+
+    <section id="seccion-asistente-ia" class="assistant-section-wrapper">
+        <div class="assistant-window" id="assistantWindow">
+            <div class="assistant-header">
+                <div class="assistant-title" id="assistantTitle">🧠 Asistente Pro NLP</div>
+                <div class="assistant-header-actions">
+                    <button class="assistant-help-btn" onclick="mostrarAyudaAsistente()" title="Ver Guía y Memoria">?</button>
+                    <button class="assistant-close" onclick="alternarAsistente()" title="Cerrar">×</button>
+                </div>
+            </div>
+            <div class="assistant-messages" id="assistantMessages"></div>
+            <div class="assistant-suggestions">
+                <div class="suggestion-chip" onclick="enviarSugerencia('resumen')">📊 Resumen</div>
+                <div class="suggestion-chip" onclick="enviarSugerencia('agenda')">📅 Entregas</div>
+                <div class="suggestion-chip" onclick="enviarSugerencia('consejo')">🎯 Consejo</div>
+                <div class="suggestion-chip" onclick="enviarSugerencia('memoria')">🧠 Memoria</div>
+                <div class="suggestion-chip" onclick="enviarSugerencia('temporizador')">⏱️ Pomodoro</div>
+                <div class="suggestion-chip" onclick="enviarSugerencia('chiste')">😂 Chiste</div>
+            </div>
+            <div id="attachedTopicBanner" style="display:none;"></div>
+            <div class="assistant-input-area">
+                <button class="assistant-attach-btn" onclick="abrirModalAdjuntarTema()" title="Adjuntar tema de asignatura para resumir">📎</button>
+                <input type="text" id="assistantInput" class="assistant-input" placeholder="Ej: cuánto necesito en redes, recuerda que..." onkeydown="if(event.key==='Enter') enviarMensajeAsistente()">
+                <button class="assistant-send" onclick="enviarMensajeAsistente()">➤</button>
+            </div>
+        </div>
+    </section>
 
     <footer class="app-footer">
         <div class="footer-brand">
@@ -723,35 +761,11 @@
     <button type="button" class="mobile-nav-item" onclick="navegarSeccionMovil('.daily-grid', this)"><span class="nav-ico">🎯</span><span>Hoy</span></button>
     <button type="button" class="mobile-nav-item" onclick="navegarSeccionMovil('.calendar-section', this)"><span class="nav-ico">📅</span><span>Agenda</span></button>
     <button type="button" class="mobile-nav-item" onclick="navegarSeccionMovil('.table-container', this)"><span class="nav-ico">📚</span><span>Notas</span></button>
-    <button type="button" class="mobile-nav-item" onclick="alternarAsistente()"><span class="nav-ico">🧠</span><span>IA Local</span></button>
+    <button type="button" class="mobile-nav-item" onclick="navegarSeccionMovil('#seccion-asistente-ia', this)"><span class="nav-ico">🧠</span><span>IA Local</span></button>
 </nav>
 
-<!-- ASISTENTE FLOTANTE -->
+<!-- BOTÓN FLOTANTE ASISTENTE (SOLO ESCRITORIO) -->
 <button class="assistant-fab" id="assistantFab" onclick="alternarAsistente()" title="Abrir Asistente IA Local">💬</button>
-<div class="assistant-window" id="assistantWindow">
-    <div class="assistant-header">
-        <div class="assistant-title" id="assistantTitle">🧠 Asistente Pro NLP</div>
-        <div class="assistant-header-actions">
-            <button class="assistant-help-btn" onclick="mostrarAyudaAsistente()" title="Ver Guía y Memoria">?</button>
-            <button class="assistant-close" onclick="alternarAsistente()" title="Cerrar">×</button>
-        </div>
-    </div>
-    <div class="assistant-messages" id="assistantMessages"></div>
-    <div class="assistant-suggestions">
-        <div class="suggestion-chip" onclick="enviarSugerencia('resumen')">📊 Resumen</div>
-        <div class="suggestion-chip" onclick="enviarSugerencia('agenda')">📅 Entregas</div>
-        <div class="suggestion-chip" onclick="enviarSugerencia('consejo')">🎯 Consejo</div>
-        <div class="suggestion-chip" onclick="enviarSugerencia('memoria')">🧠 Memoria</div>
-        <div class="suggestion-chip" onclick="enviarSugerencia('temporizador')">⏱️ Pomodoro</div>
-        <div class="suggestion-chip" onclick="enviarSugerencia('chiste')">😂 Chiste</div>
-    </div>
-    <div id="attachedTopicBanner" style="display:none;"></div>
-    <div class="assistant-input-area">
-        <button class="assistant-attach-btn" onclick="abrirModalAdjuntarTema()" title="Adjuntar tema de asignatura para resumir">📎</button>
-        <input type="text" id="assistantInput" class="assistant-input" placeholder="Ej: cuánto necesito en redes, recuerda que..." onkeydown="if(event.key==='Enter') enviarMensajeAsistente()">
-        <button class="assistant-send" onclick="enviarMensajeAsistente()">➤</button>
-    </div>
-</div>
 
 <script>
     const APP_INFO = {
@@ -1245,7 +1259,7 @@
             document.getElementById('estado-timer-txt').innerText = modoNoMolestar ? '¡Descanso terminado! (Silenciado 🔕)' : '¡Descanso terminado! De vuelta al estudio 💪';
             agregarMensajeChat('bot', '🔔 <strong>¡Fin del descanso!</strong> Vuelve a configurar tu temporizador en modo <em>Estudio</em> cuando estés listo.');
         }
-        if (!modoNoMolestar && document.getElementById('assistantWindow').style.display !== 'flex') alternarAsistente();
+        if (!modoNoMolestar && (esVistaMovil() || document.getElementById('assistantWindow').style.display !== 'flex')) alternarAsistente();
     }
 
     const NOMBRES_MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -1838,8 +1852,16 @@
         renderizarListaModulosConfig(); guardarTodoLocal();
     }
 
+    const esVistaMovil = () => window.matchMedia('(max-width: 768px)').matches;
+
     function alternarAsistente() {
         const win = document.getElementById('assistantWindow');
+        if (esVistaMovil()) {
+            const sec = document.getElementById('seccion-asistente-ia');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('assistantInput')?.focus();
+            return;
+        }
         win.style.display = win.style.display === 'flex' ? 'none' : 'flex';
         if (win.style.display === 'flex') document.getElementById('assistantInput').focus();
     }
@@ -2085,7 +2107,7 @@
         if (!contenidoLimpio) { alert('Pega el contenido del tema o selecciona un archivo de texto antes de resumir.'); return; }
         temaAdjuntoActual = { asignatura, titulo, contenido: contenidoLimpio };
         actualizarBannerTemaAdjunto(); cerrarModalAdjuntarTema();
-        if (document.getElementById('assistantWindow').style.display !== 'flex') alternarAsistente();
+        if (esVistaMovil() || document.getElementById('assistantWindow').style.display !== 'flex') alternarAsistente();
         agregarMensajeChat('user', escaparHTML(`📎 Resumir tema${asignatura ? ` [${asignatura}]` : ''}: ${titulo || 'Apuntes adjuntos'}`));
         agregarMensajeChat('bot', formatearRespuestaResumenConDescarga(titulo || 'Tema adjunto', asignatura, analizarResumenExtractivoSeguro(contenidoLimpio, `${asignatura} ${titulo}`)));
     }
