@@ -213,6 +213,8 @@
         .assistant-help-btn:hover { border-color: var(--accent); color: var(--accent); }
         .assistant-close { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--secondary); font-weight: 700; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
         .assistant-close:hover { background: var(--danger-light); color: var(--danger); }
+        .close-label-txt { display: none; }
+        .assistant-window.fullscreen-mode .close-label-txt { display: inline; }
         .assistant-messages { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; font-size: .85rem; }
         .msg { padding: 10px 14px; border-radius: 12px; max-width: 90%; line-height: 1.45; word-break: break-word; }
         .msg.bot { background: var(--bg-body); color: var(--primary); align-self: flex-start; border: 1px solid var(--border-color); }
@@ -330,18 +332,80 @@
             .btn-plus { width: 38px; height: 38px; }
             .mobile-bottom-nav { display: flex; }
             .assistant-fab { display: none !important; }
-            .assistant-window {
+            .assistant-window.fullscreen-mode {
                 display: flex !important;
-                position: static !important;
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                bottom: 0 !important;
                 width: 100% !important;
                 max-width: 100% !important;
-                height: 520px !important;
-                max-height: 72vh !important;
-                border-radius: 14px !important;
-                box-shadow: var(--shadow-sm) !important;
-                margin-bottom: 14px !important;
+                height: 100dvh !important;
+                max-height: 100dvh !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                z-index: 1300 !important;
+                padding-top: env(safe-area-inset-top, 0px);
+                padding-bottom: env(safe-area-inset-bottom, 0px);
             }
-            .assistant-close { display: none !important; }
+            .assistant-window.fullscreen-mode .assistant-header {
+                padding: 14px 16px;
+                min-height: 58px;
+                background: var(--bg-card);
+                border-bottom: 1.5px solid var(--border-color);
+            }
+            .assistant-window.fullscreen-mode .assistant-title {
+                font-size: 1rem;
+            }
+            .assistant-window.fullscreen-mode .assistant-messages {
+                padding: 16px;
+                gap: 12px;
+                font-size: .92rem;
+            }
+            .assistant-window.fullscreen-mode .msg {
+                max-width: 88%;
+                padding: 11px 14px;
+                border-radius: 14px;
+            }
+            .assistant-window.fullscreen-mode .assistant-suggestions {
+                padding: 10px 14px;
+                gap: 8px;
+            }
+            .assistant-window.fullscreen-mode .suggestion-chip {
+                padding: 7px 12px;
+                font-size: .8rem;
+                border-radius: 999px;
+            }
+            .assistant-window.fullscreen-mode .assistant-input-area {
+                padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+                gap: 8px;
+            }
+            .assistant-window.fullscreen-mode .assistant-input {
+                min-height: 44px;
+                padding: 10px 14px;
+                border-radius: 12px;
+                font-size: 16px;
+            }
+            .assistant-window.fullscreen-mode .assistant-send,
+            .assistant-window.fullscreen-mode .assistant-attach-btn {
+                width: 44px;
+                height: 44px;
+                border-radius: 12px;
+            }
+            .assistant-window.fullscreen-mode .assistant-close {
+                display: inline-flex !important;
+                width: auto !important;
+                height: 36px !important;
+                padding: 0 12px !important;
+                font-size: .84rem !important;
+                font-weight: 800 !important;
+                gap: 5px;
+                background: var(--bg-body);
+                border: 1.5px solid var(--border-color);
+                color: var(--primary);
+            }
             .app-footer { flex-direction: column; align-items: flex-start; padding: 14px; gap: 10px; }
             .footer-meta { width: 100%; justify-content: space-between; }
         }
@@ -534,34 +598,7 @@
         </div>
     </div>
 
-    <section id="seccion-asistente-ia" class="assistant-section-wrapper">
-        <div class="assistant-window" id="assistantWindow">
-            <div class="assistant-header">
-                <div class="assistant-title" id="assistantTitle">🧠 Asistente Pro NLP</div>
-                <div class="assistant-header-actions">
-                    <button class="assistant-help-btn" onclick="mostrarAyudaAsistente()" title="Ver Guía y Memoria">?</button>
-                    <button class="assistant-close" onclick="alternarAsistente()" title="Cerrar">×</button>
-                </div>
-            </div>
-            <div class="assistant-messages" id="assistantMessages"></div>
-            <div class="assistant-suggestions">
-                <div class="suggestion-chip" onclick="enviarSugerencia('resumen')">📊 Resumen</div>
-                <div class="suggestion-chip" onclick="enviarSugerencia('agenda')">📅 Entregas</div>
-                <div class="suggestion-chip" onclick="enviarSugerencia('consejo')">🎯 Consejo</div>
-                <div class="suggestion-chip" onclick="enviarSugerencia('memoria')">🧠 Memoria</div>
-                <div class="suggestion-chip" onclick="enviarSugerencia('temporizador')">⏱️ Pomodoro</div>
-                <div class="suggestion-chip" onclick="enviarSugerencia('chiste')">😂 Chiste</div>
-            </div>
-            <div id="attachedTopicBanner" style="display:none;"></div>
-            <div class="assistant-input-area">
-                <button class="assistant-attach-btn" onclick="abrirModalAdjuntarTema()" title="Adjuntar tema de asignatura para resumir">📎</button>
-                <input type="text" id="assistantInput" class="assistant-input" placeholder="Ej: cuánto necesito en redes, recuerda que..." onkeydown="if(event.key==='Enter') enviarMensajeAsistente()">
-                <button class="assistant-send" onclick="enviarMensajeAsistente()">➤</button>
-            </div>
-        </div>
-    </section>
-
-    <footer class="app-footer">
+<footer class="app-footer">
         <div class="footer-brand">
             <span class="footer-title">📊 Panel de Control y Métricas Pro</span>
             <span class="version-pill" id="footer-version-badge">v4.4.0</span>
@@ -761,11 +798,35 @@
     <button type="button" class="mobile-nav-item" onclick="navegarSeccionMovil('.daily-grid', this)"><span class="nav-ico">🎯</span><span>Hoy</span></button>
     <button type="button" class="mobile-nav-item" onclick="navegarSeccionMovil('.calendar-section', this)"><span class="nav-ico">📅</span><span>Agenda</span></button>
     <button type="button" class="mobile-nav-item" onclick="navegarSeccionMovil('.table-container', this)"><span class="nav-ico">📚</span><span>Notas</span></button>
-    <button type="button" class="mobile-nav-item" onclick="navegarSeccionMovil('#seccion-asistente-ia', this)"><span class="nav-ico">🧠</span><span>IA Local</span></button>
+    <button type="button" class="mobile-nav-item" id="navBtnAsistenteMovil" onclick="abrirAsistentePantallaCompleta(this)"><span class="nav-ico">🧠</span><span>IA Local</span></button>
 </nav>
 
-<!-- BOTÓN FLOTANTE ASISTENTE (SOLO ESCRITORIO) -->
+<!-- ASISTENTE EN VENTANA LIMPIA A PANTALLA COMPLETA (MÓVIL) / VENTANA FLOTANTE (PC) -->
 <button class="assistant-fab" id="assistantFab" onclick="alternarAsistente()" title="Abrir Asistente IA Local">💬</button>
+<div class="assistant-window" id="assistantWindow" role="dialog" aria-modal="true" aria-label="Asistente IA Local">
+    <div class="assistant-header">
+        <div class="assistant-title" id="assistantTitle">🧠 Asistente Pro NLP</div>
+        <div class="assistant-header-actions">
+            <button class="assistant-help-btn" onclick="mostrarAyudaAsistente()" title="Ver Guía y Memoria">?</button>
+            <button class="assistant-close" onclick="cerrarAsistentePantallaCompleta()" title="Volver al panel">✕ <span class="close-label-txt">Panel</span></button>
+        </div>
+    </div>
+    <div class="assistant-messages" id="assistantMessages"></div>
+    <div class="assistant-suggestions">
+        <div class="suggestion-chip" onclick="enviarSugerencia('resumen')">📊 Resumen</div>
+        <div class="suggestion-chip" onclick="enviarSugerencia('agenda')">📅 Entregas</div>
+        <div class="suggestion-chip" onclick="enviarSugerencia('consejo')">🎯 Consejo</div>
+        <div class="suggestion-chip" onclick="enviarSugerencia('memoria')">🧠 Memoria</div>
+        <div class="suggestion-chip" onclick="enviarSugerencia('temporizador')">⏱️ Pomodoro</div>
+        <div class="suggestion-chip" onclick="enviarSugerencia('chiste')">😂 Chiste</div>
+    </div>
+    <div id="attachedTopicBanner" style="display:none;"></div>
+    <div class="assistant-input-area">
+        <button class="assistant-attach-btn" onclick="abrirModalAdjuntarTema()" title="Adjuntar tema de asignatura para resumir">📎</button>
+        <input type="text" id="assistantInput" class="assistant-input" placeholder="Ej: cuánto necesito en redes, recuerda que..." onkeydown="if(event.key==='Enter') enviarMensajeAsistente()">
+        <button class="assistant-send" onclick="enviarMensajeAsistente()">➤</button>
+    </div>
+</div>
 
 <script>
     const APP_INFO = {
@@ -1083,6 +1144,12 @@
     }
 
     function navegarSeccionMovil(selector, btnEl) {
+        const win = document.getElementById('assistantWindow');
+        if (win && win.classList.contains('fullscreen-mode')) {
+            win.classList.remove('fullscreen-mode');
+            win.style.display = 'none';
+            document.body.style.overflow = '';
+        }
         document.querySelectorAll('.mobile-nav-item').forEach(b => b.classList.remove('active'));
         if (btnEl) btnEl.classList.add('active');
         const target = document.querySelector(selector);
@@ -1106,6 +1173,16 @@
         renderizarMiniCalendario();
         renderizarEventosCalendario();
         evaluarAlertasCalendario(true);
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', () => {
+                const win = document.getElementById('assistantWindow');
+                if (win && win.classList.contains('fullscreen-mode') && win.style.display === 'flex') {
+                    win.style.height = window.visualViewport.height + 'px';
+                    win.style.maxHeight = window.visualViewport.height + 'px';
+                    win.style.top = window.visualViewport.offsetTop + 'px';
+                }
+            });
+        }
     });
     window.addEventListener('beforeunload', guardarTodoLocal);
     document.addEventListener('keydown', e => {
@@ -1854,12 +1931,46 @@
 
     const esVistaMovil = () => window.matchMedia('(max-width: 768px)').matches;
 
+    function abrirAsistentePantallaCompleta(btnEl = null) {
+        const win = document.getElementById('assistantWindow');
+        if (!win) return;
+        document.querySelectorAll('.mobile-nav-item').forEach(b => b.classList.remove('active'));
+        const navBtn = btnEl || document.getElementById('navBtnAsistenteMovil');
+        if (navBtn) navBtn.classList.add('active');
+        win.classList.add('fullscreen-mode');
+        if (window.visualViewport) {
+            win.style.height = window.visualViewport.height + 'px';
+            win.style.maxHeight = window.visualViewport.height + 'px';
+            win.style.top = window.visualViewport.offsetTop + 'px';
+        } else {
+            win.style.height = '100dvh';
+            win.style.maxHeight = '100dvh';
+            win.style.top = '0px';
+        }
+        win.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarAsistentePantallaCompleta() {
+        const win = document.getElementById('assistantWindow');
+        if (!win) return;
+        win.classList.remove('fullscreen-mode');
+        win.style.height = '';
+        win.style.maxHeight = '';
+        win.style.top = '';
+        win.style.display = 'none';
+        document.body.style.overflow = '';
+        document.querySelectorAll('.mobile-nav-item').forEach((b, idx) => b.classList.toggle('active', idx === 0));
+    }
+
     function alternarAsistente() {
         const win = document.getElementById('assistantWindow');
         if (esVistaMovil()) {
-            const sec = document.getElementById('seccion-asistente-ia');
-            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            document.getElementById('assistantInput')?.focus();
+            if (win.classList.contains('fullscreen-mode') && win.style.display === 'flex') {
+                cerrarAsistentePantallaCompleta();
+            } else {
+                abrirAsistentePantallaCompleta();
+            }
             return;
         }
         win.style.display = win.style.display === 'flex' ? 'none' : 'flex';
