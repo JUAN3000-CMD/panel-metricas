@@ -104,13 +104,11 @@
         .bar-fill { width: 22px; border-radius: 6px 6px 0 0; transition: height .4s ease; min-height: 4px; }
         .bar-label { font-size: .7rem; font-weight: 700; color: var(--secondary); }
 
-        /* Enfoque Diario + Calculadora Nota Necesaria */
         .focus-list { display: flex; flex-direction: column; gap: 8px; }
         .focus-pill { background: var(--bg-body); border: 1.5px solid var(--border-color); border-radius: 10px; padding: 8px 12px; font-size: .83rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .calc-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
         .calc-result { background: var(--accent-light); border: 1.5px solid rgba(37, 99, 235, .3); border-radius: 10px; padding: 10px 12px; font-size: .84rem; color: var(--primary); line-height: 1.45; }
 
-        /* Mini Calendario + Agenda */
         .calendar-grid { display: grid; grid-template-columns: 305px 1fr; gap: 22px; align-items: start; }
         .mini-cal-box { background: var(--bg-body); border: 1.5px solid var(--border-color); border-radius: 12px; padding: 12px; }
         .mini-cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: .82rem; font-weight: 800; }
@@ -263,9 +261,6 @@
         .summary-download-btn.pdf-btn:hover { background: var(--success); color: #fff; }
         .attached-topic-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent); padding: 4px 10px; border-radius: 999px; font-size: .74rem; font-weight: 700; margin: 0 12px 6px; max-width: calc(100% - 24px); }
 
-
-
-        /* Sección de Notas Dedicada para Teléfono (sin desplazamiento horizontal) */
         .mobile-notes-section { display: none; }
         @media (max-width: 768px) {
             .table-container { display: none; }
@@ -353,7 +348,6 @@
             .mobile-note-form .btn-plus-mobile:hover { background: var(--accent-hover); }
         }
 
-        /* Modo App Móvil & PWA Standalone */
         html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; font-size: 18px; }
         @media (max-width: 768px) { html { font-size: 16px; } }
         body {
@@ -724,7 +718,7 @@
         </div>
     </div>
 
-<footer class="app-footer">
+    <footer class="app-footer">
         <div class="footer-brand">
             <span class="footer-title">📊 Panel de Control y Métricas Pro</span>
             <span class="version-pill" id="footer-version-badge">v4.4.0</span>
@@ -763,7 +757,7 @@
         <p style="font-size:.85rem;color:var(--secondary);line-height:1.5;">Suite integral de seguimiento académico con motor NLP nativo 100% autónomo, mini-calendario con alertas escalonadas, calculadora de nota necesaria, autoguardado local continuo y memoria temporal auto-comprimible a 4 meses. Bajo Licencia MIT.</p>
         <div class="spec-grid">
             <div class="spec-box"><div class="spec-label">Programa</div><div class="spec-val">Métricas Pro NLP</div></div>
-            <div class="spec-box"><div class="spec-label">Versión Actual</div><div class="spec-val" id="modal-version-val">v4.3.0 (Build 2026)</div></div>
+            <div class="spec-box"><div class="spec-label">Versión Actual</div><div class="spec-val" id="modal-version-val">v4.4.0 (Build 2026)</div></div>
             <div class="spec-box"><div class="spec-label">Motor IA Local</div><div class="spec-val">NLP Nativo + Coseno TF-IDF</div></div>
             <div class="spec-box"><div class="spec-label">Licencia y Uso</div><div class="spec-val">MIT (Uso libre / académico)</div></div>
         </div>
@@ -775,7 +769,8 @@
     <div class="modal-card" style="max-width:500px;">
         <div class="modal-header"><h3>📋 Novedades y Correcciones (v4.4.0)</h3><button class="close-btn" onclick="cerrarModalNovedades()">×</button></div>
         <div style="font-size:.85rem;color:var(--secondary);line-height:1.6;max-height:300px;overflow-y:auto;padding-right:4px;">
-            <p style="margin-bottom:8px;"><strong>📱🖥️ v4.4.0:</strong> Optimización móvil integral con barra de navegación inferior táctil, prevención de zoom automático en campos, áreas seguras y soporte <strong>PWA / WebAPK en Chrome</strong> (<code>display: standalone</code>) con botón <em>Instalar App</em>; además de escala tipográfica ampliada en escritorio (+12.5% base <code>18px</code>) y contenedor más ancho (<code>1340px</code>).</p>
+            <p style="margin-bottom:8px;"><strong>🛡️ Auditoría de Importación:</strong> Detección de código malicioso peligroso en JSON, aviso de confirmación en archivos sin firma y reporte de cambios cuando la firma es válida.</p>
+            <p style="margin-bottom:8px;"><strong>📱🖥️ v4.4.0:</strong> Optimización móvil integral con barra de navegación inferior táctil, prevención de zoom automático en campos, áreas seguras y soporte <strong>PWA / WebAPK en Chrome</strong> (<code>display: standalone</code>) con botón <em>Instalar App</em>.</p>
             <p style="margin-bottom:8px;"><strong>🚀 v4.3.0:</strong> Mini-calendario visual interactivo, avisos escalonados configurables (7, 3, 1 y -1 días) con silencio individual o global, bloque <em>Enfoque de Hoy</em> y calculadora de nota necesaria.</p>
             <p style="margin-bottom:8px;"><strong>✨ v4.2.4:</strong> Modal de valoración con estrellas, diagnóstico opcional del último error de sesión y envío limpio vía Web3Forms.</p>
             <p style="margin-bottom:8px;"><strong>✨ v4.2.3:</strong> Autoguardado continuo en almacenamiento local y archivo <code>.json</code> vinculado, ponderación porcentual y asistente NLP con memoria evolutiva.</p>
@@ -918,7 +913,6 @@
     </div>
 </div>
 
-<!-- BARRA DE NAVEGACIÓN INFERIOR MÓVIL -->
 <nav class="mobile-bottom-nav" aria-label="Navegación rápida móvil">
     <button type="button" class="mobile-nav-item active" onclick="navegarSeccionMovil('.dashboard', this)"><span class="nav-ico">📊</span><span>Panel</span></button>
     <button type="button" class="mobile-nav-item" onclick="navegarSeccionMovil('.daily-grid', this)"><span class="nav-ico">🎯</span><span>Hoy</span></button>
@@ -927,7 +921,6 @@
     <button type="button" class="mobile-nav-item" id="navBtnAsistenteMovil" onclick="abrirAsistentePantallaCompleta(this)"><span class="nav-ico">🧠</span><span>IA Local</span></button>
 </nav>
 
-<!-- ASISTENTE EN VENTANA LIMPIA A PANTALLA COMPLETA (MÓVIL) / VENTANA FLOTANTE (PC) -->
 <button class="assistant-fab" id="assistantFab" onclick="alternarAsistente()" title="Abrir Asistente IA Local">💬</button>
 <div class="assistant-window" id="assistantWindow" role="dialog" aria-modal="true" aria-label="Asistente IA Local">
     <div class="assistant-header">
@@ -1758,7 +1751,7 @@
         if (container && !container.children.length) container.innerHTML = `<div class="msg bot">${saludos[Math.floor(Math.random() * saludos.length)]}</div>`;
     }
     function cargarTemaInicial() {
-        if ((localStorage.getItem('smr_tema') || 'light') === 'dark') { document.body.setAttribute('data-theme', 'dark'); document.getElementById('btn-theme').innerText = '☀️ Tema'; document.getElementById('meta-theme-color')?.setAttribute('content', '#0b1120'); document.getElementById('meta-theme-color')?.setAttribute('content', '#0b1120'); }
+        if ((localStorage.getItem('smr_tema') || 'light') === 'dark') { document.body.setAttribute('data-theme', 'dark'); document.getElementById('btn-theme').innerText = '☀️ Tema'; document.getElementById('meta-theme-color')?.setAttribute('content', '#0b1120'); }
     }
     function alternarTema() {
         const isDark = document.body.getAttribute('data-theme') === 'dark';
@@ -2717,6 +2710,77 @@
         return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
+    function detectarCodigoMaliciosoJSON(valor, ruta = 'root', hallazgos = []) {
+        if (hallazgos.length >= 8) return hallazgos;
+        const patronesMaliciosos = [
+            { reg: /<\s*script\b/i, desc: 'Etiqueta <script>' },
+            { reg: /<\s*(?:iframe|object|embed|link|meta|base|form)\b/i, desc: 'Etiqueta HTML activa/embebida' },
+            { reg: /javascript\s*:/i, desc: 'Esquema javascript:' },
+            { reg: /data\s*:\s*text\/html/i, desc: 'URI data:text/html' },
+            { reg: /vbscript\s*:/i, desc: 'Esquema vbscript:' },
+            { reg: /\bon[a-z]{2,24}\s*=/i, desc: 'Manejador de evento inline (on...=)' },
+            { reg: /\b(?:eval|new\s+Function|setTimeout\s*\(\s*['"]|setInterval\s*\(\s*['"]|document\.write|document\.cookie|localStorage\.clear|sessionStorage\.clear)\b/i, desc: 'Llamada/acceso JS peligroso' },
+            { reg: /\b(?:innerHTML|outerHTML|insertAdjacentHTML)\b/i, desc: 'Inyección DOM (*HTML)' }
+        ];
+
+        if (typeof valor === 'string') {
+            for (const p of patronesMaliciosos) {
+                if (p.reg.test(valor)) {
+                    hallazgos.push(`${ruta}: ${p.desc}`);
+                    break;
+                }
+            }
+        } else if (Array.isArray(valor)) {
+            valor.forEach((item, idx) => detectarCodigoMaliciosoJSON(item, `${ruta}[${idx}]`, hallazgos));
+        } else if (valor && typeof valor === 'object') {
+            Object.keys(valor).forEach(k => {
+                if (['__proto__', 'constructor', 'prototype'].includes(k)) {
+                    hallazgos.push(`${ruta}.${k}: Clave de prototipo peligrosa`);
+                }
+                detectarCodigoMaliciosoJSON(valor[k], `${ruta}.${k}`, hallazgos);
+            });
+        }
+        return hallazgos;
+    }
+
+    function detectarCambiosImportacion(candidato) {
+        const cambios = [];
+        const modCandidatos = sanearModulos(candidato.modulos || []);
+        const notasCandidatas = sanearNotas(candidato.notasCurso || {}, modCandidatos);
+        const umbralCandidato = Number.isFinite(Number(candidato.umbralObjetivo)) ? Number(candidato.umbralObjetivo) : 7.00;
+        const metaCandidata = candidato.metaModulosRequeridos ?? null;
+
+        if (JSON.stringify(modulos) !== JSON.stringify(modCandidatos)) {
+            cambios.push(`• Categorías modificadas (${modulos.length} ➜ ${modCandidatos.length})`);
+        }
+
+        const codigos = new Set([...modulos.map(m => m.id), ...modCandidatos.map(m => m.id)]);
+        codigos.forEach(id => {
+            const prevN = notasCurso[id] || [];
+            const nextN = notasCandidatas[id] || [];
+            if (JSON.stringify(prevN) !== JSON.stringify(nextN)) {
+                cambios.push(`• Notas en [${id}]: ${JSON.stringify(prevN)} ➜ ${JSON.stringify(nextN)}`);
+            }
+        });
+
+        if (umbralObjetivo !== umbralCandidato) {
+            cambios.push(`• Umbral objetivo: ${umbralObjetivo.toFixed(2)} ➜ ${umbralCandidato.toFixed(2)}`);
+        }
+        if (metaModulosRequeridos !== metaCandidata) {
+            cambios.push(`• Meta de categorías: ${metaModulosRequeridos ?? 'auto'} ➜ ${metaCandidata ?? 'auto'}`);
+        }
+        if (JSON.stringify(eventosCalendario) !== JSON.stringify(candidato.eventosCalendario || [])) {
+            cambios.push(`• Eventos del calendario modificados (${eventosCalendario.length} ➜ ${(candidato.eventosCalendario || []).length})`);
+        }
+        if (JSON.stringify(ponderacionesPorcentaje) !== JSON.stringify(candidato.ponderacionesPorcentaje || {})) {
+            cambios.push('• Ponderaciones porcentuales modificadas');
+        }
+        if (JSON.stringify(configAlertasCal) !== JSON.stringify(candidato.configAlertasCal || configAlertasCal)) {
+            cambios.push('• Configuración de alertas de calendario modificada');
+        }
+        return cambios;
+    }
+
     async function exportarDatos() {
         const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(await construirPaqueteExportacion(), null, 2));
         const a = document.createElement('a'); a.href = dataStr; a.download = 'analytics_dashboard_data.json'; a.click();
@@ -2729,16 +2793,74 @@
         fr.readAsText(archivo, 'UTF-8');
         fr.onload = async e => {
             try {
-                const parsed = JSON.parse(e.target.result);
-                if (!parsed.integridadSHA256) { alert('⛔ Error de seguridad: El archivo JSON no está firmado por el sistema.'); event.target.value = ''; return; }
-                const firmaCalc = await generarFirmaIntegridad({ modulos: parsed.modulos || [], notasCurso: parsed.notasCurso || {}, umbralObjetivo: (Number.isFinite(Number(parsed.umbralObjetivo)) ? Number(parsed.umbralObjetivo) : 7.00), metaModulosRequeridos: parsed.metaModulosRequeridos ?? null, eventosCalendario: parsed.eventosCalendario || [] });
-                if (firmaCalc !== parsed.integridadSHA256) { alert('⛔ Alerta de seguridad: La firma digital del archivo no coincide.'); event.target.value = ''; return; }
+                const rawTexto = String(e.target.result || '');
+                const parsed = JSON.parse(rawTexto);
 
-                modulos = sanearModulos(parsed.modulos || []);
-                notasCurso = sanearNotas(parsed.notasCurso || {}, modulos);
-                umbralObjetivo = (Number.isFinite(Number(parsed.umbralObjetivo)) ? Number(parsed.umbralObjetivo) : 7.00);
-                metaModulosRequeridos = parsed.metaModulosRequeridos ?? null;
-                eventosCalendario = parsed.eventosCalendario || [];
+                // 1. Detectar posible código malicioso dentro del JSON y advertir que es peligroso
+                const amenazas = detectarCodigoMaliciosoJSON(parsed);
+                if (amenazas.length > 0) {
+                    const seguirPeligro = confirm(
+                        '🚨 PELIGRO: Se ha detectado contenido potencialmente malicioso o código peligroso dentro del archivo JSON:\n\n' +
+                        amenazas.map(a => `• ${a}`).join('\n') +
+                        '\n\nImportar archivos sospechosos puede comprometer la seguridad del panel. ¿Deseas continuar bajo tu responsabilidad?'
+                    );
+                    if (!seguirPeligro) {
+                        event.target.value = '';
+                        alert('🛡️ Importación cancelada por seguridad.');
+                        return;
+                    }
+                }
+
+                const hashRecibido = typeof parsed.integridadSHA256 === 'string' ? parsed.integridadSHA256.trim() : '';
+                const umbralCandidato = Number.isFinite(Number(parsed.umbralObjetivo)) ? Number(parsed.umbralObjetivo) : 7.00;
+                const metaCandidata = parsed.metaModulosRequeridos ?? null;
+                const modulosCandidatos = parsed.modulos || [];
+                const notasCandidatas = parsed.notasCurso || {};
+
+                // 2. Comprobar firma: si no está firmado, avisar y preguntar si desea continuar
+                if (!hashRecibido) {
+                    const continuarSinFirma = confirm(
+                        '⚠️ Aviso: Este archivo .json no está firmado digitalmente (no contiene integridadSHA256).\n\n' +
+                        '¿Deseas continuar e importar los datos de todas formas?'
+                    );
+                    if (!continuarSinFirma) {
+                        event.target.value = '';
+                        return;
+                    }
+                } else {
+                    const firmaCalc = await generarFirmaIntegridad({
+                        modulos: modulosCandidatos,
+                        notasCurso: notasCandidatas,
+                        umbralObjetivo: umbralCandidato,
+                        metaModulosRequeridos: metaCandidata,
+                        eventosCalendario: parsed.eventosCalendario || []
+                    });
+                    if (firmaCalc.toLowerCase() !== hashRecibido.toLowerCase()) {
+                        alert('⛔ Alerta de seguridad: La firma digital del archivo no coincide.');
+                        event.target.value = '';
+                        return;
+                    }
+                }
+
+                // 3. Informar qué cambió respecto al estado actual antes de sobrescribir
+                const cambiosDetectados = detectarCambiosImportacion(parsed);
+                if (cambiosDetectados.length > 0) {
+                    const confirmarCambios = confirm(
+                        'ℹ️ Se detectaron modificaciones respecto a los datos actuales del panel:\n\n' +
+                        cambiosDetectados.join('\n') +
+                        '\n\n¿Deseas aplicar estos cambios?'
+                    );
+                    if (!confirmarCambios) {
+                        event.target.value = '';
+                        return;
+                    }
+                }
+
+                modulos = sanearModulos(modulosCandidatos);
+                notasCurso = sanearNotas(notasCandidatas, modulos);
+                umbralObjetivo = umbralCandidato;
+                metaModulosRequeridos = metaCandidata;
+                eventosCalendario = Array.isArray(parsed.eventosCalendario) ? parsed.eventosCalendario : [];
                 if (parsed.ponderacionesPorcentaje && typeof parsed.ponderacionesPorcentaje === 'object') ponderacionesPorcentaje = parsed.ponderacionesPorcentaje;
                 if (parsed.configAlertasCal && typeof parsed.configAlertasCal === 'object') configAlertasCal = parsed.configAlertasCal;
                 if (parsed.version) { APP_INFO.version = parsed.version; localStorage.setItem('smr_ultima_version_aplicada', parsed.version); inicializarInfoSistema(); }
@@ -2748,7 +2870,7 @@
                 document.getElementById('valor-objetivo').innerText = umbralObjetivo.toFixed(2);
                 renderizarTabla(); renderizarMiniCalendario(); renderizarEventosCalendario(); evaluarAlertasCalendario(false);
                 const banner = document.getElementById('updateBanner'); if (banner) banner.style.display = 'none';
-                alert(`✅ ¡Datos importados y verificados con éxito!`);
+                alert(hashRecibido ? '✅ ¡Datos importados y verificados con éxito!' : '⚠️ ¡Datos importados sin firma digital!');
             } catch { alert('⛔ Error al procesar y verificar el archivo JSON.'); event.target.value = ''; }
         };
     }
