@@ -1,4 +1,4 @@
-# 📊 Panel de Control y Métricas Pro (v4.3.0)
+# 📊 Panel de Control y Métricas Pro (v4.4.0)
 
 Consola inteligente de monitorización académica y rendimiento personal con motor NLP nativo 100 % autónomo, memoria temporal evolutiva, sistema Pomodoro integrado y verificación de integridad criptográfica. Gratuito, sin suscripciones y bajo **Licencia MIT**
 
@@ -11,6 +11,8 @@ Este proyecto está diseñado para adaptarse a cualquier entorno con un único c
 - **🌐 Versión Web (Siempre actualizada):** Accede directamente desde el navegador de tu ordenador o móvil a través de [GitHub Pages / Repositorio](https://github.com/JUAN3000-CMD/panel-metricas). Se actualiza automáticamente y cuenta con detección de versiones remota mediante manifiesto JSON.
 - **💻 Versión Local / Offline (Navegador sin conexión):** Abre el archivo HTML directamente en tu navegador —incluso sin conexión a internet— con tipografías nativas del sistema y motor NLP local sin depender de CDNs externos de librerías o fuentes. *(El paquete ejecutable de escritorio en Releases sigue en desarrollo).*
 - **🛠️ Código Fuente (Educativo):** Clona o descarga este repositorio para estudiar su funcionamiento, modificarlo o adaptarlo a tus necesidades bajo los términos de la **Licencia MIT**.
+
+- Version Instalable : Nueva incorporación de version movil e instalable en el sistema, permitiendo llevar la productividad al siguiente nivel.
 
 ---
 
