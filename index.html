@@ -264,6 +264,95 @@
         .attached-topic-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent); padding: 4px 10px; border-radius: 999px; font-size: .74rem; font-weight: 700; margin: 0 12px 6px; max-width: calc(100% - 24px); }
 
 
+
+        /* Sección de Notas Dedicada para Teléfono (sin desplazamiento horizontal) */
+        .mobile-notes-section { display: none; }
+        @media (max-width: 768px) {
+            .table-container { display: none; }
+            .mobile-notes-section {
+                display: block;
+                background: var(--bg-card);
+                border: 2px solid var(--border-color);
+                border-radius: 14px;
+                padding: 14px;
+                margin-bottom: 14px;
+                box-shadow: var(--shadow-sm);
+                max-width: 100%;
+                overflow-x: clip;
+            }
+            .mobile-notes-head {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 10px;
+            }
+            .mobile-notes-title {
+                font-size: .95rem;
+                font-weight: 800;
+                color: var(--primary);
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+            .mobile-notes-grid {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .mobile-note-card {
+                background: var(--bg-body);
+                border: 1.5px solid var(--border-color);
+                border-radius: 12px;
+                padding: 12px;
+                display: flex;
+                flex-direction: column;
+                gap: 9px;
+                min-width: 0;
+            }
+            .mobile-note-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .mobile-note-badges {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                flex-shrink: 0;
+            }
+            .mobile-note-form {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 7px;
+            }
+            .mobile-note-form .input-note,
+            .mobile-note-form .select-weight {
+                width: 100%;
+                min-height: 38px;
+                font-size: 16px;
+                padding: 6px 8px;
+            }
+            .mobile-note-form .btn-plus-mobile {
+                grid-column: 1 / -1;
+                width: 100%;
+                min-height: 38px;
+                border-radius: 9px;
+                border: none;
+                background: var(--accent);
+                color: #fff;
+                font-weight: 800;
+                font-size: .84rem;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 5px;
+            }
+            .mobile-note-form .btn-plus-mobile:hover { background: var(--accent-hover); }
+        }
+
         /* Modo App Móvil & PWA Standalone */
         html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; font-size: 18px; }
         @media (max-width: 768px) { html { font-size: 16px; } }
@@ -611,6 +700,14 @@
         </div>
     </div>
 
+    <section class="mobile-notes-section" id="seccionNotasMovil" aria-label="Notas rápidas por categoría en móvil">
+        <div class="mobile-notes-head">
+            <div class="mobile-notes-title">📝 Notas por Categoría</div>
+            <button type="button" class="btn-edit-target" onclick="abrirModal()">+ Categoría</button>
+        </div>
+        <div class="mobile-notes-grid" id="listaNotasMovil"></div>
+    </section>
+
     <div class="table-container">
         <div class="table-responsive">
             <table>
@@ -826,7 +923,7 @@
     <button type="button" class="mobile-nav-item active" onclick="navegarSeccionMovil('.dashboard', this)"><span class="nav-ico">📊</span><span>Panel</span></button>
     <button type="button" class="mobile-nav-item" onclick="navegarSeccionMovil('.daily-grid', this)"><span class="nav-ico">🎯</span><span>Hoy</span></button>
     <button type="button" class="mobile-nav-item" onclick="navegarSeccionMovil('.calendar-section', this)"><span class="nav-ico">📅</span><span>Agenda</span></button>
-    <button type="button" class="mobile-nav-item" onclick="navegarSeccionMovil('.table-container', this)"><span class="nav-ico">📚</span><span>Notas</span></button>
+    <button type="button" class="mobile-nav-item" onclick="navegarSeccionMovil(esVistaMovil() ? '.mobile-notes-section' : '.table-container', this)"><span class="nav-ico">📚</span><span>Notas</span></button>
     <button type="button" class="mobile-nav-item" id="navBtnAsistenteMovil" onclick="abrirAsistentePantallaCompleta(this)"><span class="nav-ico">🧠</span><span>IA Local</span></button>
 </nav>
 
@@ -1768,6 +1865,7 @@
         });
         recalcularGlobal();
         sincronizarSelectorCalculadora();
+        renderizarNotasMovil();
     }
 
     function tienePorcentajeConfigurado(idModulo) {
@@ -1886,6 +1984,7 @@
         recalcularGlobal();
         actualizarCalcNotaNecesaria();
         actualizarEnfoqueDiario();
+        renderizarNotasMovil();
     }
 
     function recalcularGlobal() {
@@ -1936,7 +2035,96 @@
     function filtrarTabla() {
         const q = document.getElementById('buscadorTabla').value.toLowerCase();
         document.querySelectorAll('.fila-modulo').forEach(f => { f.style.display = f.getAttribute('data-nombre').includes(q) ? '' : 'none'; });
+        renderizarNotasMovil();
     }
+
+    function renderizarNotasMovil() {
+        const cont = document.getElementById('listaNotasMovil');
+        if (!cont) return;
+        cont.innerHTML = '';
+        if (!modulos.length) {
+            cont.innerHTML = '<div style="font-size:.83rem;color:var(--secondary);text-align:center;padding:12px;">Sin categor\u00edas a\u00fan. Pulsa <strong>+ Categor\u00eda</strong> para crear una.</div>';
+            return;
+        }
+        const q = normSinTildes(document.getElementById('buscadorTabla')?.value || '');
+        const filtrados = q ? modulos.filter(m => normSinTildes(m.id + ' ' + m.nombre).includes(q)) : modulos;
+        if (!filtrados.length) {
+            cont.innerHTML = '<div style="font-size:.83rem;color:var(--secondary);text-align:center;padding:10px;">No hay categor\u00edas que coincidan con la b\u00fasqueda.</div>';
+            return;
+        }
+        filtrados.forEach(m => {
+            if (!notasCurso[m.id]) notasCurso[m.id] = [];
+            const arr = notasCurso[m.id];
+            const resCalc = calcularPromedioModulo(m.id, arr);
+            const promTxt = resCalc.tieneNotas ? resCalc.promedio.toFixed(2) : '0.00';
+            const bolTxt = resCalc.tieneNotas ? Math.round(resCalc.promedio) : '0';
+            const badgeCls = resCalc.tieneNotas ? (Math.round(resCalc.promedio) >= 5 ? 'score-badge pass' : 'score-badge fail') : 'score-badge neutral';
+
+            const card = document.createElement('div');
+            card.className = 'mobile-note-card';
+            card.innerHTML = `
+                <div class="mobile-note-top">
+                    <div style="min-width:0;">
+                        <span class="subject-code">${escaparHTML(m.id)}</span>
+                        <span class="subject-desc">${escaparHTML(m.nombre)}</span>
+                    </div>
+                    <div class="mobile-note-badges">
+                        <span class="${badgeCls}" style="min-width:44px;padding:3px 8px;font-size:.8rem;">${promTxt}</span>
+                        <span class="${badgeCls}" style="min-width:30px;padding:3px 7px;font-size:.78rem;" title="Calificaci\u00f3n entera">${bolTxt}</span>
+                    </div>
+                </div>
+                <div class="mobile-note-form">
+                    <input type="number" class="input-note" id="m-val-${escaparHTML(m.id)}" min="0" max="10" step="0.01" placeholder="Nota (0-10)" onkeydown="if(event.key==='Enter') agregarNotaMovil('${escaparHTML(m.id)}')">
+                    <select class="select-weight" id="m-tipo-${escaparHTML(m.id)}">
+                        <option value="tareas">\ud83d\udccc Tareas</option>
+                        <option value="examen">\ud83d\udcdd Examen</option>
+                        <option value="proyecto">\ud83d\udee0\ufe0f Proyecto</option>
+                    </select>
+                    <select class="select-weight" id="m-peso-${escaparHTML(m.id)}" style="grid-column:1 / -1;">
+                        <option value="1">Ponderaci\u00f3n est\u00e1ndar \u00b7 Peso x1</option>
+                        <option value="2">Peso doble \u00b7 Peso x2</option>
+                        <option value="3">Peso triple \u00b7 Peso x3</option>
+                    </select>
+                    <button type="button" class="btn-plus-mobile" onclick="agregarNotaMovil('${escaparHTML(m.id)}')">+ Guardar nota en ${escaparHTML(m.id)}</button>
+                </div>
+                <div class="tags-holder" id="m-tags-${escaparHTML(m.id)}"></div>
+            `;
+            cont.appendChild(card);
+
+            const holder = card.querySelector(`#m-tags-${CSS.escape(m.id)}`);
+            arr.forEach((item, idx) => {
+                const tag = document.createElement('div');
+                tag.className = 'tag';
+                const valNum = typeof item.val === 'number' ? item.val : parseFloat(item);
+                const pesoNum = typeof item.peso === 'number' ? item.peso : 1;
+                const tipoInf = item?.tipo || (pesoNum === 3 ? 'examen' : 'tareas');
+                const extra = pesoNum > 1 ? ` \u00b7 ${obtenerEtiquetaTipoNota(tipoInf)} (x${pesoNum})` : ` \u00b7 ${obtenerEtiquetaTipoNota(tipoInf)}`;
+                tag.textContent = `${valNum.toFixed(2)}${extra} `;
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.textContent = '\u00d7';
+                delBtn.onclick = () => borrarNotaIndex(m.id, idx);
+                tag.appendChild(delBtn);
+                holder.appendChild(tag);
+            });
+        });
+    }
+
+    function agregarNotaMovil(id) {
+        const inp = document.getElementById(`m-val-${id}`);
+        if (!inp) return;
+        const valor = parseFloat(inp.value);
+        const tipo = document.getElementById(`m-tipo-${id}`)?.value || 'tareas';
+        const peso = parseInt(document.getElementById(`m-peso-${id}`)?.value || '1', 10);
+        if (!isNaN(valor) && valor >= 0 && valor <= 10) {
+            if (!notasCurso[id]) notasCurso[id] = [];
+            notasCurso[id].push({ val: valor, peso, tipo });
+            inp.value = '';
+            actualizarFilaUI(id);
+            guardarTodoLocal();
+        }
+    }
+
     function abrirModal() { setModalDisplay('modalConfig', true); renderizarListaModulosConfig(); }
     function cerrarModal() { setModalDisplay('modalConfig', false); renderizarTabla(); }
     function renderizarListaModulosConfig() {
