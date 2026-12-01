@@ -769,7 +769,7 @@
     <div class="modal-card" style="max-width:500px;">
         <div class="modal-header"><h3>📋 Novedades y Correcciones (v4.4.0)</h3><button class="close-btn" onclick="cerrarModalNovedades()">×</button></div>
         <div style="font-size:.85rem;color:var(--secondary);line-height:1.6;max-height:300px;overflow-y:auto;padding-right:4px;">
-            <p style="margin-bottom:8px;"><strong>🛡️ Auditoría de Importación:</strong> Detección de código malicioso peligroso en JSON, aviso de confirmación en archivos sin firma y reporte de cambios cuando la firma es válida.</p>
+            <p style="margin-bottom:8px;"><strong>🛡️ Auditoría Personalizada de Importación:</strong> Mensajes específicos según el caso (código peligroso, JSON sin firma, firma distinta o cambios en los datos).</p>
             <p style="margin-bottom:8px;"><strong>📱🖥️ v4.4.0:</strong> Optimización móvil integral con barra de navegación inferior táctil, prevención de zoom automático en campos, áreas seguras y soporte <strong>PWA / WebAPK en Chrome</strong> (<code>display: standalone</code>) con botón <em>Instalar App</em>.</p>
             <p style="margin-bottom:8px;"><strong>🚀 v4.3.0:</strong> Mini-calendario visual interactivo, avisos escalonados configurables (7, 3, 1 y -1 días) con silencio individual o global, bloque <em>Enfoque de Hoy</em> y calculadora de nota necesaria.</p>
             <p style="margin-bottom:8px;"><strong>✨ v4.2.4:</strong> Modal de valoración con estrellas, diagnóstico opcional del último error de sesión y envío limpio vía Web3Forms.</p>
@@ -2743,6 +2743,47 @@
         return hallazgos;
     }
 
+    function construirAvisoSinFirma(archivo) {
+        return (
+            `⚠️ Archivo sin firma digital (${archivo.name})\n\n` +
+            `Este .json no incluye firma de integridad (integridadSHA256). ` +
+            `Suele ocurrir con respaldos antiguos o archivos creados fuera de la exportación firmada.\n\n` +
+            `¿Deseas importar estos datos de todas formas?`
+        );
+    }
+
+    function construirAvisoFirmaDistinta(archivo, hashRecibido, firmaCalc) {
+        return (
+            `🔐 Firma digital no coincidente (${archivo.name})\n\n` +
+            `La firma del archivo no coincide con el cálculo actual sobre sus datos.\n` +
+            `Posibles motivos:\n` +
+            `• El .json fue modificado a mano o generado con otra estructura/versión.\n` +
+            `• Se alteró algún campo protegido tras exportarlo.\n\n` +
+            `Firma recibida: ${hashRecibido.slice(0, 12)}...\n` +
+            `Firma esperada: ${firmaCalc.slice(0, 12)}...\n\n` +
+            `¿Deseas continuar e importar el archivo bajo tu responsabilidad?`
+        );
+    }
+
+    function construirAvisoCodigoPeligroso(archivo, amenazas) {
+        return (
+            `🚨 PELIGRO: Posible código malicioso en ${archivo.name}\n\n` +
+            `Se detectaron elementos potencialmente peligrosos:\n` +
+            amenazas.map(a => `• ${a}`).join('\n') +
+            `\n\nCargar contenido sospechoso puede suponer un riesgo de seguridad en el navegador.\n` +
+            `¿Estás seguro de que deseas continuar?`
+        );
+    }
+
+    function construirAvisoCambiosDatos(archivo, cambios) {
+        return (
+            `📝 Cambios detectados al importar ${archivo.name}\n\n` +
+            `Se sobrescribirán los siguientes datos del panel:\n` +
+            cambios.join('\n') +
+            `\n\n¿Deseas aplicar estos cambios ahora?`
+        );
+    }
+
     function detectarCambiosImportacion(candidato) {
         const cambios = [];
         const modCandidatos = sanearModulos(candidato.modulos || []);
@@ -2796,15 +2837,9 @@
                 const rawTexto = String(e.target.result || '');
                 const parsed = JSON.parse(rawTexto);
 
-                // 1. Detectar posible código malicioso dentro del JSON y advertir que es peligroso
                 const amenazas = detectarCodigoMaliciosoJSON(parsed);
                 if (amenazas.length > 0) {
-                    const seguirPeligro = confirm(
-                        '🚨 PELIGRO: Se ha detectado contenido potencialmente malicioso o código peligroso dentro del archivo JSON:\n\n' +
-                        amenazas.map(a => `• ${a}`).join('\n') +
-                        '\n\nImportar archivos sospechosos puede comprometer la seguridad del panel. ¿Deseas continuar bajo tu responsabilidad?'
-                    );
-                    if (!seguirPeligro) {
+                    if (!confirm(construirAvisoCodigoPeligroso(archivo, amenazas))) {
                         event.target.value = '';
                         alert('🛡️ Importación cancelada por seguridad.');
                         return;
@@ -2817,13 +2852,8 @@
                 const modulosCandidatos = parsed.modulos || [];
                 const notasCandidatas = parsed.notasCurso || {};
 
-                // 2. Comprobar firma: si no está firmado, avisar y preguntar si desea continuar
                 if (!hashRecibido) {
-                    const continuarSinFirma = confirm(
-                        '⚠️ Aviso: Este archivo .json no está firmado digitalmente (no contiene integridadSHA256).\n\n' +
-                        '¿Deseas continuar e importar los datos de todas formas?'
-                    );
-                    if (!continuarSinFirma) {
+                    if (!confirm(construirAvisoSinFirma(archivo))) {
                         event.target.value = '';
                         return;
                     }
@@ -2836,21 +2866,16 @@
                         eventosCalendario: parsed.eventosCalendario || []
                     });
                     if (firmaCalc.toLowerCase() !== hashRecibido.toLowerCase()) {
-                        alert('⛔ Alerta de seguridad: La firma digital del archivo no coincide.');
-                        event.target.value = '';
-                        return;
+                        if (!confirm(construirAvisoFirmaDistinta(archivo, hashRecibido, firmaCalc))) {
+                            event.target.value = '';
+                            return;
+                        }
                     }
                 }
 
-                // 3. Informar qué cambió respecto al estado actual antes de sobrescribir
                 const cambiosDetectados = detectarCambiosImportacion(parsed);
                 if (cambiosDetectados.length > 0) {
-                    const confirmarCambios = confirm(
-                        'ℹ️ Se detectaron modificaciones respecto a los datos actuales del panel:\n\n' +
-                        cambiosDetectados.join('\n') +
-                        '\n\n¿Deseas aplicar estos cambios?'
-                    );
-                    if (!confirmarCambios) {
+                    if (!confirm(construirAvisoCambiosDatos(archivo, cambiosDetectados))) {
                         event.target.value = '';
                         return;
                     }
