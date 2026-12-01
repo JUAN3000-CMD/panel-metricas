@@ -64,15 +64,13 @@
         .update-content { display: flex; align-items: center; gap: 12px; }
         .update-btn { background: #2563eb; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: .85rem; }
 
-        .friendly-update-toast { position: fixed; top: 16px; right: 16px; left: 16px; max-width: 460px; margin: 0 auto; z-index: 1600; background: var(--bg-card); border: 2px solid var(--success); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow-md); display: none; align-items: flex-start; justify-content: space-between; gap: 12px; }
+        .friendly-update-toast { position: fixed; top: 16px; right: 16px; left: 16px; max-width: 460px; margin: 0 auto; z-index: 2600; background: var(--bg-card); border: 2px solid var(--success); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow-md); display: none; align-items: flex-start; justify-content: space-between; gap: 12px; }
 
         header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color); }
         .header-title-wrapper { display: flex; flex-direction: column; gap: 6px; }
         .header-badge-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
         h1 { font-size: 1.8rem; font-weight: 800; letter-spacing: -.025em; }
         .software-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-light); color: var(--accent); border: 1px solid rgba(37, 99, 235, .25); padding: 3px 10px; border-radius: 999px; font-size: .74rem; font-weight: 700; cursor: pointer; }
-        .btn-check-ver { display: inline-flex; align-items: center; gap: 4px; background: var(--bg-card); color: var(--secondary); border: 1px solid var(--border-color); padding: 3px 9px; border-radius: 999px; font-family: var(--font-stack); font-size: .72rem; font-weight: 700; cursor: pointer; transition: .2s; }
-        .btn-check-ver:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
         .subtitle { color: var(--secondary); font-size: .9rem; font-weight: 500; }
         .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 
@@ -200,7 +198,7 @@
         .spec-label { font-size: .7rem; text-transform: uppercase; font-weight: 800; color: var(--secondary); }
         .spec-val { font-size: .9rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
 
-        .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, .6); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 16px; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, .6); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 2500; padding: 16px; }
         .modal-card { background: var(--bg-card); border: 2px solid var(--border-color); border-radius: 18px; padding: 26px; width: 100%; max-width: 540px; box-shadow: var(--shadow-md); max-height: 90vh; overflow-y: auto; }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
         .modal-header h3 { color: var(--primary); font-size: 1.15rem; font-weight: 800; }
@@ -396,13 +394,13 @@
             <div class="header-badge-row">
                 <h1>Panel de Control y Métricas Pro</h1>
                 <span class="software-badge" onclick="abrirModalNovedades()" title="Haz clic para ver el registro de cambios (Changelog)">v4.4.1 • 2026 • App Móvil + IA Local • MIT 📋</span>
-                <button type="button" class="btn-check-ver" id="btnCheckVersionManual" onclick="comprobarVersionManualmente()" title="Comprobar manualmente si hay una versión disponible">🔄 Buscar versión</button>
             </div>
             <p class="subtitle">Consola inteligente de seguimiento diario con alertas escalonadas, procesamiento local y memoria evolutiva</p>
         </div>
         <div class="header-actions">
             <button id="btn-install-app" class="btn btn-install-app" onclick="instalarComoAppMovil()" title="Instalar en Chrome como aplicación independiente (WebAPK / PWA)">📲 Instalar App</button>
             <button id="btn-save-status" class="btn-save-status" onclick="crearYVincularJSON()" title="Pulsa para crear el .json y activar el autoguardado automático">⚠️ Crear .json</button>
+            <button type="button" class="btn btn-secondary" id="btnCheckVersionManual" onclick="comprobarVersionManualmente()" title="Comprobar si hay una nueva versión disponible">🔄 Buscar versión</button>
             <button class="btn btn-secondary" onclick="alternarNoMolestar()" id="btn-dnd" title="Silenciar avisos automáticos del asistente">🔔 Avisos: ON</button>
             <button class="btn btn-secondary" onclick="abrirModalValorar()" title="Enviar valoración o reporte de error">⭐ Valorar</button>
             <button class="btn btn-secondary" onclick="alternarTema()" id="btn-theme" title="Cambiar Modo Claro/Oscuro">🌙 Tema</button>
@@ -521,7 +519,7 @@
             <button class="btn btn-secondary" onclick="abrirModal()">⚙️ Gestionar Categorías</button>
             <button class="btn btn-secondary" onclick="abrirModalPonderaciones()">⚖️ Ponderación %</button>
             <button class="btn btn-secondary" onclick="crearYVincularJSON()">💾 Exportar</button>
-            <div class="btn btn-secondary btn-file-input">📂 Importar <input type="file" id="importFile" accept=".json" onchange="importarDatos(event)"></div>
+            <div class="btn btn-secondary btn-file-input">📂 Importar <input type="file" id="importFile" accept=".json,application/json" onchange="importarDatos(event)"></div>
             <button class="btn btn-success" onclick="abrirModalPDF()">📥 Emitir Informe PDF</button>
         </div>
     </div>
@@ -696,11 +694,11 @@
 <div class="modal-overlay" id="modalAdjuntarTema">
     <div class="modal-card" style="max-width:500px;">
         <div class="modal-header"><h3>📎 Adjuntar y Resumir Tema</h3><button class="close-btn" onclick="cerrarModalAdjuntarTema()">×</button></div>
-        <p style="font-size:.83rem;color:var(--secondary);margin-bottom:14px;line-height:1.45;">Pega apuntes o sube un archivo (<code>.txt</code>, <code>.md</code>, <code>.csv</code>). Se procesa <strong>100% en local</strong>.</p>
+        <p style="font-size:.83rem;color:var(--secondary);margin-bottom:14px;line-height:1.45;">Pega apuntes o sube un archivo de texto. Se procesa <strong>100% en local</strong>.</p>
         <div class="form-row" style="margin-bottom:10px;"><span class="form-label">Asignatura:</span><select id="selectAsignaturaTema" class="select-weight" style="flex:1;padding:8px 10px;"></select></div>
         <div class="form-row" style="margin-bottom:10px;"><span class="form-label">Título del tema:</span><input type="text" id="inputTituloTema" class="input-text" placeholder="Ej: Tema 3 - Enrutamiento IP"></div>
-        <div class="form-row" style="margin-bottom:10px;"><span class="form-label">Archivo local:</span><input type="file" id="inputArchivoTema" accept=".txt,.md,.markdown,.csv,.log" class="input-text" style="padding:6px;" onchange="cargarArchivoTemaLocal(event)"></div>
-        <div style="margin-bottom:14px;"><textarea id="textareaContenidoTema" class="input-text" rows="6" style="width:100%;resize:vertical;line-height:1.45;" placeholder="Pega aquí los apuntes o texto del tema que deseas resumir..."></textarea></div>
+        <div class="form-row" style="margin-bottom:10px;"><span class="form-label">Archivo local:</span><input type="file" id="inputArchivoTema" accept="text/*,.txt,.md,.markdown,.csv,.log,*/*" class="input-text" style="padding:6px;" onchange="cargarArchivoTemaLocal(event)"></div>
+        <div style="margin-bottom:14px;"><textarea id="textareaContenidoTema" class="input-text" rows="5" style="width:100%;resize:vertical;line-height:1.45;" placeholder="Pega aquí los apuntes o texto del tema que deseas resumir..."></textarea></div>
         <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;"><button class="btn btn-secondary" onclick="cerrarModalAdjuntarTema()">Cancelar</button><button class="btn btn-accent" onclick="ejecutarResumenTemaAdjunto()">✨ Resumir y Descargar</button></div>
     </div>
 </div>
@@ -786,9 +784,9 @@
     </div>
     <div id="attachedTopicBanner" style="display:none;"></div>
     <div class="assistant-input-area">
-        <button class="assistant-attach-btn" onclick="abrirModalAdjuntarTema()" title="Adjuntar tema de asignatura para resumir">📎</button>
+        <button type="button" class="assistant-attach-btn" onclick="abrirModalAdjuntarTema()" title="Adjuntar tema de asignatura para resumir">📎</button>
         <input type="text" id="assistantInput" class="assistant-input" placeholder="Ej: cuánto necesito en redes, recuerda que..." onkeydown="if(event.key==='Enter') enviarMensajeAsistente()">
-        <button class="assistant-send" onclick="enviarMensajeAsistente()">➤</button>
+        <button type="button" class="assistant-send" onclick="enviarMensajeAsistente()">➤</button>
     </div>
 </div>
 
@@ -1216,15 +1214,15 @@
         try {
             const resultado = await verificarActualizaciones(true);
             if (!resultado || !resultado.ok) {
-                alert('⚠️ No se pudo comprobar la versión remota ahora mismo (sin conexión o manifest no disponible).');
+                btn.innerHTML = '⚠️ Sin conexión';
             } else if (resultado.hayNueva) {
-                alert(`🚀 ¡Hay una versión disponible: v${resultado.versionRemota}! Revisa el banner superior para actualizar.`);
+                btn.innerHTML = `🚀 v${resultado.versionRemota} lista`;
             } else {
-                alert(`✅ Estás al día: tienes la versión más reciente disponible (v${APP_INFO.version}).`);
+                btn.innerHTML = '✅ Al día';
             }
+            setTimeout(() => { btn.innerHTML = textoOriginal; }, 2200);
         } finally {
             btn.disabled = false;
-            btn.innerHTML = textoOriginal;
         }
     }
 
@@ -2358,6 +2356,8 @@
         const sel = document.getElementById('selectAsignaturaTema');
         sel.innerHTML = '<option value="">General / Sin categoría específica</option>' + modulos.map(m => `<option value="${escaparHTML(m.id)} - ${escaparHTML(m.nombre)}">${escaparHTML(m.id)} - ${escaparHTML(m.nombre)}</option>`).join('');
         if (temaAdjuntoActual) { document.getElementById('inputTituloTema').value = temaAdjuntoActual.titulo || ''; document.getElementById('textareaContenidoTema').value = temaAdjuntoActual.contenido || ''; }
+        const inpFile = document.getElementById('inputArchivoTema');
+        if (inpFile) inpFile.value = '';
         setModalDisplay('modalAdjuntarTema', true);
     }
     function cerrarModalAdjuntarTema() { setModalDisplay('modalAdjuntarTema', false); }
