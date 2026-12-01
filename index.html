@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -332,79 +332,70 @@
             .btn-plus { width: 38px; height: 38px; }
             .mobile-bottom-nav { display: flex; }
             .assistant-fab { display: none !important; }
+            .assistant-window,
             .assistant-window.fullscreen-mode {
-                display: flex !important;
-                position: fixed !important;
-                top: 0 !important;
-                left: 0 !important;
-                right: 0 !important;
-                bottom: 0 !important;
-                width: 100% !important;
-                max-width: 100% !important;
-                height: 100dvh !important;
-                max-height: 100dvh !important;
-                border: none !important;
-                border-radius: 0 !important;
-                box-shadow: none !important;
-                z-index: 1300 !important;
-                padding-top: env(safe-area-inset-top, 0px);
-                padding-bottom: env(safe-area-inset-bottom, 0px);
+                position: fixed;
+                left: 10px;
+                right: 10px;
+                bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+                top: auto;
+                width: auto;
+                max-width: none;
+                height: min(74dvh, 580px);
+                max-height: calc(100dvh - 88px - env(safe-area-inset-bottom, 0px));
+                border: 1.5px solid var(--border-color);
+                border-radius: 20px;
+                box-shadow: 0 14px 32px rgba(15, 23, 42, .18);
+                z-index: 1200;
             }
-            .assistant-window.fullscreen-mode .assistant-header {
-                padding: 14px 16px;
-                min-height: 58px;
-                background: var(--bg-card);
+            .assistant-header {
+                padding: 12px 14px;
                 border-bottom: 1.5px solid var(--border-color);
             }
-            .assistant-window.fullscreen-mode .assistant-title {
-                font-size: 1rem;
+            .assistant-messages {
+                padding: 14px;
+                gap: 10px;
+                font-size: .9rem;
             }
-            .assistant-window.fullscreen-mode .assistant-messages {
-                padding: 16px;
-                gap: 12px;
-                font-size: .92rem;
-            }
-            .assistant-window.fullscreen-mode .msg {
+            .msg {
                 max-width: 88%;
-                padding: 11px 14px;
-                border-radius: 14px;
+                padding: 10px 13px;
+                border-radius: 15px;
             }
-            .assistant-window.fullscreen-mode .assistant-suggestions {
-                padding: 10px 14px;
-                gap: 8px;
+            .assistant-suggestions {
+                padding: 8px 12px;
+                gap: 7px;
             }
-            .assistant-window.fullscreen-mode .suggestion-chip {
-                padding: 7px 12px;
-                font-size: .8rem;
+            .suggestion-chip {
+                padding: 6px 11px;
+                font-size: .76rem;
                 border-radius: 999px;
             }
-            .assistant-window.fullscreen-mode .assistant-input-area {
-                padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-                gap: 8px;
+            .assistant-input-area {
+                padding: 10px 12px;
+                gap: 7px;
             }
-            .assistant-window.fullscreen-mode .assistant-input {
-                min-height: 44px;
-                padding: 10px 14px;
+            .assistant-input {
+                min-height: 42px;
+                padding: 9px 12px;
                 border-radius: 12px;
                 font-size: 16px;
             }
-            .assistant-window.fullscreen-mode .assistant-send,
-            .assistant-window.fullscreen-mode .assistant-attach-btn {
-                width: 44px;
-                height: 44px;
+            .assistant-send,
+            .assistant-attach-btn {
+                width: 42px;
+                height: 42px;
                 border-radius: 12px;
             }
+            .assistant-close,
             .assistant-window.fullscreen-mode .assistant-close {
-                display: inline-flex !important;
-                width: auto !important;
-                height: 36px !important;
-                padding: 0 12px !important;
-                font-size: .84rem !important;
-                font-weight: 800 !important;
-                gap: 5px;
-                background: var(--bg-body);
-                border: 1.5px solid var(--border-color);
-                color: var(--primary);
+                display: inline-flex;
+                width: auto;
+                height: 32px;
+                padding: 0 10px;
+                font-size: .8rem;
+                font-weight: 700;
+                gap: 4px;
             }
             .app-footer { flex-direction: column; align-items: flex-start; padding: 14px; gap: 10px; }
             .footer-meta { width: 100%; justify-content: space-between; }
@@ -419,6 +410,12 @@
         @media (display-mode: standalone) {
             .top-accent-bar { height: 3px; margin-bottom: 12px; }
             #btn-install-app { display: none !important; }
+        }
+        @media (display-mode: standalone) and (max-width: 768px) {
+            html { font-size: 16px; }
+            body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+            .mobile-bottom-nav { display: flex; }
+            .assistant-fab { display: none !important; }
         }
     </style>
 </head>
@@ -1054,22 +1051,24 @@
             const swCode = `
                 const CACHE_NAME = 'metricas-pro-v4.4.0';
                 self.addEventListener('install', e => {
-                    e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./'])).then(() => self.skipWaiting()));
+                    e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll([self.registration.scope])).then(() => self.skipWaiting()));
                 });
                 self.addEventListener('activate', e => {
                     e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));
                 });
                 self.addEventListener('fetch', e => {
                     if (e.request.method !== 'GET' || !e.request.url.startsWith(self.location.origin)) return;
-                    e.respondWith(fetch(e.request).then(res => {
-                        const clone = res.clone();
-                        caches.open(CACHE_NAME).then(c => c.put(e.request, clone));
+                    e.respondWith(fetch(e.request, { cache: 'no-store' }).then(res => {
+                        if (res && res.ok) {
+                            const clone = res.clone();
+                            caches.open(CACHE_NAME).then(c => c.put(e.request, clone));
+                        }
                         return res;
                     }).catch(() => caches.match(e.request)));
                 });
             `;
             const swBlob = new Blob([swCode], { type: 'application/javascript' });
-            navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+            navigator.serviceWorker.register(URL.createObjectURL(swBlob)).then(reg => reg.update()).catch(() => {});
         }
     }
 
@@ -1938,17 +1937,10 @@
         const navBtn = btnEl || document.getElementById('navBtnAsistenteMovil');
         if (navBtn) navBtn.classList.add('active');
         win.classList.add('fullscreen-mode');
-        if (window.visualViewport) {
-            win.style.height = window.visualViewport.height + 'px';
-            win.style.maxHeight = window.visualViewport.height + 'px';
-            win.style.top = window.visualViewport.offsetTop + 'px';
-        } else {
-            win.style.height = '100dvh';
-            win.style.maxHeight = '100dvh';
-            win.style.top = '0px';
-        }
+        win.style.height = '';
+        win.style.maxHeight = '';
+        win.style.top = '';
         win.style.display = 'flex';
-        document.body.style.overflow = 'hidden';
     }
 
     function cerrarAsistentePantallaCompleta() {
