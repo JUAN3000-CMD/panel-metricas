@@ -214,6 +214,22 @@
         .assistant-close { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--secondary); font-weight: 700; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
         .assistant-close:hover { background: var(--danger-light); color: var(--danger); }
         .close-label-txt { display: none; }
+        .assistant-window.fullscreen-mode {
+            position: fixed !important;
+            inset: 0 !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            height: 100dvh !important;
+            max-width: none !important;
+            max-height: none !important;
+            border-radius: 0 !important;
+            border: none !important;
+            z-index: 2000 !important;
+        }
         .assistant-window.fullscreen-mode .close-label-txt { display: inline; }
         .assistant-messages { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; font-size: .85rem; }
         .msg { padding: 10px 14px; border-radius: 12px; max-width: 90%; line-height: 1.45; word-break: break-word; }
@@ -332,8 +348,7 @@
             .btn-plus { width: 38px; height: 38px; }
             .mobile-bottom-nav { display: flex; }
             .assistant-fab { display: none !important; }
-            .assistant-window,
-            .assistant-window.fullscreen-mode {
+            .assistant-window {
                 position: fixed;
                 left: 10px;
                 right: 10px;
@@ -347,6 +362,23 @@
                 border-radius: 20px;
                 box-shadow: 0 14px 32px rgba(15, 23, 42, .18);
                 z-index: 1200;
+            }
+            .assistant-window.fullscreen-mode {
+                position: fixed !important;
+                inset: 0 !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                bottom: 0 !important;
+                width: 100vw !important;
+                height: 100vh !important;
+                height: 100dvh !important;
+                max-width: none !important;
+                max-height: none !important;
+                border-radius: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+                z-index: 2000 !important;
             }
             .assistant-header {
                 padding: 12px 14px;
@@ -804,6 +836,7 @@
     <div class="assistant-header">
         <div class="assistant-title" id="assistantTitle">🧠 Asistente Pro NLP</div>
         <div class="assistant-header-actions">
+            <button class="assistant-help-btn" id="btnToggleFullscreenChat" onclick="alternarPantallaCompletaAsistente()" title="Alternar pantalla completa">⛶</button>
             <button class="assistant-help-btn" onclick="mostrarAyudaAsistente()" title="Ver Guía y Memoria">?</button>
             <button class="assistant-close" onclick="cerrarAsistentePantallaCompleta()" title="Volver al panel">✕ <span class="close-label-txt">Panel</span></button>
         </div>
@@ -1928,7 +1961,7 @@
         renderizarListaModulosConfig(); guardarTodoLocal();
     }
 
-    const esVistaMovil = () => window.matchMedia('(max-width: 768px)').matches;
+    const esVistaMovil = () => window.matchMedia('(max-width: 768px)').matches || window.innerWidth <= 820 || (('ontouchstart' in window || navigator.maxTouchPoints > 0) && window.innerWidth <= 1024);
 
     function abrirAsistentePantallaCompleta(btnEl = null) {
         const win = document.getElementById('assistantWindow');
@@ -1937,19 +1970,57 @@
         const navBtn = btnEl || document.getElementById('navBtnAsistenteMovil');
         if (navBtn) navBtn.classList.add('active');
         win.classList.add('fullscreen-mode');
-        win.style.height = '';
-        win.style.maxHeight = '';
-        win.style.top = '';
+        const vv = window.visualViewport;
+        const alto = vv ? Math.round(vv.height) : window.innerHeight;
+        const topOff = vv ? Math.round(vv.offsetTop) : 0;
+        win.style.position = 'fixed';
+        win.style.left = '0px';
+        win.style.right = '0px';
+        win.style.bottom = '0px';
+        win.style.width = '100vw';
+        win.style.maxWidth = '100vw';
+        win.style.top = topOff + 'px';
+        win.style.height = alto + 'px';
+        win.style.maxHeight = alto + 'px';
+        win.style.borderRadius = '0px';
         win.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        const inp = document.getElementById('assistantInput');
+        if (inp) setTimeout(() => inp.focus(), 80);
+    }
+
+    function alternarPantallaCompletaAsistente() {
+        const win = document.getElementById('assistantWindow');
+        if (!win) return;
+        if (win.style.display !== 'flex') {
+            abrirAsistentePantallaCompleta();
+            return;
+        }
+        if (win.classList.contains('fullscreen-mode')) {
+            win.classList.remove('fullscreen-mode');
+            win.style.height = '';
+            win.style.maxHeight = '';
+            win.style.top = '';
+            document.body.style.overflow = '';
+        } else {
+            abrirAsistentePantallaCompleta();
+        }
     }
 
     function cerrarAsistentePantallaCompleta() {
         const win = document.getElementById('assistantWindow');
         if (!win) return;
         win.classList.remove('fullscreen-mode');
+        win.style.position = '';
+        win.style.left = '';
+        win.style.right = '';
+        win.style.bottom = '';
+        win.style.width = '';
+        win.style.maxWidth = '';
+        win.style.top = '';
         win.style.height = '';
         win.style.maxHeight = '';
-        win.style.top = '';
+        win.style.borderRadius = '';
         win.style.display = 'none';
         document.body.style.overflow = '';
         document.querySelectorAll('.mobile-nav-item').forEach((b, idx) => b.classList.toggle('active', idx === 0));
