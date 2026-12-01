@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel de Control y Métricas Pro (v4.4.0)</title>
+    <title>Panel de Control y Métricas Pro (v4.4.1)</title>
     <meta name="theme-color" content="#2563eb" id="meta-theme-color">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -137,6 +137,8 @@
         .btn { font-family: var(--font-stack); padding: 9px 16px; font-weight: 700; border: 1.5px solid var(--border-color); border-radius: 10px; cursor: pointer; font-size: .85rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: .2s; }
         .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
         .btn-accent:hover { background: var(--accent-hover); }
+        .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+        .btn-danger:hover { filter: brightness(.95); }
         .btn-secondary { background: var(--bg-body); color: var(--primary); }
         .btn-secondary:hover { background: var(--border-color); }
         .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
@@ -174,6 +176,12 @@
         .star-btn:hover { transform: scale(1.08); border-color: #f59e0b; }
         .star-btn.active { background: #fef3c7; border-color: #f59e0b; color: #d97706; }
         .error-diag-box { background: var(--bg-body); border: 1px solid var(--border-color); border-radius: 8px; padding: 8px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .74rem; color: var(--secondary); margin-top: 8px; max-height: 90px; overflow-y: auto; white-space: pre-wrap; }
+
+        .audit-box { border-radius: 12px; padding: 14px; margin-bottom: 14px; font-size: .84rem; line-height: 1.5; border: 1.5px solid var(--border-color); background: var(--bg-body); }
+        .audit-box.danger { background: var(--danger-light); border-color: var(--danger); color: var(--danger-text); }
+        .audit-box.warning { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+        [data-theme="dark"] .audit-box.warning { background: rgba(245, 158, 11, .16); color: #fde68a; }
+        .audit-list { margin: 8px 0 0 18px; font-size: .8rem; line-height: 1.45; }
 
         .app-footer { margin-top: 32px; padding: 20px 24px; background: var(--bg-card); border: 2px solid var(--border-color); border-radius: 18px; box-shadow: var(--shadow-sm); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: .82rem; color: var(--secondary); }
         .footer-brand, .footer-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -275,136 +283,30 @@
                 max-width: 100%;
                 overflow-x: clip;
             }
-            .mobile-notes-head {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 8px;
-                margin-bottom: 10px;
-            }
-            .mobile-notes-title {
-                font-size: .95rem;
-                font-weight: 800;
-                color: var(--primary);
-                display: flex;
-                align-items: center;
-                gap: 6px;
-            }
-            .mobile-notes-grid {
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
-            }
-            .mobile-note-card {
-                background: var(--bg-body);
-                border: 1.5px solid var(--border-color);
-                border-radius: 12px;
-                padding: 12px;
-                display: flex;
-                flex-direction: column;
-                gap: 9px;
-                min-width: 0;
-            }
-            .mobile-note-top {
-                display: flex;
-                justify-content: space-between;
-                align-items: flex-start;
-                gap: 8px;
-            }
-            .mobile-note-badges {
-                display: flex;
-                align-items: center;
-                gap: 6px;
-                flex-shrink: 0;
-            }
-            .mobile-note-form {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 7px;
-            }
+            .mobile-notes-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+            .mobile-notes-title { font-size: .95rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+            .mobile-notes-grid { display: flex; flex-direction: column; gap: 10px; }
+            .mobile-note-card { background: var(--bg-body); border: 1.5px solid var(--border-color); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+            .mobile-note-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+            .mobile-note-badges { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+            .mobile-note-form { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
             .mobile-note-form .input-note,
-            .mobile-note-form .select-weight {
-                width: 100%;
-                min-height: 38px;
-                font-size: 16px;
-                padding: 6px 8px;
-            }
-            .mobile-note-form .btn-plus-mobile {
-                grid-column: 1 / -1;
-                width: 100%;
-                min-height: 38px;
-                border-radius: 9px;
-                border: none;
-                background: var(--accent);
-                color: #fff;
-                font-weight: 800;
-                font-size: .84rem;
-                cursor: pointer;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                gap: 5px;
-            }
+            .mobile-note-form .select-weight { width: 100%; min-height: 38px; font-size: 16px; padding: 6px 8px; }
+            .mobile-note-form .btn-plus-mobile { grid-column: 1 / -1; width: 100%; min-height: 38px; border-radius: 9px; border: none; background: var(--accent); color: #fff; font-weight: 800; font-size: .84rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
             .mobile-note-form .btn-plus-mobile:hover { background: var(--accent-hover); }
         }
 
         html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; font-size: 18px; }
         @media (max-width: 768px) { html { font-size: 16px; } }
-        body {
-            padding-top: env(safe-area-inset-top, 0px);
-            padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
-        }
-        button, .btn, .suggestion-chip, .mini-cal-day, .star-btn, select, input {
-            touch-action: manipulation;
-        }
-        .btn-install-app {
-            background: linear-gradient(135deg, var(--accent), #4f46e5);
-            color: #fff;
-            border-color: transparent;
-            box-shadow: 0 2px 8px rgba(37, 99, 235, .28);
-        }
+        body { padding-top: env(safe-area-inset-top, 0px); padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+        button, .btn, .suggestion-chip, .mini-cal-day, .star-btn, select, input { touch-action: manipulation; }
+        .btn-install-app { background: linear-gradient(135deg, var(--accent), #4f46e5); color: #fff; border-color: transparent; box-shadow: 0 2px 8px rgba(37, 99, 235, .28); }
         .btn-install-app:hover { filter: brightness(1.06); }
-        .mobile-bottom-nav {
-            display: none;
-            position: fixed;
-            bottom: 0; left: 0; right: 0;
-            background: var(--bg-card);
-            border-top: 1.5px solid var(--border-color);
-            padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
-            z-index: 1050;
-            justify-content: space-around;
-            align-items: center;
-            box-shadow: 0 -4px 16px rgba(0, 0, 0, .08);
-        }
-        .mobile-nav-item {
-            background: none;
-            border: none;
-            color: var(--secondary);
-            font-family: var(--font-stack);
-            font-size: .68rem;
-            font-weight: 700;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-            padding: 5px 8px;
-            border-radius: 10px;
-            cursor: pointer;
-            flex: 1;
-            min-height: 44px;
-            justify-content: center;
-        }
+        .mobile-bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-card); border-top: 1.5px solid var(--border-color); padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); z-index: 1050; justify-content: space-around; align-items: center; box-shadow: 0 -4px 16px rgba(0, 0, 0, .08); }
+        .mobile-nav-item { background: none; border: none; color: var(--secondary); font-family: var(--font-stack); font-size: .68rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 8px; border-radius: 10px; cursor: pointer; flex: 1; min-height: 44px; justify-content: center; }
         .mobile-nav-item span.nav-ico { font-size: 1.15rem; line-height: 1; }
         .mobile-nav-item.active, .mobile-nav-item:active { color: var(--accent); background: var(--accent-light); }
-        .install-step-card {
-            background: var(--bg-body);
-            border: 1.5px solid var(--border-color);
-            border-radius: 12px;
-            padding: 12px 14px;
-            margin-bottom: 10px;
-            font-size: .84rem;
-            line-height: 1.5;
-        }
+        .install-step-card { background: var(--bg-body); border: 1.5px solid var(--border-color); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; font-size: .84rem; line-height: 1.5; }
 
         @media (max-width: 900px) { .charts-grid, .daily-grid, .calendar-grid { grid-template-columns: 1fr; } }
         @media (max-width: 768px) {
@@ -431,107 +333,23 @@
             .btn-plus { width: 38px; height: 38px; }
             .mobile-bottom-nav { display: flex; }
             .assistant-fab { display: none !important; }
-            .assistant-window {
-                position: fixed;
-                left: 10px;
-                right: 10px;
-                bottom: calc(72px + env(safe-area-inset-bottom, 0px));
-                top: auto;
-                width: auto;
-                max-width: none;
-                height: min(74dvh, 580px);
-                max-height: calc(100dvh - 88px - env(safe-area-inset-bottom, 0px));
-                border: 1.5px solid var(--border-color);
-                border-radius: 20px;
-                box-shadow: 0 14px 32px rgba(15, 23, 42, .18);
-                z-index: 1200;
-            }
-            .assistant-window.fullscreen-mode {
-                position: fixed !important;
-                inset: 0 !important;
-                top: 0 !important;
-                left: 0 !important;
-                right: 0 !important;
-                bottom: 0 !important;
-                width: 100vw !important;
-                height: 100vh !important;
-                height: 100dvh !important;
-                max-width: none !important;
-                max-height: none !important;
-                border-radius: 0 !important;
-                border: none !important;
-                box-shadow: none !important;
-                z-index: 2000 !important;
-            }
-            .assistant-header {
-                padding: 12px 14px;
-                border-bottom: 1.5px solid var(--border-color);
-            }
-            .assistant-messages {
-                padding: 14px;
-                gap: 10px;
-                font-size: .9rem;
-            }
-            .msg {
-                max-width: 88%;
-                padding: 10px 13px;
-                border-radius: 15px;
-            }
-            .assistant-suggestions {
-                padding: 8px 12px;
-                gap: 7px;
-            }
-            .suggestion-chip {
-                padding: 6px 11px;
-                font-size: .76rem;
-                border-radius: 999px;
-            }
-            .assistant-input-area {
-                padding: 10px 12px;
-                gap: 7px;
-            }
-            .assistant-input {
-                min-height: 42px;
-                padding: 9px 12px;
-                border-radius: 12px;
-                font-size: 16px;
-            }
-            .assistant-send,
-            .assistant-attach-btn {
-                width: 42px;
-                height: 42px;
-                border-radius: 12px;
-            }
-            .assistant-close,
-            .assistant-window.fullscreen-mode .assistant-close {
-                display: inline-flex;
-                width: auto;
-                height: 32px;
-                padding: 0 10px;
-                font-size: .8rem;
-                font-weight: 700;
-                gap: 4px;
-            }
+            .assistant-window { position: fixed; left: 10px; right: 10px; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); top: auto; width: auto; max-width: none; height: min(74dvh, 580px); max-height: calc(100dvh - 88px - env(safe-area-inset-bottom, 0px)); border: 1.5px solid var(--border-color); border-radius: 20px; box-shadow: 0 14px 32px rgba(15, 23, 42, .18); z-index: 1200; }
+            .assistant-window.fullscreen-mode { position: fixed !important; inset: 0 !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: 100vw !important; height: 100vh !important; height: 100dvh !important; max-width: none !important; max-height: none !important; border-radius: 0 !important; border: none !important; box-shadow: none !important; z-index: 2000 !important; }
+            .assistant-header { padding: 12px 14px; border-bottom: 1.5px solid var(--border-color); }
+            .assistant-messages { padding: 14px; gap: 10px; font-size: .9rem; }
+            .msg { max-width: 88%; padding: 10px 13px; border-radius: 15px; }
+            .assistant-suggestions { padding: 8px 12px; gap: 7px; }
+            .suggestion-chip { padding: 6px 11px; font-size: .76rem; border-radius: 999px; }
+            .assistant-input-area { padding: 10px 12px; gap: 7px; }
+            .assistant-input { min-height: 42px; padding: 9px 12px; border-radius: 12px; font-size: 16px; }
+            .assistant-send, .assistant-attach-btn { width: 42px; height: 42px; border-radius: 12px; }
+            .assistant-close, .assistant-window.fullscreen-mode .assistant-close { display: inline-flex; width: auto; height: 32px; padding: 0 10px; font-size: .8rem; font-weight: 700; gap: 4px; }
             .app-footer { flex-direction: column; align-items: flex-start; padding: 14px; gap: 10px; }
             .footer-meta { width: 100%; justify-content: space-between; }
         }
-        @media (max-width: 480px) {
-            h1 { font-size: 1.3rem; }
-            .dashboard { grid-template-columns: 1fr; }
-            .metric-value { font-size: 2rem; }
-            .actions-row { grid-template-columns: 1fr; }
-            .spec-grid { grid-template-columns: 1fr; }
-        }
-        @media (display-mode: standalone) {
-            .top-accent-bar { height: 3px; margin-bottom: 12px; }
-            #btn-install-app { display: none !important; }
-        }
-        @media (display-mode: standalone) and (max-width: 768px) {
-            html { font-size: 16px; }
-            body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
-            .mobile-bottom-nav { display: flex; }
-            .assistant-fab { display: none !important; }
-        }
+        @media (max-width: 480px) { h1 { font-size: 1.3rem; } .dashboard { grid-template-columns: 1fr; } .metric-value { font-size: 2rem; } .actions-row { grid-template-columns: 1fr; } .spec-grid { grid-template-columns: 1fr; } }
+        @media (display-mode: standalone) { .top-accent-bar { height: 3px; margin-bottom: 12px; } #btn-install-app { display: none !important; } }
+        @media (display-mode: standalone) and (max-width: 768px) { html { font-size: 16px; } body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); } .mobile-bottom-nav { display: flex; } .assistant-fab { display: none !important; } }
     </style>
 </head>
 <body id="main-body">
@@ -564,7 +382,7 @@
         <div class="header-title-wrapper">
             <div class="header-badge-row">
                 <h1>Panel de Control y Métricas Pro</h1>
-                <span class="software-badge" onclick="abrirModalNovedades()" title="Haz clic para ver el registro de cambios (Changelog)">v4.4.0 • 2026 • App Móvil + IA Local • MIT 📋</span>
+                <span class="software-badge" onclick="abrirModalNovedades()" title="Haz clic para ver el registro de cambios (Changelog)">v4.4.1 • 2026 • App Móvil + IA Local • MIT 📋</span>
             </div>
             <p class="subtitle">Consola inteligente de seguimiento diario con alertas escalonadas, procesamiento local y memoria evolutiva</p>
         </div>
@@ -721,7 +539,7 @@
     <footer class="app-footer">
         <div class="footer-brand">
             <span class="footer-title">📊 Panel de Control y Métricas Pro</span>
-            <span class="version-pill" id="footer-version-badge">v4.4.0</span>
+            <span class="version-pill" id="footer-version-badge">v4.4.1</span>
             <span>• <strong id="footer-year">2026</strong> • Licencia MIT</span>
         </div>
         <div class="footer-meta">
@@ -731,7 +549,22 @@
     </footer>
 </div>
 
-<!-- MODALES -->
+<!-- MODAL DE AUDITORÍA DE IMPORTACIÓN -->
+<div class="modal-overlay" id="modalAuditoriaImportacion">
+    <div class="modal-card" style="max-width:520px;">
+        <div class="modal-header">
+            <h3 id="tituloAuditoriaImportacion">Verificación de Archivo JSON</h3>
+            <button class="close-btn" onclick="resolverAuditoriaImportacion(false)">×</button>
+        </div>
+        <div id="cuerpoAuditoriaImportacion"></div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="btnCancelarAuditoria" onclick="resolverAuditoriaImportacion(false)">Cancelar importación</button>
+            <button type="button" class="btn btn-accent" id="btnContinuarAuditoria" onclick="resolverAuditoriaImportacion(true)">Continuar de todas formas</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODALES EXISTENTES -->
 <div class="modal-overlay" id="modalAlertasCalendario">
     <div class="modal-card" style="max-width:440px;">
         <div class="modal-header"><h3>🔔 Configurar Avisos de Entregas</h3><button class="close-btn" onclick="cerrarModalAlertas()">×</button></div>
@@ -757,7 +590,7 @@
         <p style="font-size:.85rem;color:var(--secondary);line-height:1.5;">Suite integral de seguimiento académico con motor NLP nativo 100% autónomo, mini-calendario con alertas escalonadas, calculadora de nota necesaria, autoguardado local continuo y memoria temporal auto-comprimible a 4 meses. Bajo Licencia MIT.</p>
         <div class="spec-grid">
             <div class="spec-box"><div class="spec-label">Programa</div><div class="spec-val">Métricas Pro NLP</div></div>
-            <div class="spec-box"><div class="spec-label">Versión Actual</div><div class="spec-val" id="modal-version-val">v4.4.0 (Build 2026)</div></div>
+            <div class="spec-box"><div class="spec-label">Versión Actual</div><div class="spec-val" id="modal-version-val">v4.4.1 (Build 2026)</div></div>
             <div class="spec-box"><div class="spec-label">Motor IA Local</div><div class="spec-val">NLP Nativo + Coseno TF-IDF</div></div>
             <div class="spec-box"><div class="spec-label">Licencia y Uso</div><div class="spec-val">MIT (Uso libre / académico)</div></div>
         </div>
@@ -767,14 +600,11 @@
 
 <div class="modal-overlay" id="modalNovedades">
     <div class="modal-card" style="max-width:500px;">
-        <div class="modal-header"><h3>📋 Novedades y Correcciones (v4.4.0)</h3><button class="close-btn" onclick="cerrarModalNovedades()">×</button></div>
+        <div class="modal-header"><h3>📋 Novedades y Correcciones (v4.4.1)</h3><button class="close-btn" onclick="cerrarModalNovedades()">×</button></div>
         <div style="font-size:.85rem;color:var(--secondary);line-height:1.6;max-height:300px;overflow-y:auto;padding-right:4px;">
-            <p style="margin-bottom:8px;"><strong>🛡️ Auditoría Personalizada de Importación:</strong> Mensajes específicos según el caso (código peligroso, JSON sin firma, firma distinta o cambios en los datos).</p>
-            <p style="margin-bottom:8px;"><strong>📱🖥️ v4.4.0:</strong> Optimización móvil integral con barra de navegación inferior táctil, prevención de zoom automático en campos, áreas seguras y soporte <strong>PWA / WebAPK en Chrome</strong> (<code>display: standalone</code>) con botón <em>Instalar App</em>.</p>
-            <p style="margin-bottom:8px;"><strong>🚀 v4.3.0:</strong> Mini-calendario visual interactivo, avisos escalonados configurables (7, 3, 1 y -1 días) con silencio individual o global, bloque <em>Enfoque de Hoy</em> y calculadora de nota necesaria.</p>
-            <p style="margin-bottom:8px;"><strong>✨ v4.2.4:</strong> Modal de valoración con estrellas, diagnóstico opcional del último error de sesión y envío limpio vía Web3Forms.</p>
-            <p style="margin-bottom:8px;"><strong>✨ v4.2.3:</strong> Autoguardado continuo en almacenamiento local y archivo <code>.json</code> vinculado, ponderación porcentual y asistente NLP con memoria evolutiva.</p>
-            <p><strong>✨ v4.2.0–4.2.2:</strong> Resúmenes en PDF/TXT, organizador de tareas, planes de estudio por días y predicciones por categoría.</p>
+            <p style="margin-bottom:8px;"><strong>🛡️ v4.4.1:</strong> Avisos dedicados y claros al importar: alerta de código malicioso, aviso de archivo alterado/modificado respecto a su firma y aviso de ausencia de firma con detalle de riesgos y confirmación si es de confianza.</p>
+            <p style="margin-bottom:8px;"><strong>📱🖥️ v4.4.0:</strong> Optimización móvil integral con barra de navegación inferior táctil, prevención de zoom automático en campos, áreas seguras y soporte <strong>PWA / WebAPK en Chrome</strong>.</p>
+            <p style="margin-bottom:8px;"><strong>🚀 v4.3.0:</strong> Mini-calendario visual interactivo, avisos escalonados configurables (7, 3, 1 y -1 días), bloque <em>Enfoque de Hoy</em> y calculadora de nota necesaria.</p>
         </div>
         <div style="display:flex;justify-content:flex-end;margin-top:16px;"><button class="btn btn-accent" onclick="cerrarModalNovedades()">Cerrar</button></div>
     </div>
@@ -951,8 +781,8 @@
 <script>
     const APP_INFO = {
         nombre: "Panel de Control y Métricas Pro",
-        version: "4.4.0",
-        versionLabel: "v4.4.0",
+        version: "4.4.1",
+        versionLabel: "v4.4.1",
         anioDesarrollo: 2026,
         urlManifestRemoto: "https://gist.githubusercontent.com/JUAN3000-CMD/3b1f763a744b03a0874f7972208d7c7e/raw/version.json"
     };
@@ -1172,7 +1002,7 @@
 
         if ('serviceWorker' in navigator && location.protocol === 'https:') {
             const swCode = `
-                const CACHE_NAME = 'metricas-pro-v4.4.0';
+                const CACHE_NAME = 'metricas-pro-v4.4.1';
                 self.addEventListener('install', e => {
                     e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll([self.registration.scope])).then(() => self.skipWaiting()));
                 });
@@ -1309,13 +1139,20 @@
     window.addEventListener('beforeunload', guardarTodoLocal);
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
+            if (document.getElementById('modalAuditoriaImportacion')?.style.display === 'flex') {
+                resolverAuditoriaImportacion(false);
+                return;
+            }
             document.querySelectorAll('.modal-overlay').forEach(m => { if (m.style.display === 'flex') (m.id === 'modalConfig' ? cerrarModal() : m.style.display = 'none'); });
             const win = document.getElementById('assistantWindow');
             if (win && win.style.display === 'flex') win.style.display = 'none';
         }
     });
     document.addEventListener('click', e => {
-        if (e.target.classList?.contains('modal-overlay')) (e.target.id === 'modalConfig' ? cerrarModal() : e.target.style.display = 'none');
+        if (e.target.classList?.contains('modal-overlay')) {
+            if (e.target.id === 'modalAuditoriaImportacion') resolverAuditoriaImportacion(false);
+            else (e.target.id === 'modalConfig' ? cerrarModal() : e.target.style.display = 'none');
+        }
     });
 
     function compararVersionesSemver(v1, v2) {
@@ -2701,125 +2538,89 @@
 
     async function generarFirmaIntegridad(payload) {
         const canon = JSON.stringify({
-            m: payload.modulos.map(x => [x.id, x.nombre]),
-            n: Object.keys(payload.notasCurso).sort().reduce((acc, k) => { acc[k] = payload.notasCurso[k].map(item => [Number(item.val), Number(item.peso)]); return acc; }, {}),
+            m: (payload.modulos || []).map(x => [x.id, x.nombre]),
+            n: Object.keys(payload.notasCurso || {}).sort().reduce((acc, k) => {
+                acc[k] = (payload.notasCurso[k] || []).map(item => [Number(item.val), Number(item.peso), String(item.tipo || 'tareas')]);
+                return acc;
+            }, {}),
             u: Number(payload.umbralObjetivo),
-            r: payload.metaModulosRequeridos === null ? null : Number(payload.metaModulosRequeridos)
+            r: payload.metaModulosRequeridos === null || payload.metaModulosRequeridos === undefined ? null : Number(payload.metaModulosRequeridos),
+            e: payload.eventosCalendario || [],
+            p: payload.ponderacionesPorcentaje || {},
+            a: payload.configAlertasCal || { dias: [7, 3, 1, -1], silenciado: false }
         });
-        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('INTEGRITY_V3::' + canon + '::ANALYTICS_PRO'));
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('INTEGRITY_V4::' + canon + '::ANALYTICS_PRO'));
         return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
-    function detectarCodigoMaliciosoJSON(valor, ruta = 'root', hallazgos = []) {
-        if (hallazgos.length >= 8) return hallazgos;
+    function detectarCodigoMaliciosoJSON(valor, rawTexto = '', ruta = 'root', hallazgos = []) {
         const patronesMaliciosos = [
-            { reg: /<\s*script\b/i, desc: 'Etiqueta <script>' },
-            { reg: /<\s*(?:iframe|object|embed|link|meta|base|form)\b/i, desc: 'Etiqueta HTML activa/embebida' },
-            { reg: /javascript\s*:/i, desc: 'Esquema javascript:' },
-            { reg: /data\s*:\s*text\/html/i, desc: 'URI data:text/html' },
-            { reg: /vbscript\s*:/i, desc: 'Esquema vbscript:' },
-            { reg: /\bon[a-z]{2,24}\s*=/i, desc: 'Manejador de evento inline (on...=)' },
-            { reg: /\b(?:eval|new\s+Function|setTimeout\s*\(\s*['"]|setInterval\s*\(\s*['"]|document\.write|document\.cookie|localStorage\.clear|sessionStorage\.clear)\b/i, desc: 'Llamada/acceso JS peligroso' },
-            { reg: /\b(?:innerHTML|outerHTML|insertAdjacentHTML)\b/i, desc: 'Inyección DOM (*HTML)' }
+            { reg: /<\s*script\b/i, desc: 'Contiene etiqueta <script> (posible ejecución de scripts)' },
+            { reg: /<\s*(?:iframe|object|embed|link|meta|base|form)\b/i, desc: 'Contiene etiquetas HTML activas o embebidas' },
+            { reg: /javascript\s*:/i, desc: 'Contiene protocolo javascript:' },
+            { reg: /data\s*:\s*text\/html/i, desc: 'Contiene URI data:text/html' },
+            { reg: /vbscript\s*:/i, desc: 'Contiene protocolo vbscript:' },
+            { reg: /\bon[a-z]{2,24}\s*=/i, desc: 'Contiene manejadores de eventos inline (onload, onclick, onerror...)' },
+            { reg: /\b(?:eval|new\s+Function|setTimeout\s*\(\s*['"]|setInterval\s*\(\s*['"]|document\.write|document\.cookie|localStorage\.clear|sessionStorage\.clear)\b/i, desc: 'Contiene llamadas o accesos peligrosos de JavaScript' },
+            { reg: /\b(?:innerHTML|outerHTML|insertAdjacentHTML)\b/i, desc: 'Contiene inyección directa en el DOM' }
         ];
+
+        if (typeof rawTexto === 'string' && rawTexto.trim()) {
+            for (const p of patronesMaliciosos) {
+                if (p.reg.test(rawTexto) && !hallazgos.some(h => h.includes(p.desc))) {
+                    hallazgos.push(`En el archivo: ${p.desc}`);
+                }
+            }
+        }
 
         if (typeof valor === 'string') {
             for (const p of patronesMaliciosos) {
                 if (p.reg.test(valor)) {
-                    hallazgos.push(`${ruta}: ${p.desc}`);
-                    break;
+                    const msg = `${ruta}: ${p.desc}`;
+                    if (!hallazgos.includes(msg)) hallazgos.push(msg);
                 }
             }
         } else if (Array.isArray(valor)) {
-            valor.forEach((item, idx) => detectarCodigoMaliciosoJSON(item, `${ruta}[${idx}]`, hallazgos));
+            valor.forEach((item, idx) => detectarCodigoMaliciosoJSON(item, '', `${ruta}[${idx}]`, hallazgos));
         } else if (valor && typeof valor === 'object') {
             Object.keys(valor).forEach(k => {
                 if (['__proto__', 'constructor', 'prototype'].includes(k)) {
                     hallazgos.push(`${ruta}.${k}: Clave de prototipo peligrosa`);
                 }
-                detectarCodigoMaliciosoJSON(valor[k], `${ruta}.${k}`, hallazgos);
+                detectarCodigoMaliciosoJSON(valor[k], '', `${ruta}.${k}`, hallazgos);
             });
         }
-        return hallazgos;
+        return hallazgos.slice(0, 10);
     }
 
-    function construirAvisoSinFirma(archivo) {
-        return (
-            `⚠️ Archivo sin firma digital (${archivo.name})\n\n` +
-            `Este .json no incluye firma de integridad (integridadSHA256). ` +
-            `Suele ocurrir con respaldos antiguos o archivos creados fuera de la exportación firmada.\n\n` +
-            `¿Deseas importar estos datos de todas formas?`
-        );
-    }
+    let resolverAuditoriaActual = null;
 
-    function construirAvisoFirmaDistinta(archivo, hashRecibido, firmaCalc) {
-        return (
-            `🔐 Firma digital no coincidente (${archivo.name})\n\n` +
-            `La firma del archivo no coincide con el cálculo actual sobre sus datos.\n` +
-            `Posibles motivos:\n` +
-            `• El .json fue modificado a mano o generado con otra estructura/versión.\n` +
-            `• Se alteró algún campo protegido tras exportarlo.\n\n` +
-            `Firma recibida: ${hashRecibido.slice(0, 12)}...\n` +
-            `Firma esperada: ${firmaCalc.slice(0, 12)}...\n\n` +
-            `¿Deseas continuar e importar el archivo bajo tu responsabilidad?`
-        );
-    }
+    function mostrarModalAuditoria({ titulo, nivel = 'warning', resumenHtml, detalles = [], textoContinuar = 'Continuar de todas formas', esPeligroso = false }) {
+        return new Promise(resolve => {
+            resolverAuditoriaActual = resolve;
+            document.getElementById('tituloAuditoriaImportacion').textContent = titulo;
+            const btnCont = document.getElementById('btnContinuarAuditoria');
+            btnCont.textContent = textoContinuar;
+            btnCont.className = esPeligroso ? 'btn btn-danger' : 'btn btn-accent';
 
-    function construirAvisoCodigoPeligroso(archivo, amenazas) {
-        return (
-            `🚨 PELIGRO: Posible código malicioso en ${archivo.name}\n\n` +
-            `Se detectaron elementos potencialmente peligrosos:\n` +
-            amenazas.map(a => `• ${a}`).join('\n') +
-            `\n\nCargar contenido sospechoso puede suponer un riesgo de seguridad en el navegador.\n` +
-            `¿Estás seguro de que deseas continuar?`
-        );
-    }
+            const listaHTML = detalles.length
+                ? `<ul class="audit-list">${detalles.map(d => `<li>${escaparHTML(d)}</li>`).join('')}</ul>`
+                : '';
 
-    function construirAvisoCambiosDatos(archivo, cambios) {
-        return (
-            `📝 Cambios detectados al importar ${archivo.name}\n\n` +
-            `Se sobrescribirán los siguientes datos del panel:\n` +
-            cambios.join('\n') +
-            `\n\n¿Deseas aplicar estos cambios ahora?`
-        );
-    }
-
-    function detectarCambiosImportacion(candidato) {
-        const cambios = [];
-        const modCandidatos = sanearModulos(candidato.modulos || []);
-        const notasCandidatas = sanearNotas(candidato.notasCurso || {}, modCandidatos);
-        const umbralCandidato = Number.isFinite(Number(candidato.umbralObjetivo)) ? Number(candidato.umbralObjetivo) : 7.00;
-        const metaCandidata = candidato.metaModulosRequeridos ?? null;
-
-        if (JSON.stringify(modulos) !== JSON.stringify(modCandidatos)) {
-            cambios.push(`• Categorías modificadas (${modulos.length} ➜ ${modCandidatos.length})`);
-        }
-
-        const codigos = new Set([...modulos.map(m => m.id), ...modCandidatos.map(m => m.id)]);
-        codigos.forEach(id => {
-            const prevN = notasCurso[id] || [];
-            const nextN = notasCandidatas[id] || [];
-            if (JSON.stringify(prevN) !== JSON.stringify(nextN)) {
-                cambios.push(`• Notas en [${id}]: ${JSON.stringify(prevN)} ➜ ${JSON.stringify(nextN)}`);
-            }
+            document.getElementById('cuerpoAuditoriaImportacion').innerHTML = `
+                <div class="audit-box ${nivel}">
+                    ${resumenHtml}
+                    ${listaHTML}
+                </div>`;
+            setModalDisplay('modalAuditoriaImportacion', true);
         });
+    }
 
-        if (umbralObjetivo !== umbralCandidato) {
-            cambios.push(`• Umbral objetivo: ${umbralObjetivo.toFixed(2)} ➜ ${umbralCandidato.toFixed(2)}`);
-        }
-        if (metaModulosRequeridos !== metaCandidata) {
-            cambios.push(`• Meta de categorías: ${metaModulosRequeridos ?? 'auto'} ➜ ${metaCandidata ?? 'auto'}`);
-        }
-        if (JSON.stringify(eventosCalendario) !== JSON.stringify(candidato.eventosCalendario || [])) {
-            cambios.push(`• Eventos del calendario modificados (${eventosCalendario.length} ➜ ${(candidato.eventosCalendario || []).length})`);
-        }
-        if (JSON.stringify(ponderacionesPorcentaje) !== JSON.stringify(candidato.ponderacionesPorcentaje || {})) {
-            cambios.push('• Ponderaciones porcentuales modificadas');
-        }
-        if (JSON.stringify(configAlertasCal) !== JSON.stringify(candidato.configAlertasCal || configAlertasCal)) {
-            cambios.push('• Configuración de alertas de calendario modificada');
-        }
-        return cambios;
+    function resolverAuditoriaImportacion(aceptar) {
+        setModalDisplay('modalAuditoriaImportacion', false);
+        const fn = resolverAuditoriaActual;
+        resolverAuditoriaActual = null;
+        if (typeof fn === 'function') fn(Boolean(aceptar));
     }
 
     async function exportarDatos() {
@@ -2837,11 +2638,20 @@
                 const rawTexto = String(e.target.result || '');
                 const parsed = JSON.parse(rawTexto);
 
-                const amenazas = detectarCodigoMaliciosoJSON(parsed);
+                // 1. Aviso explícito si tiene código malicioso
+                const amenazas = detectarCodigoMaliciosoJSON(parsed, rawTexto);
                 if (amenazas.length > 0) {
-                    if (!confirm(construirAvisoCodigoPeligroso(archivo, amenazas))) {
+                    const seguirMalicioso = await mostrarModalAuditoria({
+                        titulo: '🚨 Alerta: El archivo contiene código malicioso',
+                        nivel: 'danger',
+                        esPeligroso: true,
+                        textoContinuar: 'Continuar bajo mi riesgo',
+                        resumenHtml: `<strong>¡Advertencia de seguridad!</strong> El archivo <strong>${escaparHTML(archivo.name)}</strong> contiene patrones asociados a código malicioso o inyección. Cargarlo puede comprometer tu sesión o datos en el navegador.<br><br>Elementos detectados:`,
+                        detalles: amenazas
+                    });
+                    if (!seguirMalicioso) {
                         event.target.value = '';
-                        alert('🛡️ Importación cancelada por seguridad.');
+                        alert('🛡️ Importación cancelada: se bloqueó un archivo con código malicioso.');
                         return;
                     }
                 }
@@ -2851,33 +2661,57 @@
                 const metaCandidata = parsed.metaModulosRequeridos ?? null;
                 const modulosCandidatos = parsed.modulos || [];
                 const notasCandidatas = parsed.notasCurso || {};
+                const eventosCandidatos = Array.isArray(parsed.eventosCalendario) ? parsed.eventosCalendario : [];
+                const pondCandidatas = (parsed.ponderacionesPorcentaje && typeof parsed.ponderacionesPorcentaje === 'object') ? parsed.ponderacionesPorcentaje : {};
+                const alertasCandidatas = (parsed.configAlertasCal && typeof parsed.configAlertasCal === 'object') ? parsed.configAlertasCal : { dias: [7, 3, 1, -1], silenciado: false };
 
+                // 2. Aviso explícito si NO tiene firma, explicando riesgos y preguntando si es de confianza
                 if (!hashRecibido) {
-                    if (!confirm(construirAvisoSinFirma(archivo))) {
+                    const esDeConfianza = await mostrarModalAuditoria({
+                        titulo: '⚠️ Archivo sin firma digital',
+                        nivel: 'warning',
+                        esPeligroso: false,
+                        textoContinuar: 'Sí, es de confianza — Continuar',
+                        resumenHtml: `El archivo <strong>${escaparHTML(archivo.name)}</strong> <strong>no tiene firma digital</strong> (<code>integridadSHA256</code>).<br><br><strong>Riesgos:</strong> No se puede comprobar quién creó el archivo ni garantizar que no haya sido modificado o manipulado antes de importarlo.`,
+                        detalles: [
+                            'Sin firma digital no hay verificación criptográfica de integridad.',
+                            'Solo continúa si confías plenamente en el origen de este archivo.'
+                        ]
+                    });
+                    if (!esDeConfianza) {
                         event.target.value = '';
                         return;
                     }
                 } else {
+                    // 3. Aviso explícito si tiene firma pero el archivo fue alterado / modificado
                     const firmaCalc = await generarFirmaIntegridad({
                         modulos: modulosCandidatos,
                         notasCurso: notasCandidatas,
                         umbralObjetivo: umbralCandidato,
                         metaModulosRequeridos: metaCandidata,
-                        eventosCalendario: parsed.eventosCalendario || []
+                        eventosCalendario: eventosCandidatos,
+                        ponderacionesPorcentaje: pondCandidatas,
+                        configAlertasCal: alertasCandidatas
                     });
                     if (firmaCalc.toLowerCase() !== hashRecibido.toLowerCase()) {
-                        if (!confirm(construirAvisoFirmaDistinta(archivo, hashRecibido, firmaCalc))) {
+                        const motivosAlteracion = [
+                            'La firma digital del archivo no coincide con el contenido actual.',
+                            'El archivo ha sido alterado o editado después de firmarse, o proviene de otra estructura.',
+                            `Firma del archivo: ${hashRecibido.slice(0, 14)}...`,
+                            `Firma esperada: ${firmaCalc.slice(0, 14)}...`
+                        ];
+                        const seguirAlterado = await mostrarModalAuditoria({
+                            titulo: '🔐 Aviso: El archivo ha sido alterado',
+                            nivel: 'warning',
+                            esPeligroso: false,
+                            textoContinuar: 'Continuar de todas formas',
+                            resumenHtml: `Se detectó que <strong>${escaparHTML(archivo.name)}</strong> <strong>ha sido alterado o modificado</strong> respecto a su firma original.`,
+                            detalles: motivosAlteracion
+                        });
+                        if (!seguirAlterado) {
                             event.target.value = '';
                             return;
                         }
-                    }
-                }
-
-                const cambiosDetectados = detectarCambiosImportacion(parsed);
-                if (cambiosDetectados.length > 0) {
-                    if (!confirm(construirAvisoCambiosDatos(archivo, cambiosDetectados))) {
-                        event.target.value = '';
-                        return;
                     }
                 }
 
@@ -2885,9 +2719,9 @@
                 notasCurso = sanearNotas(notasCandidatas, modulos);
                 umbralObjetivo = umbralCandidato;
                 metaModulosRequeridos = metaCandidata;
-                eventosCalendario = Array.isArray(parsed.eventosCalendario) ? parsed.eventosCalendario : [];
-                if (parsed.ponderacionesPorcentaje && typeof parsed.ponderacionesPorcentaje === 'object') ponderacionesPorcentaje = parsed.ponderacionesPorcentaje;
-                if (parsed.configAlertasCal && typeof parsed.configAlertasCal === 'object') configAlertasCal = parsed.configAlertasCal;
+                eventosCalendario = eventosCandidatos;
+                ponderacionesPorcentaje = pondCandidatas;
+                configAlertasCal = alertasCandidatas;
                 if (parsed.version) { APP_INFO.version = parsed.version; localStorage.setItem('smr_ultima_version_aplicada', parsed.version); inicializarInfoSistema(); }
                 if (Array.isArray(parsed.memoriaEvolutiva)) { guardarMemoriaEvolutiva(parsed.memoriaEvolutiva); mantenerCicloVidaMemoria(); }
 
@@ -2895,8 +2729,8 @@
                 document.getElementById('valor-objetivo').innerText = umbralObjetivo.toFixed(2);
                 renderizarTabla(); renderizarMiniCalendario(); renderizarEventosCalendario(); evaluarAlertasCalendario(false);
                 const banner = document.getElementById('updateBanner'); if (banner) banner.style.display = 'none';
-                alert(hashRecibido ? '✅ ¡Datos importados y verificados con éxito!' : '⚠️ ¡Datos importados sin firma digital!');
-            } catch { alert('⛔ Error al procesar y verificar el archivo JSON.'); event.target.value = ''; }
+                alert('✅ Datos importados correctamente.');
+            } catch { alert('⛔ Error al leer el archivo JSON: formato inválido o corrupto.'); event.target.value = ''; }
         };
     }
 
