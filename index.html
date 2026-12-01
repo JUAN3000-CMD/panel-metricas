@@ -3,7 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel de Control y Métricas Pro (v4.3.0)</title>
+    <title>Panel de Control y Métricas Pro (v4.4.0)</title>
+    <meta name="theme-color" content="#2563eb" id="meta-theme-color">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Métricas Pro">
+    <link rel="manifest" id="dynamic-pwa-manifest">
+    <link rel="icon" id="dynamic-app-icon" type="image/svg+xml">
+    <link rel="apple-touch-icon" id="dynamic-apple-icon">
     <style>
         :root {
             --bg-body: #f8fafc;
@@ -46,7 +54,7 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: var(--font-stack); background: var(--bg-body); color: var(--primary); line-height: 1.5; transition: background-color .3s, color .3s; padding-bottom: 80px; }
         .top-accent-bar { height: 4px; background: linear-gradient(90deg, var(--accent), #6366f1, #10b981); width: 100%; margin-bottom: 24px; }
-        .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+        .container { max-width: 1340px; margin: 0 auto; padding: 0 28px; }
 
         .update-banner, .deadline-alert-bar { border-radius: 14px; padding: 12px 16px; margin-bottom: 18px; display: none; justify-content: space-between; align-items: center; gap: 12px; }
         .update-banner { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1.5px solid #3b82f6; }
@@ -103,7 +111,7 @@
         .calc-result { background: var(--accent-light); border: 1.5px solid rgba(37, 99, 235, .3); border-radius: 10px; padding: 10px 12px; font-size: .84rem; color: var(--primary); line-height: 1.45; }
 
         /* Mini Calendario + Agenda */
-        .calendar-grid { display: grid; grid-template-columns: 270px 1fr; gap: 20px; align-items: start; }
+        .calendar-grid { display: grid; grid-template-columns: 305px 1fr; gap: 22px; align-items: start; }
         .mini-cal-box { background: var(--bg-body); border: 1.5px solid var(--border-color); border-radius: 12px; padding: 12px; }
         .mini-cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: .82rem; font-weight: 800; }
         .mini-cal-nav { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--primary); width: 24px; height: 24px; border-radius: 6px; cursor: pointer; font-weight: 800; }
@@ -183,7 +191,7 @@
         .spec-val { font-size: .9rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
 
         .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, .6); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 16px; }
-        .modal-card { background: var(--bg-card); border: 2px solid var(--border-color); border-radius: 18px; padding: 24px; width: 100%; max-width: 480px; box-shadow: var(--shadow-md); max-height: 90vh; overflow-y: auto; }
+        .modal-card { background: var(--bg-card); border: 2px solid var(--border-color); border-radius: 18px; padding: 26px; width: 100%; max-width: 540px; box-shadow: var(--shadow-md); max-height: 90vh; overflow-y: auto; }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
         .modal-header h3 { color: var(--primary); font-size: 1.15rem; font-weight: 800; }
         .close-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--secondary); padding: 4px; }
@@ -197,7 +205,7 @@
         .assistant-fab:hover { transform: scale(1.08); background: var(--accent-hover); }
         .assistant-fab.dnd-muted { background: var(--purple); }
 
-        .assistant-window { position: fixed; bottom: 88px; right: 20px; width: 400px; max-width: calc(100vw - 40px); height: 510px; max-height: calc(100vh - 110px); background: var(--bg-card); border: 2px solid var(--border-color); border-radius: 18px; box-shadow: var(--shadow-md); display: none; flex-direction: column; z-index: 1100; overflow: hidden; }
+        .assistant-window { position: fixed; bottom: 88px; right: 20px; width: 450px; max-width: calc(100vw - 40px); height: 560px; max-height: calc(100vh - 110px); background: var(--bg-card); border: 2px solid var(--border-color); border-radius: 18px; box-shadow: var(--shadow-md); display: none; flex-direction: column; z-index: 1100; overflow: hidden; }
         .assistant-header { background: var(--bg-body); padding: 12px 16px; border-bottom: 2px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
         .assistant-title { font-size: .95rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 6px; }
         .assistant-header-actions { display: flex; gap: 6px; align-items: center; }
@@ -237,31 +245,105 @@
         .summary-download-btn.pdf-btn:hover { background: var(--success); color: #fff; }
         .attached-topic-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent); padding: 4px 10px; border-radius: 999px; font-size: .74rem; font-weight: 700; margin: 0 12px 6px; max-width: calc(100% - 24px); }
 
+
+        /* Modo App Móvil & PWA Standalone */
+        html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; font-size: 18px; }
+        @media (max-width: 768px) { html { font-size: 16px; } }
+        body {
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+        }
+        button, .btn, .suggestion-chip, .mini-cal-day, .star-btn, select, input {
+            touch-action: manipulation;
+        }
+        .btn-install-app {
+            background: linear-gradient(135deg, var(--accent), #4f46e5);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, .28);
+        }
+        .btn-install-app:hover { filter: brightness(1.06); }
+        .mobile-bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: var(--bg-card);
+            border-top: 1.5px solid var(--border-color);
+            padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+            z-index: 1050;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -4px 16px rgba(0, 0, 0, .08);
+        }
+        .mobile-nav-item {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            font-family: var(--font-stack);
+            font-size: .68rem;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 5px 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            flex: 1;
+            min-height: 44px;
+            justify-content: center;
+        }
+        .mobile-nav-item span.nav-ico { font-size: 1.15rem; line-height: 1; }
+        .mobile-nav-item.active, .mobile-nav-item:active { color: var(--accent); background: var(--accent-light); }
+        .install-step-card {
+            background: var(--bg-body);
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            font-size: .84rem;
+            line-height: 1.5;
+        }
+
         @media (max-width: 900px) { .charts-grid, .daily-grid, .calendar-grid { grid-template-columns: 1fr; } }
         @media (max-width: 768px) {
-            .container { padding: 0 16px; }
-            header { align-items: flex-start; padding-bottom: 16px; }
-            h1 { font-size: 1.55rem; }
-            .header-actions { width: 100%; justify-content: flex-start; }
-            .header-actions > button { flex: 1; justify-content: center; min-width: 110px; font-size: .8rem; padding: 8px 10px; }
-            .dashboard { grid-template-columns: 1fr 1fr; gap: 12px; }
-            .metric-card { padding: 16px; border-radius: 14px; }
-            .metric-value { font-size: 1.9rem; }
-            .chart-card, .table-container, .control-panel, .calendar-section { padding: 16px; border-radius: 14px; margin-bottom: 16px; }
-            .search-box { width: 100%; }
+            body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+            .top-accent-bar { margin-bottom: 14px; }
+            .container { padding: 0 14px; }
+            header { align-items: flex-start; padding-bottom: 14px; margin-bottom: 16px; gap: 12px; }
+            h1 { font-size: 1.42rem; }
+            .subtitle { font-size: .82rem; }
+            .header-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+            .header-actions > button { width: 100%; justify-content: center; min-height: 40px; font-size: .79rem; padding: 8px 10px; }
+            .header-actions > .btn-install-app { grid-column: 1 / -1; }
+            .dashboard { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+            .metric-card { padding: 14px; border-radius: 14px; }
+            .metric-value { font-size: 1.8rem; }
+            .btn-tctrl, .btn-tmode, .btn-edit-target { min-height: 32px; }
+            .chart-card, .table-container, .control-panel, .calendar-section { padding: 14px; border-radius: 14px; margin-bottom: 14px; }
+            .event-form-row { flex-direction: column; }
+            .event-form-row .input-text, .event-form-row .select-weight, .event-form-row .btn { max-width: none !important; width: 100%; min-height: 40px; font-size: 16px; }
+            .search-box { width: 100%; min-height: 42px; font-size: 16px; }
             .actions-row { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-            .actions-row .btn { width: 100%; font-size: .8rem; padding: 9px 10px; }
-            .app-footer { flex-direction: column; align-items: flex-start; padding: 16px; gap: 12px; }
+            .actions-row .btn { width: 100%; min-height: 42px; font-size: .8rem; padding: 9px 10px; }
+            .input-note, .select-weight, .input-text, .assistant-input { font-size: 16px; }
+            .btn-plus { width: 38px; height: 38px; }
+            .mobile-bottom-nav { display: flex; }
+            .assistant-fab { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); right: 14px; width: 52px; height: 52px; }
+            .assistant-window { bottom: calc(128px + env(safe-area-inset-bottom, 0px)); right: 12px; width: calc(100vw - 24px); max-width: none; height: 64vh; }
+            .app-footer { flex-direction: column; align-items: flex-start; padding: 14px; gap: 10px; }
             .footer-meta { width: 100%; justify-content: space-between; }
         }
         @media (max-width: 480px) {
-            h1 { font-size: 1.35rem; }
+            h1 { font-size: 1.3rem; }
             .dashboard { grid-template-columns: 1fr; }
-            .metric-value { font-size: 2.1rem; }
+            .metric-value { font-size: 2rem; }
             .actions-row { grid-template-columns: 1fr; }
             .spec-grid { grid-template-columns: 1fr; }
-            .assistant-fab { bottom: 16px; right: 16px; width: 50px; height: 50px; font-size: 1.3rem; }
-            .assistant-window { bottom: 76px; right: 12px; width: calc(100vw - 24px); max-width: none; height: 70vh; }
+        }
+        @media (display-mode: standalone) {
+            .top-accent-bar { height: 3px; margin-bottom: 12px; }
+            #btn-install-app { display: none !important; }
         }
     </style>
 </head>
@@ -295,11 +377,12 @@
         <div class="header-title-wrapper">
             <div class="header-badge-row">
                 <h1>Panel de Control y Métricas Pro</h1>
-                <span class="software-badge" onclick="abrirModalNovedades()" title="Haz clic para ver el registro de cambios (Changelog)">v4.3.0 • 2026 • IA Local • MIT 📋</span>
+                <span class="software-badge" onclick="abrirModalNovedades()" title="Haz clic para ver el registro de cambios (Changelog)">v4.4.0 • 2026 • App Móvil + IA Local • MIT 📋</span>
             </div>
             <p class="subtitle">Consola inteligente de seguimiento diario con alertas escalonadas, procesamiento local y memoria evolutiva</p>
         </div>
         <div class="header-actions">
+            <button id="btn-install-app" class="btn btn-install-app" onclick="instalarComoAppMovil()" title="Instalar en Chrome como aplicación independiente (WebAPK / PWA)">📲 Instalar App</button>
             <button id="btn-save-status" class="btn-save-status" onclick="crearYVincularJSON()" title="Pulsa para crear el .json y activar el autoguardado automático">⚠️ Crear .json</button>
             <button class="btn btn-secondary" onclick="alternarNoMolestar()" id="btn-dnd" title="Silenciar avisos automáticos del asistente">🔔 Avisos: ON</button>
             <button class="btn btn-secondary" onclick="abrirModalValorar()" title="Enviar valoración o reporte de error">⭐ Valorar</button>
@@ -443,7 +526,7 @@
     <footer class="app-footer">
         <div class="footer-brand">
             <span class="footer-title">📊 Panel de Control y Métricas Pro</span>
-            <span class="version-pill" id="footer-version-badge">v4.3.0</span>
+            <span class="version-pill" id="footer-version-badge">v4.4.0</span>
             <span>• <strong id="footer-year">2026</strong> • Licencia MIT</span>
         </div>
         <div class="footer-meta">
@@ -489,8 +572,9 @@
 
 <div class="modal-overlay" id="modalNovedades">
     <div class="modal-card" style="max-width:500px;">
-        <div class="modal-header"><h3>📋 Novedades y Correcciones (v4.3.0)</h3><button class="close-btn" onclick="cerrarModalNovedades()">×</button></div>
+        <div class="modal-header"><h3>📋 Novedades y Correcciones (v4.4.0)</h3><button class="close-btn" onclick="cerrarModalNovedades()">×</button></div>
         <div style="font-size:.85rem;color:var(--secondary);line-height:1.6;max-height:300px;overflow-y:auto;padding-right:4px;">
+            <p style="margin-bottom:8px;"><strong>📱🖥️ v4.4.0:</strong> Optimización móvil integral con barra de navegación inferior táctil, prevención de zoom automático en campos, áreas seguras y soporte <strong>PWA / WebAPK en Chrome</strong> (<code>display: standalone</code>) con botón <em>Instalar App</em>; además de escala tipográfica ampliada en escritorio (+12.5% base <code>18px</code>) y contenedor más ancho (<code>1340px</code>).</p>
             <p style="margin-bottom:8px;"><strong>🚀 v4.3.0:</strong> Mini-calendario visual interactivo, avisos escalonados configurables (7, 3, 1 y -1 días) con silencio individual o global, bloque <em>Enfoque de Hoy</em> y calculadora de nota necesaria.</p>
             <p style="margin-bottom:8px;"><strong>✨ v4.2.4:</strong> Modal de valoración con estrellas, diagnóstico opcional del último error de sesión y envío limpio vía Web3Forms.</p>
             <p style="margin-bottom:8px;"><strong>✨ v4.2.3:</strong> Autoguardado continuo en almacenamiento local y archivo <code>.json</code> vinculado, ponderación porcentual y asistente NLP con memoria evolutiva.</p>
@@ -611,6 +695,37 @@
     </div>
 </div>
 
+<div class="modal-overlay" id="modalInstalarApp">
+    <div class="modal-card" style="max-width:460px;">
+        <div class="modal-header"><h3>📲 Instalar como App en Chrome</h3><button class="close-btn" onclick="cerrarModalInstalarApp()">×</button></div>
+        <p style="font-size:.84rem;color:var(--secondary);margin-bottom:12px;line-height:1.5;">Chrome en Android permite instalar este panel como una <strong>aplicación web independiente (WebAPK)</strong>: aparece en tu cajón de aplicaciones, se abre a pantalla completa sin barra de direcciones y conserva tus datos locales.</p>
+        <div id="installAppStatusBox" class="install-step-card"></div>
+        <div class="install-step-card">
+            <strong>🤖 En Chrome (Android):</strong><br>
+            1. Abre este enlace <code>https://</code> en <strong>Google Chrome</strong>.<br>
+            2. Pulsa el menú <strong>⋮</strong> (arriba a la derecha) → <strong>Añadir a pantalla de inicio</strong> o <strong>Instalar aplicación</strong>.<br>
+            3. Selecciona <strong>Instalar</strong> (Chrome creará una app real, no un simple marcador).
+        </div>
+        <div class="install-step-card" style="margin-bottom:16px;">
+            <strong>🍎 En Safari (iPhone / iPad):</strong><br>
+            Pulsa <strong>Compartir (□↑)</strong> → <strong>Añadir a pantalla de inicio</strong>.
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" onclick="cerrarModalInstalarApp()">Cerrar</button>
+            <button type="button" class="btn btn-install-app" id="btnConfirmarInstallPrompt" style="display:none;" onclick="ejecutarPromptInstalacionNativo()">📲 Instalar ahora</button>
+        </div>
+    </div>
+</div>
+
+<!-- BARRA DE NAVEGACIÓN INFERIOR MÓVIL -->
+<nav class="mobile-bottom-nav" aria-label="Navegación rápida móvil">
+    <button type="button" class="mobile-nav-item active" onclick="navegarSeccionMovil('.dashboard', this)"><span class="nav-ico">📊</span><span>Panel</span></button>
+    <button type="button" class="mobile-nav-item" onclick="navegarSeccionMovil('.daily-grid', this)"><span class="nav-ico">🎯</span><span>Hoy</span></button>
+    <button type="button" class="mobile-nav-item" onclick="navegarSeccionMovil('.calendar-section', this)"><span class="nav-ico">📅</span><span>Agenda</span></button>
+    <button type="button" class="mobile-nav-item" onclick="navegarSeccionMovil('.table-container', this)"><span class="nav-ico">📚</span><span>Notas</span></button>
+    <button type="button" class="mobile-nav-item" onclick="alternarAsistente()"><span class="nav-ico">🧠</span><span>IA Local</span></button>
+</nav>
+
 <!-- ASISTENTE FLOTANTE -->
 <button class="assistant-fab" id="assistantFab" onclick="alternarAsistente()" title="Abrir Asistente IA Local">💬</button>
 <div class="assistant-window" id="assistantWindow">
@@ -641,8 +756,8 @@
 <script>
     const APP_INFO = {
         nombre: "Panel de Control y Métricas Pro",
-        version: "4.3.0",
-        versionLabel: "v4.3.0",
+        version: "4.4.0",
+        versionLabel: "v4.4.0",
         anioDesarrollo: 2026,
         urlManifestRemoto: "https://gist.githubusercontent.com/JUAN3000-CMD/3b1f763a744b03a0874f7972208d7c7e/raw/version.json"
     };
@@ -838,7 +953,130 @@
         }
     }
 
+    let deferredInstallPrompt = null;
+
+    function inicializarModoAppPWA() {
+        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><rect x="108" y="250" width="56" height="154" rx="16" fill="#ffffff" opacity="0.9"/><rect x="192" y="190" width="56" height="214" rx="16" fill="#ffffff"/><rect x="276" y="135" width="56" height="269" rx="16" fill="#34d399"/><rect x="360" y="215" width="56" height="189" rx="16" fill="#ffffff" opacity="0.9"/></svg>`;
+        const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+        const iconEl = document.getElementById('dynamic-app-icon');
+        if (iconEl) iconEl.href = iconDataUrl;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 512; canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        const img = new Image();
+        img.onload = () => {
+            ctx.drawImage(img, 0, 0, 512, 512);
+            const pngUrl = canvas.toDataURL('image/png');
+            const appleIcon = document.getElementById('dynamic-apple-icon');
+            if (appleIcon) appleIcon.href = pngUrl;
+            registrarManifestDinamico(pngUrl);
+        };
+        img.onerror = () => registrarManifestDinamico(iconDataUrl);
+        img.src = iconDataUrl;
+
+        if ('serviceWorker' in navigator && location.protocol === 'https:') {
+            const swCode = `
+                const CACHE_NAME = 'metricas-pro-v4.4.0';
+                self.addEventListener('install', e => {
+                    e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./'])).then(() => self.skipWaiting()));
+                });
+                self.addEventListener('activate', e => {
+                    e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+                });
+                self.addEventListener('fetch', e => {
+                    if (e.request.method !== 'GET' || !e.request.url.startsWith(self.location.origin)) return;
+                    e.respondWith(fetch(e.request).then(res => {
+                        const clone = res.clone();
+                        caches.open(CACHE_NAME).then(c => c.put(e.request, clone));
+                        return res;
+                    }).catch(() => caches.match(e.request)));
+                });
+            `;
+            const swBlob = new Blob([swCode], { type: 'application/javascript' });
+            navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
+    }
+
+    function registrarManifestDinamico(iconUrl) {
+        const startUrl = location.href.split('#')[0];
+        const manifestObj = {
+            id: startUrl,
+            name: 'Panel de Control y Métricas Pro',
+            short_name: 'Métricas Pro',
+            description: 'Consola inteligente de seguimiento académico y métricas 100% local.',
+            start_url: startUrl,
+            scope: location.origin + location.pathname.replace(/[^/]*$/, ''),
+            display: 'standalone',
+            orientation: 'portrait-primary',
+            background_color: '#f8fafc',
+            theme_color: '#2563eb',
+            categories: ['education', 'productivity'],
+            icons: [
+                { src: iconUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+                { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+        };
+        const manifestEl = document.getElementById('dynamic-pwa-manifest');
+        if (manifestEl) {
+            manifestEl.href = URL.createObjectURL(new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' }));
+        }
+    }
+
+    window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const btn = document.getElementById('btn-install-app');
+        if (btn) btn.innerHTML = '📲 Instalar App';
+    });
+
+    window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        cerrarModalInstalarApp();
+        const btn = document.getElementById('btn-install-app');
+        if (btn) btn.style.display = 'none';
+    });
+
+    function instalarComoAppMovil() {
+        if (deferredInstallPrompt) {
+            ejecutarPromptInstalacionNativo();
+            return;
+        }
+        const statusBox = document.getElementById('installAppStatusBox');
+        const btnNativo = document.getElementById('btnConfirmarInstallPrompt');
+        const esStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (esStandalone) {
+            statusBox.innerHTML = '✅ <strong>Ya estás ejecutando el panel en modo App independiente.</strong>';
+            btnNativo.style.display = 'none';
+        } else if (location.protocol === 'file:') {
+            statusBox.innerHTML = '⚠️ <strong>Estás abriendo un archivo local (file://).</strong> Para que Chrome cree una App independiente (WebAPK), ábrelo desde tu enlace <code>https://</code> de GitHub Pages.';
+            btnNativo.style.display = 'none';
+        } else {
+            statusBox.innerHTML = '💡 <strong>Listo para instalar en Chrome:</strong> Si no aparece el diálogo automático, usa el menú <strong>⋮ → Instalar aplicación</strong> de Chrome.';
+            btnNativo.style.display = deferredInstallPrompt ? 'inline-flex' : 'none';
+        }
+        setModalDisplay('modalInstalarApp', true);
+    }
+
+    function cerrarModalInstalarApp() { setModalDisplay('modalInstalarApp', false); }
+
+    async function ejecutarPromptInstalacionNativo() {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        cerrarModalInstalarApp();
+    }
+
+    function navegarSeccionMovil(selector, btnEl) {
+        document.querySelectorAll('.mobile-nav-item').forEach(b => b.classList.remove('active'));
+        if (btnEl) btnEl.classList.add('active');
+        const target = document.querySelector(selector);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+        inicializarModoAppPWA();
         mantenerCicloVidaMemoria();
         inicializarInfoSistema();
         cargarTemaInicial();
@@ -1300,12 +1538,12 @@
         if (container && !container.children.length) container.innerHTML = `<div class="msg bot">${saludos[Math.floor(Math.random() * saludos.length)]}</div>`;
     }
     function cargarTemaInicial() {
-        if ((localStorage.getItem('smr_tema') || 'light') === 'dark') { document.body.setAttribute('data-theme', 'dark'); document.getElementById('btn-theme').innerText = '☀️ Tema'; }
+        if ((localStorage.getItem('smr_tema') || 'light') === 'dark') { document.body.setAttribute('data-theme', 'dark'); document.getElementById('btn-theme').innerText = '☀️ Tema'; document.getElementById('meta-theme-color')?.setAttribute('content', '#0b1120'); document.getElementById('meta-theme-color')?.setAttribute('content', '#0b1120'); }
     }
     function alternarTema() {
         const isDark = document.body.getAttribute('data-theme') === 'dark';
-        if (isDark) { document.body.removeAttribute('data-theme'); localStorage.setItem('smr_tema', 'light'); document.getElementById('btn-theme').innerText = '🌙 Tema'; }
-        else { document.body.setAttribute('data-theme', 'dark'); localStorage.setItem('smr_tema', 'dark'); document.getElementById('btn-theme').innerText = '☀️ Tema'; }
+        if (isDark) { document.body.removeAttribute('data-theme'); localStorage.setItem('smr_tema', 'light'); document.getElementById('btn-theme').innerText = '🌙 Tema'; document.getElementById('meta-theme-color')?.setAttribute('content', '#2563eb'); }
+        else { document.body.setAttribute('data-theme', 'dark'); localStorage.setItem('smr_tema', 'dark'); document.getElementById('btn-theme').innerText = '☀️ Tema'; document.getElementById('meta-theme-color')?.setAttribute('content', '#0b1120'); }
     }
     function cargarEstadoInicial() {
         try {
