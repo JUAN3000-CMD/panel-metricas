@@ -8,7 +8,7 @@ Consola inteligente de monitorización académica y rendimiento personal con mot
 
 Este proyecto está diseñado para adaptarse a cualquier entorno con un único código base:
 
-- **🌐 Versión Web (Siempre actualizada):** Accede directamente desde el navegador de tu ordenador o móvil a través de [GitHub Pages / Repositorio](https://github.com/JUAN3000-CMD/panel-metricas). Se actualiza automáticamente y cuenta con detección de versiones remota mediante manifiesto JSON.
+- **🌐 Versión Web (Siempre actualizada):** Accede directamente desde el navegador de tu ordenador o móvil a través de [(https://juan3000-cmd.github.io/panel-metricas/)]. Se actualiza automáticamente y cuenta con detección de versiones remota mediante manifiesto JSON.
 - **💻 Versión Local / Offline (Navegador sin conexión):** Abre el archivo HTML directamente en tu navegador —incluso sin conexión a internet— con tipografías nativas del sistema y motor NLP local sin depender de CDNs externos de librerías o fuentes. *(El paquete ejecutable de escritorio en Releases sigue en desarrollo).*
 - **🛠️ Código Fuente (Educativo):** Clona o descarga este repositorio para estudiar su funcionamiento, modificarlo o adaptarlo a tus necesidades bajo los términos de la **Licencia MIT**.
 
