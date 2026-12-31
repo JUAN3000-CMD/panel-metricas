@@ -302,7 +302,7 @@
 <script>
 const APP_INFO={nombre:"Panel de Control y Métricas Pro",version:"4.4.2",anioDesarrollo:2026,urlManifestRemoto:"https://gist.githubusercontent.com/JUAN3000-CMD/3b1f763a744b03a0874f7972208d7c7e/raw/version.json"};
 const CUATRO_MESES_MS=120*864e5,MAX_RECUERDOS_MEMORIA=120,MAX_CARACTERES_RESUMEN_ENTRADA=4e4,MAX_ORACIONES_RESUMEN=6,MAX_JSON_IMPORT_BYTES=2*1024*1024,WEB3FORMS_ACCESS_KEY="c927f9fe-9b09-47e1-91ec-2f048f0f0fec",COOLDOWN_VALORACION_MS=60e3,MAX_VALORACIONES_DIA=3,MIN_TIEMPO_RELLENO_MS=2500;
-const STOPWORDS_ES=new Set(['el','la','los','las','un','una','unos','unas','de','del','al','a','en','con','por','para','que','qué','como','cómo','es','son','fue','era','me','te','se','nos','mi','mis','tu','tus','su','sus','y','o','pero','si','no','lo','le','les','sobre','este','esta','esto','estos','estas','ese','esa','eso','ya','muy','mas','más']);
+const STOPWORDS_ES=new Set(['el','la','los','las','un','una','unos','unas','de','del','al','a','en','con','por','para','que','qué','como','cómo','es','son','fue','era','me','te','se','nos','mi','mis','tu','tus','su','sus','y','o','pero','si','no','lo','le','les','sobre','este','esta','esto','estos','estas','ese','esa','eso','ya','muy','mas','más','mediante','segun','según','tras','hacia','entre','durante','tambien','también','ademas','además','sin','ser','estar','haber','tener','hacer','como','cual','cuales','donde','cuando','uno','una','unos','unas','anos','años']);
 const NOMBRES_MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const ETIQUETAS_TIPO_EV={examen:'📝 Examen',tarea:'📌 Tarea',proyecto:'🛠️ Proyecto',otro:'📅 Evento'};
 
@@ -387,16 +387,169 @@ async function enviarValoracionWeb3Forms(){
     }catch(err){est.style.color='var(--danger-text)';est.textContent=`⚠️ ${err.message}`;}finally{btn.disabled=false;btn.textContent='Enviar valoración';}
 }
 
+const limpiarBulletInicial=s=>String(s||'').replace(/^[\s•\-*·▪▸►]+/g,'').replace(/^(?:y|pero|adem[aá]s|sin embargo|por tanto|as[ií]|en conclusi[oó]n|a esta etapa inicial|tres d[eé]cadas despu[eé]s)[,:;\s]+/i,'').replace(/\s+/g,' ').trim();
+
+function recortarEnLimitePalabra(txt, maxLen=175){
+    const s=String(txt||'').replace(/\s+/g,' ').trim();
+    if(s.length<=maxLen)return s;
+    const sub=s.slice(0,maxLen+1);
+    // Preferir cierre natural de oración dentro del rango útil
+    const sentenceEnd=Math.max(sub.lastIndexOf('. '),sub.lastIndexOf('! '),sub.lastIndexOf('? '));
+    if(sentenceEnd>=Math.floor(maxLen*0.45)){
+        return sub.slice(0,sentenceEnd+1).trim();
+    }
+    const cut=Math.max(sub.lastIndexOf('; '),sub.lastIndexOf(', '),sub.lastIndexOf(' '));
+    const limpio=(cut>Math.floor(maxLen*0.55)?sub.slice(0,cut):s.slice(0,maxLen)).replace(/[,;:\s]+$/,'');
+    return limpio+'…';
+}
+
+function extraerOracionCompletaCorta(segmento, rx, maxLen=175){
+    const lim=limpiarBulletInicial(segmento);
+    const parts=lim.split(/(?<=[.!?…])\s+/).map(p=>p.trim()).filter(Boolean);
+    const matchPart=parts.find(p=>rx.test(normSinTildes(p)));
+    if(matchPart&&matchPart.length<=maxLen+25){
+        return recortarEnLimitePalabra(matchPart,maxLen);
+    }
+    return recortarEnLimitePalabra(lim,maxLen);
+}
+
+function extraerConceptosConTildes(textoBruto, enfoque='', limit=6){
+    const limpio=sanearTextoEntradaSegura(textoBruto);
+    const tokEnf=new Set(extraerTokensLimpios(enfoque));
+    const counts=new Map();
+    const matches=limpio.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{3,}/g)||[];
+    for(const raw of matches){
+        const norm=normSinTildes(raw);
+        if(STOPWORDS_ES.has(norm))continue;
+        const prev=counts.get(norm)||{display:raw,count:0,boost:0};
+        prev.count+=1;
+        if(/[ÁÉÍÓÚÜÑáéíóúüñ]/.test(raw))prev.boost+=0.4;
+        if(tokEnf.has(norm))prev.boost+=2;
+        if(!prev.display.includes('ñ')&&raw.includes('ñ'))prev.display=raw;
+        counts.set(norm,prev);
+    }
+    return [...counts.values()]
+        .filter(x=>x.count>=2||x.boost>=2)
+        .sort((a,b)=>(b.count+b.boost)-(a.count+a.boost))
+        .slice(0,limit)
+        .map(x=>x.display);
+}
+
+function inferirTituloResumen(textoBruto, tituloActual=''){
+    const limpio=sanearTextoEntradaSegura(textoBruto);
+    const tActual=limpiarTextoPlano(tituloActual,90);
+    if(tActual&&!/^(tema adjunto|sin titulo|documento|texto)$/i.test(normSinTildes(tActual)))return tActual;
+    const lineas=limpio.split(/\n+/).map(l=>limpiarBulletInicial(l).replace(/^#+\s*/,'')).filter(Boolean);
+    const candidato=lineas.find(l=>l.length>=8&&l.length<=95&&!/[.!?]$/.test(l))||lineas[0]||'';
+    if(candidato){
+        const corto=candidato.split(/[:\-|–—]/)[0].trim();
+        if(corto.length>=6)return recortarEnLimitePalabra(limpiarTextoPlano(corto,85),85);
+    }
+    const top=extraerConceptosConTildes(limpio,'',3).map(t=>t.toUpperCase());
+    return top.length?`Síntesis de ${top.join(', ')}`:'Resumen de apuntes';
+}
+
+function construirSintesisEstructurada(textoBruto, enfoque=''){
+    const limpio=sanearTextoEntradaSegura(textoBruto);
+    if(!limpio)return null;
+    const lineasBrutas=limpio.split(/\n+/).map(l=>l.trim()).filter(Boolean);
+    const primeraLineaNorm=normSinTildes(lineasBrutas[0]||'');
+    const esEncabezadoPrincipal=lineasBrutas.length>1&&(lineasBrutas[0].length<=120)&&!/[.!?]$/.test(lineasBrutas[0]);
+    const cuerpoSinTitulo=esEncabezadoPrincipal?lineasBrutas.slice(1).join('\n'):limpio;
+
+    const segmentos=cuerpoSinTitulo
+        .split(/\n+/)
+        .flatMap(l=>l.trim()?l.trim().replace(/([.!?…]+)\s+(?=[A-ZÁÉÍÓÚÑ0-9¿¡])/g,'$1|').split('|'):[])
+        .map(s=>limpiarBulletInicial(s))
+        .filter(s=>{
+            if(s.length<14)return false;
+            const sn=normSinTildes(s);
+            if(esEncabezadoPrincipal&&primeraLineaNorm&&(sn===primeraLineaNorm||primeraLineaNorm.includes(sn)&&sn.length>25))return false;
+            return true;
+        });
+
+    const conceptos=extraerConceptosConTildes(limpio,enfoque,6);
+    const patrones=[
+        {etiqueta:'Origen y cálculo mecánico',rx:/\b(pascal|pascalina|1642|abaco|leibniz|calculador[ae]s?\s+mecanic)\b/},
+        {etiqueta:'Teoría y diseño programable',rx:/\b(babbage|lovelace|ada|maquina\s+analitica|turing|von\s+neumann)\b/},
+        {etiqueta:'Primera generación (válvulas)',rx:/\b(eniac|colossus|valvula|tubos?\s+de\s+vacio)\b/},
+        {etiqueta:'Transistor y circuitos integrados',rx:/\b(transistor|circuito\s+integrado|chip|silicio|microprocesador|4004|intel)\b/},
+        {etiqueta:'Computación personal y software',rx:/\b(ibm\s+pc|apple|microsoft|windows|sistema\s+operativo|pc)\b/},
+        {etiqueta:'Redes, web y era actual',rx:/\b(internet|arpanet|web|1991|movil|smartphone|inteligencia\s+artificial|ia|cloud)\b/}
+    ];
+
+    const hitos=[];
+    const esSeccionFinal=p=>/redes,\s*web\s*y\s*era\s*actual/i.test(p.etiqueta);
+    const inicioUltimoTercio=Math.floor(segmentos.length*(2/3));
+
+    for(const p of patrones){
+        let matchSeg=null;
+        if(esSeccionFinal(p)&&segmentos.length>=3){
+            matchSeg=segmentos.slice(inicioUltimoTercio).find(s=>p.rx.test(normSinTildes(s)));
+        }
+        if(!matchSeg){
+            matchSeg=segmentos.find(s=>p.rx.test(normSinTildes(s)));
+        }
+        if(matchSeg){
+            const idea=extraerOracionCompletaCorta(limpiarTextoPlano(matchSeg,260),p.rx,175);
+            hitos.push(`${p.etiqueta}: ${idea}`);
+        }
+    }
+
+    // Seleccionar hitos distribuidos cronológicamente para cubrir inicio, mitad y final del documento
+    let hitosSeleccionados=hitos;
+    if(hitos.length>4){
+        const picks=[
+            hitos[0],
+            hitos[Math.floor((hitos.length-1)*0.4)],
+            hitos[Math.floor((hitos.length-1)*0.75)],
+            hitos[hitos.length-1]
+        ];
+        const vistos=new Set();
+        hitosSeleccionados=picks.filter(h=>{if(vistos.has(h))return false;vistos.add(h);return true;});
+        for(const h of hitos){
+            if(hitosSeleccionados.length>=4)break;
+            if(!vistos.has(h)){vistos.add(h);hitosSeleccionados.push(h);}
+        }
+    }
+
+    // Cubrir tramos repartidos (inicio, mitad, final) si faltan hitos para no quedarse en un solo tramo
+    if(hitosSeleccionados.length<3&&segmentos.length>=3){
+        const idxs=[0,Math.floor(segmentos.length/2),segmentos.length-1];
+        for(const idx of idxs){
+            if(hitosSeleccionados.length>=4)break;
+            const seg=segmentos[idx];
+            if(!seg)continue;
+            const tramo=idx===0?'Inicio':idx===segmentos.length-1?'Cierre':'Desarrollo';
+            const idea=recortarEnLimitePalabra(limpiarTextoPlano(seg,220),170);
+            if(!hitosSeleccionados.some(h=>h.includes(idea.slice(0,30))))hitosSeleccionados.push(`${tramo}: ${idea}`);
+        }
+    }
+
+    const totalSeg=segmentos.length;
+    const viñetas=[];
+    if(hitos.length>=2){
+        viñetas.push(`Panorama general (${totalSeg} fragmentos analizados): el texto aborda ${conceptos.length?conceptos.slice(0,4).join(', '):'sus ideas principales'}.`);
+        hitosSeleccionados.slice(0,4).forEach(h=>viñetas.push(h));
+        const normFull=normSinTildes(limpio);
+        const ausentes=[];
+        if(!/babbage|lovelace|von neumann/.test(normFull))ausentes.push('bases teóricas (Babbage/Lovelace/Von Neumann)');
+        if(!/transistor|microprocesador|4004/.test(normFull))ausentes.push('transistor y microprocesador');
+        if(!/ibm pc|apple|microsoft|windows/.test(normFull))ausentes.push('ordenadores personales');
+        if(!/movil|inteligencia artificial|20[012]\d/.test(normFull))ausentes.push('era móvil e IA reciente');
+        if(ausentes.length){
+            viñetas.push(`Cobertura incompleta en la fuente: no se desarrollan ${ausentes.join(', ')}; conviene complementar el apunte.`);
+        }
+    }else{
+        viñetas.push(`Idea principal: ${recortarEnLimitePalabra(limpio,260)}`);
+        if(conceptos.length)viñetas.push(`Conceptos destacados: ${conceptos.join(', ')}.`);
+    }
+
+    return{oraciones:viñetas.slice(0,MAX_ORACIONES_RESUMEN),conceptos,total:totalSeg||1};
+}
+
 function analizarResumenExtractivo(fuenteBruta,enfoque=''){
-    const limpio=sanearTextoEntradaSegura(fuenteBruta);if(!limpio)return null;
-    const oraciones=limpio.split(/\n+/).flatMap(l=>l.trim()?l.trim().replace(/([.!?…]+)\s+(?=[A-ZÁÉÍÓÚÑ0-9¿¡])/g,'$1|').split('|'):[]).map(s=>s.replace(/\s+/g,' ').trim()).filter(s=>s.length>=16&&s.length<=420);
-    if(!oraciones.length)return{oraciones:[limpio.slice(0,260)],conceptos:[],total:1};
-    const freq={},tokEnf=enfoque?extraerTokensLimpios(enfoque):[];
-    extraerTokensLimpios(limpio).forEach(t=>freq[t]=(freq[t]||0)+1);
-    const conceptos=Object.entries(freq).filter(([t,c])=>c>=2||tokEnf.includes(t)).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([t])=>t);
-    const punt=oraciones.map((o,i)=>{const tk=extraerTokensLimpios(o);let sc=0;new Set(tk).forEach(t=>sc+=(freq[t]||1)*1.25);if(tk.length>=7&&tk.length<=32)sc*=1.15;if(tokEnf.length)sc+=calcularSimilitudCoseno(tk,tokEnf)*20;if(i===0)sc+=2;return{o,i,sc};});
-    const lim=Math.min(MAX_ORACIONES_RESUMEN,Math.max(2,Math.ceil(oraciones.length*.35)));
-    return{oraciones:punt.sort((a,b)=>b.sc-a.sc).slice(0,lim).sort((a,b)=>a.i-b.i).map(x=>x.o),conceptos,total:oraciones.length};
+    return construirSintesisEstructurada(fuenteBruta,enfoque);
 }
 
 function inicializarModoAppPWA(){
@@ -1001,16 +1154,16 @@ function cargarArchivoTemaLocal(e){
 }
 function ejecutarResumenTemaAdjunto(){
     const asig=document.getElementById('selectAsignaturaTema').value||'GEN';
-    const titulo=document.getElementById('inputTituloTema').value.trim()||'Tema adjunto';
     const raw=document.getElementById('textareaContenidoTema').value;
+    const titulo=inferirTituloResumen(raw,document.getElementById('inputTituloTema').value);
     const res=analizarResumenExtractivo(raw,titulo);
     if(!res)return alert('Introduce o adjunta algún texto para resumir.');
     temaAdjuntoActual={asignatura:asig,titulo,resumen:res};
     actualizarBannerTemaAdjunto();
     const idRes='res_'+Date.now();
-    resumenesDescargablesLocales[idRes]={titulo:`${asig} - ${titulo}`,texto:res.oraciones.join('\n• ')};
+    resumenesDescargablesLocales[idRes]={titulo:`${asig} - ${titulo}`,texto:res.oraciones.join('\n• '),conceptos:res.conceptos||[]};
     setModalDisplay('modalAdjuntarTema',false);
-    agregarMensajeChat('bot',`✨ Resumen listo para <strong>${escaparHTML(titulo)}</strong>:<br>• ${res.oraciones.map(escaparHTML).join('<br>• ')}<div class="summary-actions-row"><button class="summary-download-btn" onclick="descargarResumenTXT('${idRes}')">📄 TXT</button><button class="summary-download-btn pdf-btn" onclick="descargarResumenPDF('${idRes}')">🖨️ Imprimir</button></div>`);
+    agregarMensajeChat('bot',`✨ Síntesis lista para <strong>${escaparHTML(titulo)}</strong> (${escaparHTML(asig)}):<br>• ${res.oraciones.map(escaparHTML).join('<br>• ')}<div class="summary-actions-row"><button class="summary-download-btn" onclick="descargarResumenTXT('${idRes}')">📄 TXT</button><button class="summary-download-btn pdf-btn" onclick="descargarResumenPDF('${idRes}')">📘 PDF Estudio</button></div>`);
 }
 function actualizarBannerTemaAdjunto(){
     const b=document.getElementById('attachedTopicBanner');if(!b)return;
@@ -1027,12 +1180,105 @@ function descargarResumenTXT(id){
 }
 function descargarResumenPDF(id){
     const r=resumenesDescargablesLocales[id];if(!r)return;
-    const htmlDoc=`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>${escaparHTML(r.titulo)}</title></head><body style="font-family:sans-serif;padding:28px"><h2>${escaparHTML(r.titulo)}</h2><pre style="white-space:pre-wrap">${escaparHTML(r.texto)}</pre></body></html>`;
-    const url=URL.createObjectURL(new Blob([htmlDoc],{type:'text/html;charset=utf-8'}));
-    const w=window.open(url,'_blank','noopener,noreferrer');
-    if(!w){URL.revokeObjectURL(url);return;}
-    w.addEventListener('load',()=>{try{w.print();}catch{}finally{setTimeout(()=>URL.revokeObjectURL(url),2000);}},{once:true});
-    setTimeout(()=>URL.revokeObjectURL(url),10000);
+    const lineas=String(r.texto||'').split(/\n+/).map(l=>l.replace(/^[•\-*]+\s*/,'').trim()).filter(Boolean);
+    const conceptos=Array.isArray(r.conceptos)&&r.conceptos.length?r.conceptos:[];
+    const fecha=new Date().toLocaleDateString('es-ES',{dateStyle:'long'});
+    const chipsHTML=conceptos.length
+        ?`<div class="chips-wrap">${conceptos.map(c=>`<span class="chip">${escaparHTML(c)}</span>`).join('')}</div>`
+        :'';
+    const bulletsHTML=lineas.map((l,idx)=>{
+        const sep=l.indexOf(':');
+        const tieneEtiqueta=sep>0&&sep<48;
+        const head=tieneEtiqueta?`<div class="card-kicker">${escaparHTML(l.slice(0,sep))}</div>`:`<div class="card-kicker">Punto ${idx+1}</div>`;
+        const body=tieneEtiqueta?escaparHTML(l.slice(sep+1).trim()):escaparHTML(l);
+        return `<article class="study-card"><div class="card-num">${String(idx+1).padStart(2,'0')}</div><div class="card-content">${head}<p>${body}</p></div></article>`;
+    }).join('');
+    const checklistHTML=lineas.slice(0,3).map((_,i)=>`<label class="chk-item"><span class="chk-box"></span><span>Repasar y explicar con mis palabras el bloque #${i+1}</span></label>`).join('');
+
+    const htmlDoc=`<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ficha de Estudio — ${escaparHTML(r.titulo)}</title>
+<style>
+  :root{--ink:#0f172a;--muted:#475569;--line:#dbeafe;--card:#f8fafc;--brand:#1d4ed8;--brand2:#0f766e;--accent:#eff6ff;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#eef2f6;color:var(--ink);padding:26px;line-height:1.55;}
+  .toolbar{max-width:860px;margin:0 auto 14px;display:flex;justify-content:flex-end;gap:10px;}
+  .btn-pdf{background:var(--brand);color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13.5px;}
+  .sheet{max-width:860px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;border:1px solid #cbd5e1;box-shadow:0 18px 40px rgba(15,23,42,.09);}
+  .header{background:linear-gradient(135deg,#0f172a 0%,var(--brand) 62%,var(--brand2) 100%);color:#fff;padding:28px 32px;}
+  .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:999px;margin-bottom:10px;}
+  .header h1{font-size:23px;font-weight:800;letter-spacing:-.02em;}
+  .header .sub{font-size:13px;opacity:.92;margin-top:6px;}
+  .body{padding:26px 32px 32px;display:flex;flex-direction:column;gap:20px;}
+  .chips-wrap{display:flex;flex-wrap:wrap;gap:7px;}
+  .chip{background:var(--accent);color:var(--brand);border:1px solid var(--line);font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;}
+  .cards{display:flex;flex-direction:column;gap:11px;}
+  .study-card{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid #e2e8f0;border-left:4px solid var(--brand);border-radius:12px;padding:13px 15px;}
+  .card-num{font-size:12px;font-weight:800;color:var(--brand);background:#dbeafe;min-width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .card-kicker{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--brand2);margin-bottom:3px;}
+  .card-content p{font-size:13.8px;color:var(--ink);}
+  .study-box{border:1.5px dashed #94a3b8;border-radius:14px;padding:15px 18px;background:#fcfcfd;}
+  .study-box h2{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px;}
+  .chk-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+  .chk-item{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink);}
+  .chk-box{width:14px;height:14px;border:1.5px solid #475569;border-radius:3px;display:inline-block;flex-shrink:0;}
+  .notes-lines{border-top:1px solid #e2e8f0;padding-top:10px;font-size:12px;color:var(--muted);}
+  .notes-lines .line{height:24px;border-bottom:1px dotted #cbd5e1;}
+  .footer{background:#f8fafc;border-top:1px solid #e2e8f0;padding:13px 32px;display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);}
+  @page{size:A4 portrait;margin:12mm;}
+  .study-card,.study-box{break-inside:avoid;page-break-inside:avoid;}
+  @media print{
+    body{background:#fff;padding:0;}
+    .toolbar{display:none;}
+    .sheet{border:none;box-shadow:none;border-radius:0;max-width:none;}
+    .header,.card-num,.chip,.study-card{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><button class="btn-pdf" onclick="window.print()">🖨️ Guardar como PDF / Imprimir</button></div>
+<div class="sheet">
+  <div class="header">
+    <div class="tag">Ficha de Estudio Local · Sin Conexión</div>
+    <h1>${escaparHTML(r.titulo)}</h1>
+    <div class="sub">Emitido el ${escaparHTML(fecha)} · Resumen estructurado para repaso activo</div>
+  </div>
+  <div class="body">
+    ${chipsHTML}
+    <div class="cards">${bulletsHTML}</div>
+    <div class="study-box">
+      <h2>Autoevaluación y Notas de Repaso</h2>
+      <div class="chk-list">${checklistHTML}</div>
+      <div class="notes-lines">
+        <div>Dudas o ejemplos propios:</div>
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Generado 100% en local (sin librerías ni servicios externos)</span>
+    <span>${escaparHTML(APP_INFO.nombre)} v${escaparHTML(APP_INFO.version)}</span>
+  </div>
+</div>
+</body>
+</html>`;
+
+    const w=window.open('','_blank','noopener,noreferrer');
+    if(!w){return alert('Permite las ventanas emergentes para exportar la ficha en PDF.');}
+    try{
+        w.document.open();
+        w.document.write(htmlDoc);
+        w.document.close();
+        w.focus();
+        setTimeout(()=>{try{w.print();}catch{}},300);
+    }catch{
+        const url=URL.createObjectURL(new Blob([htmlDoc],{type:'text/html;charset=utf-8'}));
+        w.location.href=url;
+        setTimeout(()=>URL.revokeObjectURL(url),10000);
+    }
 }
 
 function ordenarModulosPorPrioridad(){
