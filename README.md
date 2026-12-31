@@ -49,12 +49,10 @@ Este proyecto está diseñado para adaptarse a cualquier entorno con un único c
 
 ---
 
-## 🔄 Política de Versiones
-
-- Las actualizaciones de interfaz y nuevas funcionalidades se publican en la rama `main` (versión Web) y se empaquetan periódicamente en GitHub Releases.
-  
-- Las versiones anteriores estables permanecen disponibles en Releases para garantizar la retrocompatibilidad.
-
+🔄 Política de Versiones y Soporte (EOL)
+- **Rama activa:** `4.4.x` (actualmente **v4.4.2**) recibe correcciones, mejoras de interfaz y ajustes de seguridad.
+- **Sin soporte (EOL):** Las ramas **4.2.0** (`4.2.x`) y **4.3.0** (`4.3.x`) **ya no reciben soporte**, parches de seguridad ni actualizaciones. Se recomienda migrar a `4.4.x` y re-exportar tus respaldos JSON desde la versión actual.
+- **Releases anteriores:** Siguen accesibles en GitHub Releases únicamente como referencia histórica o retrocompatibilidad, sin garantía de mantenimiento.
 ---
 
 ## 📄 Licencia
