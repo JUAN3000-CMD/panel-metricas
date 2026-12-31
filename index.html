@@ -12,6 +12,7 @@
     <link rel="manifest" id="dynamic-pwa-manifest">
     <link rel="icon" id="dynamic-app-icon" type="image/svg+xml">
     <link rel="apple-touch-icon" id="dynamic-apple-icon">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <style>
         :root{--bg-body:#f8fafc;--bg-card:#fff;--primary:#0f172a;--secondary:#475569;--accent:#2563eb;--accent-hover:#1d4ed8;--accent-light:#eff6ff;--success:#10b981;--success-text:#047857;--warning:#f59e0b;--danger:#ef4444;--danger-light:#fef2f2;--danger-text:#b91c1c;--purple:#7c3aed;--border-color:#e2e8f0;--shadow-sm:0 1px 3px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.03);--shadow-md:0 10px 25px -5px rgba(0,0,0,.08),0 8px 10px -6px rgba(0,0,0,.04);--font-stack:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
         [data-theme="dark"]{--bg-body:#0b1120;--bg-card:#1e293b;--primary:#f8fafc;--secondary:#94a3b8;--accent:#3b82f6;--accent-hover:#2563eb;--accent-light:rgba(59,130,246,.15);--success-text:#34d399;--danger-light:rgba(239,68,68,.15);--danger-text:#f87171;--purple:#8b5cf6;--border-color:#334155;--shadow-sm:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 10px 25px -5px rgba(0,0,0,.5)}
@@ -327,8 +328,13 @@ const elegirSinRepetir=(arr,key)=>{if(!arr.length)return'';const last=localStora
 function abrirAcercaPestana(tab='general'){cambiarPestanaAcerca(tab);setModalDisplay('modalAcercaDe',true);}
 function cambiarPestanaAcerca(tab){document.querySelectorAll('#modalAcercaDe .about-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('#modalAcercaDe .about-pane').forEach(p=>p.classList.toggle('active',p.id==='pane-'+tab));}
 
-function sanearModulos(l){return Array.isArray(l)?l.slice(0,100).map(m=>({id:String(m?.id||'').trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,15),nombre:String(m?.nombre||'').trim().replace(/[<>]/g,'').slice(0,80)})).filter(m=>m.id&&m.nombre):[];}
-function sanearNotas(raw,valid){const out={},tmp={};if(raw&&typeof raw==='object'&&!Array.isArray(raw))Object.keys(raw).slice(0,100).forEach(k=>{const id=String(k).trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,15);if(Array.isArray(raw[k]))tmp[id]=raw[k].slice(0,200).map(it=>{const v=typeof it==='number'?it:Number(it?.val??0),p=typeof it==='number'?1:Number(it?.peso??1),tp=it?.tipo?String(it.tipo).toLowerCase():(p===3?'examen':'tareas');return{val:Number.isFinite(v)?Math.max(0,Math.min(10,v)):0,peso:Number.isFinite(p)?Math.max(1,Math.min(5,Math.round(p))):1,tipo:['examen','tareas','proyecto'].includes(tp)?tp:'tareas'};});});valid.forEach(m=>out[m.id]=tmp[m.id]||[]);return out;}
+const limpiarTextoPlano=(v,max=120)=>{if(typeof v!=='string'&&typeof v!=='number')return'';return String(v).replace(/[\u0000-\u001F\u007F<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,max);};
+function sanearModulos(l){if(!Array.isArray(l))return[];const vistos=new Set();return l.slice(0,100).map(m=>{if(!m||typeof m!=='object')return null;const id=String(m.id||'').trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,15);const nombre=limpiarTextoPlano(m.nombre,80);if(!id||!nombre||vistos.has(id))return null;vistos.add(id);return{id,nombre};}).filter(Boolean);}
+function sanearNotas(raw,valid){const out={},tmp={};if(raw&&typeof raw==='object'&&!Array.isArray(raw))Object.keys(raw).slice(0,100).forEach(k=>{const id=String(k).trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,15);if(!id||!Array.isArray(raw[k]))return;tmp[id]=raw[k].slice(0,200).map(it=>{const v=typeof it==='number'?it:(it&&typeof it==='object'?Number(it.val):NaN);const p=it&&typeof it==='object'?Number(it.peso??1):1;const tp=it&&typeof it==='object'&&it.tipo?String(it.tipo).toLowerCase():(p===3?'examen':'tareas');return{val:Number.isFinite(v)?Math.max(0,Math.min(10,v)):0,peso:Number.isFinite(p)?Math.max(1,Math.min(5,Math.round(p))):1,tipo:['examen','tareas','proyecto'].includes(tp)?tp:'tareas'};});});valid.forEach(m=>out[m.id]=tmp[m.id]||[]);return out;}
+function sanearEventosCalendario(raw){if(!Array.isArray(raw))return[];return raw.slice(0,300).map((e,idx)=>{if(!e||typeof e!=='object')return null;const fecha=String(e.fecha||'').trim();if(!/^\d{4}-\d{2}-\d{2}$/.test(fecha))return null;const desc=limpiarTextoPlano(e.desc,140);if(!desc)return null;const tipo=['examen','tarea','proyecto','otro'].includes(String(e.tipo||'').toLowerCase())?String(e.tipo).toLowerCase():'otro';const idNum=Number(e.id);return{id:Number.isFinite(idNum)&&idNum>0?Math.round(idNum):(Date.now()+idx),fecha,tipo,desc,silenciado:Boolean(e.silenciado)};}).filter(Boolean);}
+function sanearPonderaciones(raw,valid){const out={};if(!raw||typeof raw==='object'||Array.isArray(raw))return out;const permitidos=new Set(valid.map(m=>m.id));Object.keys(raw).forEach(k=>{const id=String(k).trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,15);if(!permitidos.has(id))return;const c=raw[k];if(!c||typeof c!=='object')return;const ex=Math.max(0,Math.min(100,Number(c.examen)||0)),ta=Math.max(0,Math.min(100,Number(c.tareas)||0)),pr=Math.max(0,Math.min(100,Number(c.proyecto)||0));out[id]={examen:ex,tareas:ta,proyecto:pr};});return out;}
+function sanearConfigAlertas(raw){if(!raw||typeof raw!=='object')return{dias:[7,3,1,-1],silenciado:false};const dias=Array.isArray(raw.dias)?[...new Set(raw.dias.map(n=>parseInt(n,10)).filter(n=>Number.isInteger(n)&&n>=-30&&n<=90))].sort((a,b)=>b-a):[7,3,1,-1];return{dias:dias.length?dias:[7,3,1,-1],silenciado:Boolean(raw.silenciado)};}
+function sanearMemoria(raw){if(!Array.isArray(raw))return[];return raw.slice(-MAX_RECUERDOS_MEMORIA).map(m=>{if(!m||typeof m!=='object')return null;const k=limpiarTextoPlano(m.k,90),v=limpiarTextoPlano(m.v,260);if(!k||!v)return null;const tk=Array.isArray(m.tk)?m.tk.map(t=>limpiarTextoPlano(t,24).toLowerCase()).filter(Boolean).slice(0,18):extraerTokensLimpios(k+' '+v).slice(0,18);const ts=Number(m.ts);return{k,v,tk,ts:Number.isFinite(ts)&&ts>0?ts:Date.now(),estado:m.estado==='referencia'?'referencia':'activo'};}).filter(Boolean);}
 
 function calcularSimilitudCoseno(a,b){if(!a.length||!b.length)return 0;const fA={},fB={};a.forEach(t=>fA[t]=(fA[t]||0)+1);b.forEach(t=>fB[t]=(fB[t]||0)+1);let dot=0,mA=0,mB=0;new Set([...a,...b]).forEach(w=>{const x=fA[w]||0,y=fB[w]||0;dot+=x*y;mA+=x*x;mB+=y*y;});return(mA&&mB)?dot/Math.sqrt(mA*mB):0;}
 function cargarMemoriaEvolutiva(){try{return JSON.parse(localStorage.getItem('smr_memoria_evolutiva')||'[]');}catch{return[];}}
@@ -600,9 +606,9 @@ function cargarEstadoInicial(){
         umbralObjetivo=parseFloat(localStorage.getItem('smr_umbral_objetivo'))||7;
         const gMe=localStorage.getItem('smr_meta_modulos');if(gMe&&gMe!=='null')metaModulosRequeridos=parseInt(gMe,10)||null;
         const gN=localStorage.getItem('smr_calificaciones');if(gN)notasCurso=sanearNotas(JSON.parse(gN),modulos);
-        eventosCalendario=JSON.parse(localStorage.getItem('smr_eventos_calendario')||'[]');
-        ponderacionesPorcentaje=JSON.parse(localStorage.getItem('smr_ponderaciones_pct')||'{}');
-        configAlertasCal=JSON.parse(localStorage.getItem('smr_config_alertas_cal')||'{"dias":[7,3,1,-1],"silenciado":false}');
+        eventosCalendario=sanearEventosCalendario(JSON.parse(localStorage.getItem('smr_eventos_calendario')||'[]'));
+        ponderacionesPorcentaje=sanearPonderaciones(JSON.parse(localStorage.getItem('smr_ponderaciones_pct')||'{}'),modulos);
+        configAlertasCal=sanearConfigAlertas(JSON.parse(localStorage.getItem('smr_config_alertas_cal')||'{"dias":[7,3,1,-1],"silenciado":false}'));
         sesionesEstudioHoy=JSON.parse(localStorage.getItem('smr_sesiones_hoy')||JSON.stringify({fecha:hoyISO(),cantidad:0}));
         const vPrevia=localStorage.getItem('smr_ultima_version_registrada');
         if(!vPrevia){localStorage.setItem('smr_ultima_version_registrada',APP_INFO.version);localStorage.setItem(`smr_aviso_actualizado_${APP_INFO.version}`,'1');}
@@ -665,12 +671,12 @@ async function importarDatos(event){
             if(!ok){event.target.value='';return;}
         }
         modulos=mods;notasCurso=notas;
-        umbralObjetivo=Math.max(0,Math.min(10,parseFloat(raw?.umbralObjetivo)||7));
-        metaModulosRequeridos=raw?.metaModulosRequeridos!=null?parseInt(raw.metaModulosRequeridos,10):null;
-        eventosCalendario=Array.isArray(raw?.eventosCalendario)?raw.eventosCalendario:[];
-        ponderacionesPorcentaje=(raw?.ponderacionesPorcentaje&&typeof raw.ponderacionesPorcentaje==='object')?raw.ponderacionesPorcentaje:{};
-        if(raw?.configAlertasCal&&typeof raw.configAlertasCal==='object')configAlertasCal=raw.configAlertasCal;
-        if(Array.isArray(raw?.memoriaEvolutiva))guardarMemoriaEvolutiva(raw.memoriaEvolutiva);
+        const uRaw=parseFloat(raw?.umbralObjetivo);umbralObjetivo=Number.isFinite(uRaw)?Math.max(0,Math.min(10,uRaw)):7;
+        const mRaw=raw?.metaModulosRequeridos!=null?parseInt(raw.metaModulosRequeridos,10):null;metaModulosRequeridos=(mRaw!==null&&Number.isFinite(mRaw)&&mRaw>=0&&mRaw<=200)?mRaw:null;
+        eventosCalendario=sanearEventosCalendario(raw?.eventosCalendario);
+        ponderacionesPorcentaje=sanearPonderaciones(raw?.ponderacionesPorcentaje,mods);
+        if(raw?.configAlertasCal&&typeof raw.configAlertasCal==='object')configAlertasCal=sanearConfigAlertas(raw.configAlertasCal);
+        if(Array.isArray(raw?.memoriaEvolutiva))guardarMemoriaEvolutiva(sanearMemoria(raw.memoriaEvolutiva));
         document.getElementById('valor-objetivo').innerText=umbralObjetivo.toFixed(2);
         renderizarTabla();renderizarMiniCalendario();renderizarEventosCalendario();evaluarAlertasCalendario(false);
         localStorage.setItem('smr_respaldo_creado','true');
@@ -967,7 +973,7 @@ function confirmarYDescargarPDF(){
 </body>
 </html>`;
 
-    const w=window.open('','_blank');
+    const w=window.open('','_blank','noopener,noreferrer');
     if(!w){return alert('Permite las ventanas emergentes para emitir el informe.');}
     try{
         w.document.open();
