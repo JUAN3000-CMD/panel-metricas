@@ -123,6 +123,18 @@
         }
         @media (max-width:480px){h1{font-size:1.3rem}.dashboard{grid-template-columns:1fr}.actions-row{grid-template-columns:1fr}.spec-grid{grid-template-columns:1fr}}
         @media (display-mode:standalone){#btn-install-app{display:none!important}}
+    
+        .cat-runner-layer{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2680;overflow:visible}
+        .cat-runner{position:fixed;width:54px;height:34px;pointer-events:none;transform:translate(-50%,-100%);filter:drop-shadow(0 4px 10px rgba(15,23,42,.22));animation:catRunAcross var(--cat-dur,2.4s) cubic-bezier(.22,.72,.35,1) forwards}
+        .cat-runner svg{width:100%;height:100%;overflow:visible}
+        .cat-leg-a{transform-origin:18px 24px;animation:catLegA .24s ease-in-out infinite alternate}
+        .cat-leg-b{transform-origin:34px 24px;animation:catLegB .24s ease-in-out infinite alternate}
+        .cat-tail{transform-origin:9px 19px;animation:catTailWag .38s ease-in-out infinite alternate}
+        @keyframes catRunAcross{0%{left:var(--cat-start-x,50vw);top:var(--cat-start-y,80px);opacity:0;transform:translate(-50%,-95%) scale(.85)}12%{opacity:1;transform:translate(-50%,-105%) scale(1)}85%{opacity:1}100%{left:var(--cat-end-x,96vw);top:var(--cat-end-y,80px);opacity:0;transform:translate(-50%,-100%) scale(.95)}}
+        @keyframes catLegA{from{transform:rotate(-26deg)}to{transform:rotate(28deg)}}
+        @keyframes catLegB{from{transform:rotate(26deg)}to{transform:rotate(-28deg)}}
+        @keyframes catTailWag{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
+
     </style>
 </head>
 <body id="main-body">
@@ -145,7 +157,7 @@
 
     <header>
         <div class="header-title-wrapper">
-            <div class="header-badge-row"><h1>Panel de Control y Métricas Pro</h1><span class="software-badge" onclick="abrirAcercaPestana('updates')">v4.4.2 • <span class="year-egg" id="yearEggBadge" onclick="event.stopPropagation(); clicAnioEasterEgg(event)">2026</span> • App Móvil + IA Local • MIT 📋</span></div>
+            <div class="header-badge-row"><h1>Panel de Control y Métricas Pro</h1><span class="software-badge" onclick="abrirAcercaPestana('updates')">v4.4.2 • 2026 • App Móvil + IA Local • MIT 📋</span></div>
             <p class="subtitle">Consola inteligente de seguimiento diario con alertas escalonadas, procesamiento local y memoria evolutiva</p>
         </div>
         <div class="header-actions">
@@ -239,7 +251,7 @@
             <p>Seguimiento académico con asistente local (reglas + similitud del coseno), calendario con avisos escalonados, calculadora de nota necesaria y respaldo JSON con SHA-256.</p>
             <div class="spec-grid">
                 <div class="spec-box"><div class="spec-label">Programa</div><div class="spec-val">Métricas Pro NLP</div></div>
-                <div class="spec-box"><div class="spec-label">Versión Actual</div><div class="spec-val" id="modal-version-val">v4.4.2 (Build 2026)</div></div>
+                <div class="spec-box"><div class="spec-label">Versión Actual</div><div class="spec-val year-egg" id="modal-version-val" onclick="clicAnioEasterEgg(event)" title="v4.4.2 (Build 2026)">v4.4.2 (Build 2026)</div></div>
                 <div class="spec-box"><div class="spec-label">Motor IA Local</div><div class="spec-val">Reglas + Coseno (sin TF-IDF)</div></div>
                 <div class="spec-box"><div class="spec-label">Persistencia</div><div class="spec-val">LocalStorage + JSON opcional</div></div>
             </div>
@@ -629,13 +641,43 @@ function lanzarMiniConfeti(){
         setTimeout(()=>p.remove(),3200);
     }
 }
+function lanzarGatoVersion(){
+    const badge=document.getElementById('modal-version-val')||document.querySelector('#modalAcercaDe .spec-box');
+    const rect=badge?badge.getBoundingClientRect():{left:window.innerWidth*0.4,top:72,right:window.innerWidth*0.6,bottom:96};
+    const startX=Math.max(36,Math.min(window.innerWidth-36,rect.left+(rect.width||60)*0.5));
+    const startY=Math.max(44,rect.top-4);
+    const endX=startX<window.innerWidth*0.5?Math.min(window.innerWidth+40,startX+Math.max(220,window.innerWidth*0.45)):Math.max(-40,startX-Math.max(220,window.innerWidth*0.45));
+    const flip=endX<startX?-1:1;
+
+    const el=document.createElement('div');
+    el.className='cat-runner';
+    el.style.setProperty('--cat-start-x',startX+'px');
+    el.style.setProperty('--cat-start-y',startY+'px');
+    el.style.setProperty('--cat-end-x',endX+'px');
+    el.style.setProperty('--cat-end-y',Math.max(42,startY-10)+'px');
+    el.style.setProperty('--cat-dur','2.35s');
+    el.innerHTML=`<svg viewBox="0 0 64 40" aria-hidden="true" style="transform:scaleX(${flip})">
+        <path class="cat-tail" d="M11 22 Q2 12 6 5" fill="none" stroke="#334155" stroke-width="3.4" stroke-linecap="round"/>
+        <g class="cat-leg-b"><path d="M33 24 L37 35" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/><path d="M19 24 L15 35" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/></g>
+        <ellipse cx="26" cy="22" rx="15" ry="8.5" fill="#475569"/>
+        <g class="cat-leg-a"><path d="M35 25 L41 36" stroke="#334155" stroke-width="3.4" stroke-linecap="round"/><path d="M18 25 L22 36" stroke="#334155" stroke-width="3.4" stroke-linecap="round"/></g>
+        <circle cx="41" cy="15" r="7.5" fill="#475569"/>
+        <polygon points="36,11 34,4 41,9" fill="#475569"/>
+        <polygon points="44,10 48,4 47,12" fill="#475569"/>
+        <circle cx="43.5" cy="14.5" r="1.4" fill="#fef08a"/>
+        <polygon points="47.5,16 49.5,17 47.5,18" fill="#fb7185"/>
+    </svg>`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),2600);
+}
 function clicAnioEasterEgg(){
     clicsVersionCount++;
     clearTimeout(clicsVersionTimer);
     if(clicsVersionCount>=5){
         clicsVersionCount=0;
         lanzarMiniConfeti();
-        mostrarNotificacionToast('🏆 ¡Easter egg desbloqueado!','+10 de suerte para tu próximo examen. Sigue así, vas genial.');
+        lanzarGatoVersion();
+        mostrarNotificacionToast('🐱 ¡Easter egg desbloqueado!','Un gato veloz cruzó sobre la versión. +10 de suerte para tu próximo examen.');
         return;
     }
     clicsVersionTimer=setTimeout(()=>{clicsVersionCount=0;},450);
@@ -671,7 +713,7 @@ async function verificarActualizaciones(esManual=false){
 function inicializarInfoSistema(){
     const y=document.getElementById('footer-year'),v=document.getElementById('footer-version-badge'),mv=document.getElementById('modal-version-val'),bt=document.querySelector('.software-badge');
     if(y)y.textContent=APP_INFO.anioDesarrollo;if(v)v.textContent='v'+APP_INFO.version;if(mv)mv.textContent=`v${APP_INFO.version} (Build ${APP_INFO.anioDesarrollo})`;
-    if(bt)bt.innerHTML=`v${escaparHTML(APP_INFO.version)} • <span class="year-egg" id="yearEggBadge" onclick="event.stopPropagation(); clicAnioEasterEgg(event)">${escaparHTML(APP_INFO.anioDesarrollo)}</span> • App Móvil + IA Local • MIT 📋`;
+    if(bt)bt.innerHTML=`v${escaparHTML(APP_INFO.version)} • ${escaparHTML(APP_INFO.anioDesarrollo)} • App Móvil + IA Local • MIT 📋`;
     document.title=`Panel de Control y Métricas Pro (v${APP_INFO.version})`;
 }
 
