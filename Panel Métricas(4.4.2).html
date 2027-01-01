@@ -30,10 +30,15 @@
         .update-content{display:flex;align-items:center;gap:12px}
         .update-btn{background:#2563eb;color:#fff;text-decoration:none;padding:8px 14px;border-radius:8px;font-weight:700;font-size:.85rem}
         .friendly-update-toast{position:fixed;top:16px;right:16px;left:16px;max-width:460px;margin:0 auto;z-index:2600;background:var(--bg-card);border:2px solid var(--success);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow-md);display:none;align-items:flex-start;justify-content:space-between;gap:12px}
+        .confetti-piece{position:fixed;top:-12px;width:8px;height:12px;border-radius:2px;pointer-events:none;z-index:2700;animation:confettiFall 2.4s linear forwards}@keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(105vh) rotate(540deg);opacity:0}}
         header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border-color)}
         .header-title-wrapper{display:flex;flex-direction:column;gap:6px}.header-badge-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
         h1{font-size:1.8rem;font-weight:800;letter-spacing:-.025em}
         .software-badge{display:inline-flex;align-items:center;gap:6px;background:var(--accent-light);color:var(--accent);border:1px solid rgba(37,99,235,.25);padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:700;cursor:pointer}
+        .year-egg{display:inline-block;padding:2px 6px;margin:-2px -2px;border-radius:999px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+        button.version-egg-btn{all:unset;box-sizing:border-box;display:block;width:100%;font-size:.9rem;font-weight:700;color:var(--primary);margin-top:2px;cursor:default;touch-action:manipulation;user-select:none;-webkit-user-select:none;border-radius:4px;padding:2px 0}
+        button.version-egg-btn:focus-visible{outline:none}
+        @media (max-width:768px){.year-egg{padding:4px 8px;margin:-4px -4px}}
         .subtitle{color:var(--secondary);font-size:.9rem;font-weight:500}.header-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
         .btn-save-status{background:#fef2f2;color:#b91c1c;border:1.5px solid #fecaca;padding:8px 14px;border-radius:10px;font-weight:700;font-size:.85rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
         .btn-save-status.saved{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
@@ -106,17 +111,33 @@
         .mobile-nav-item{background:none;border:none;color:var(--secondary);font-family:var(--font-stack);font-size:.68rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 8px;border-radius:10px;cursor:pointer;flex:1;min-height:44px;justify-content:center}.mobile-nav-item.active{color:var(--accent);background:var(--accent-light)}
         @media (max-width:900px){.charts-grid,.daily-grid,.calendar-grid{grid-template-columns:1fr}}
         @media (max-width:768px){
-            html{font-size:16px}body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0))}.container{padding:0 14px}.top-accent-bar{margin-bottom:14px}
-            header{align-items:flex-start;padding-bottom:14px;margin-bottom:16px;gap:12px}h1{font-size:1.42rem}.header-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}.header-actions>button{width:100%;min-height:40px;font-size:.79rem}.header-actions>.btn-install-app{grid-column:1/-1}
-            .dashboard{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.metric-card{padding:14px;border-radius:14px}.metric-value{font-size:1.8rem}
-            .chart-card,.table-container,.control-panel,.calendar-section{padding:14px;border-radius:14px;margin-bottom:14px}.table-container{display:none}.mobile-notes-section{display:block;background:var(--bg-card);border:2px solid var(--border-color);border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
-            .mobile-notes-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.mobile-notes-title{font-size:.95rem;font-weight:800}.mobile-notes-grid{display:flex;flex-direction:column;gap:10px}.mobile-note-card{background:var(--bg-body);border:1.5px solid var(--border-color);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px}.mobile-note-top{display:flex;justify-content:space-between;gap:8px}.mobile-note-badges{display:flex;gap:6px}.mobile-note-form{display:grid;grid-template-columns:1fr 1fr;gap:7px}.mobile-note-form .input-note,.mobile-note-form .select-weight{width:100%;min-height:38px;font-size:16px}.btn-plus-mobile{grid-column:1/-1;width:100%;min-height:38px;border-radius:9px;border:none;background:var(--accent);color:#fff;font-weight:800;font-size:.84rem;cursor:pointer}
-            .search-box{width:100%;min-height:42px;font-size:16px}.actions-row{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions-row .btn{width:100%;min-height:42px;font-size:.8rem}.input-note,.select-weight,.input-text,.assistant-input{font-size:16px}
-            .mobile-bottom-nav{display:flex}.assistant-fab{display:none!important}.assistant-window{position:fixed;left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom,0));width:auto;max-width:none;height:min(74dvh,580px);border-radius:20px;z-index:1200}
-            .assistant-close,.assistant-window.fullscreen-mode .assistant-close{display:inline-flex;width:auto;height:32px;padding:0 10px;font-size:.8rem;font-weight:700;gap:4px}.app-footer{flex-direction:column;align-items:flex-start;padding:14px}.footer-meta{width:100%;justify-content:space-between}
+            html{font-size:15px;overflow-x:hidden}body{overflow-x:hidden;padding-bottom:calc(88px + env(safe-area-inset-bottom,0))}.container{padding:0 12px;max-width:100%}.top-accent-bar{margin-bottom:12px}
+            header{align-items:flex-start;padding-bottom:12px;margin-bottom:14px;gap:10px}h1{font-size:1.35rem;line-height:1.2}.subtitle{font-size:.82rem}.header-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}.header-actions>button{width:100%;min-height:40px;font-size:.78rem;padding:8px 10px;white-space:normal;text-align:center}.header-actions>.btn-install-app{grid-column:1/-1}
+            .dashboard{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.metric-card{padding:12px;border-radius:14px}.metric-value{font-size:1.65rem}.metric-label{font-size:.68rem}
+            .chart-card,.table-container,.control-panel,.calendar-section{padding:12px;border-radius:14px;margin-bottom:12px}.chart-header{font-size:.9rem;margin-bottom:10px}
+            .calc-row,.event-form-row{flex-direction:column;align-items:stretch}.calc-row>*,.event-form-row>*{width:100%!important;max-width:none!important}.event-item{flex-direction:column;align-items:flex-start;gap:6px}
+            .mini-cal-box{padding:10px}.mini-cal-day{padding:6px 2px;font-size:.76rem}
+            .table-container{display:none}.mobile-notes-section{display:block;background:var(--bg-card);border:2px solid var(--border-color);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+            .mobile-notes-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.mobile-notes-title{font-size:.92rem;font-weight:800}.mobile-notes-grid{display:flex;flex-direction:column;gap:10px}.mobile-note-card{background:var(--bg-body);border:1.5px solid var(--border-color);border-radius:12px;padding:11px;display:flex;flex-direction:column;gap:8px}.mobile-note-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}.mobile-note-badges{display:flex;gap:6px;flex-shrink:0}.mobile-note-form{display:grid;grid-template-columns:1fr 1fr;gap:7px}.mobile-note-form .input-note,.mobile-note-form .select-weight{width:100%;min-height:38px;font-size:16px}.btn-plus-mobile{grid-column:1/-1;width:100%;min-height:40px;border-radius:9px;border:none;background:var(--accent);color:#fff;font-weight:800;font-size:.84rem;cursor:pointer}
+            .search-box{width:100%;min-height:42px;font-size:16px}.actions-row{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions-row .btn{width:100%;min-height:42px;font-size:.78rem;padding:8px}.input-note,.select-weight,.input-text,.assistant-input{font-size:16px}
+            .mobile-bottom-nav{display:flex}.mobile-nav-item{font-size:.66rem;padding:4px 4px}.assistant-fab{display:none!important}.assistant-window{position:fixed;left:8px;right:8px;bottom:calc(68px + env(safe-area-inset-bottom,0));width:auto;max-width:none;height:min(76dvh,560px);border-radius:18px;z-index:1200}
+            .assistant-close,.assistant-window.fullscreen-mode .assistant-close{display:inline-flex;width:auto;height:32px;padding:0 10px;font-size:.8rem;font-weight:700;gap:4px}.app-footer{flex-direction:column;align-items:flex-start;padding:12px}.footer-meta{width:100%;justify-content:space-between}.modal-card{padding:18px;max-height:88dvh}.form-row{flex-direction:column;align-items:stretch}.form-label{width:auto}
         }
         @media (max-width:480px){h1{font-size:1.3rem}.dashboard{grid-template-columns:1fr}.actions-row{grid-template-columns:1fr}.spec-grid{grid-template-columns:1fr}}
         @media (display-mode:standalone){#btn-install-app{display:none!important}}
+    
+        #modalAcercaDe .modal-card{position:relative;overflow-x:hidden;overflow-y:auto}
+        .cat-runner-layer{position:absolute;inset:0;pointer-events:none;z-index:20;overflow:hidden;border-radius:18px}
+        .cat-runner{position:absolute;width:48px;height:30px;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(15,23,42,.2));animation:catRunAcross var(--cat-dur,2.2s) cubic-bezier(.22,.72,.35,1) forwards}
+        .cat-runner svg{width:100%;height:100%;overflow:visible}
+        .cat-leg-a{transform-origin:18px 24px;animation:catLegA .24s ease-in-out infinite alternate}
+        .cat-leg-b{transform-origin:34px 24px;animation:catLegB .24s ease-in-out infinite alternate}
+        .cat-tail{transform-origin:9px 19px;animation:catTailWag .38s ease-in-out infinite alternate}
+        @keyframes catRunAcross{0%{left:var(--cat-start-x,12%);top:var(--cat-track-y,170px);opacity:0;transform:translate(-50%,-50%) scale(.88)}12%{opacity:1;transform:translate(-50%,-58%) scale(1)}86%{opacity:1}100%{left:var(--cat-end-x,92%);top:var(--cat-track-y,170px);opacity:0;transform:translate(-50%,-50%) scale(.96)}}
+        @keyframes catLegA{from{transform:rotate(-26deg)}to{transform:rotate(28deg)}}
+        @keyframes catLegB{from{transform:rotate(26deg)}to{transform:rotate(-28deg)}}
+        @keyframes catTailWag{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
+
     </style>
 </head>
 <body id="main-body">
@@ -131,6 +152,7 @@
         <div class="update-content"><span>🚀</span><div><strong id="updateTitle">¡Nueva versión disponible!</strong><div id="updateText" style="font-size:13px;color:#1e40af;">Hay una actualización lista para descargar.</div></div></div>
         <a id="updateLink" href="#" target="_blank" rel="noopener noreferrer" class="update-btn">Actualizar Panel</a>
     </div>
+    <div id="eolNoticeBar" class="deadline-alert-bar" style="display:none;background:linear-gradient(135deg,#fef2f2,#fee2e2);border-color:#ef4444;color:#991b1b;"><div class="update-content"><span>🛑</span><div><strong>v4.4.2 sin soporte (EOL):</strong> Esta rama ya no recibe actualizaciones ni parches. Consulta el manifiesto remoto o prepara tu migración a la siguiente versión en el Gist/Git.</div></div><div style="display:flex;gap:6px;flex-shrink:0;"><button class="btn-edit-target" onclick="abrirAcercaPestana('support')">Ver EOL</button><button class="btn-edit-target" onclick="document.getElementById('eolNoticeBar').style.display='none'">Ocultar</button></div></div>
     <div id="deadlineAlertBar" class="deadline-alert-bar">
         <div class="update-content"><span>⏰</span><div id="deadlineAlertText"></div></div>
         <div style="display:flex;gap:6px;flex-shrink:0;"><button class="btn-edit-target" onclick="abrirModalAlertas()">⚙️ Personalizar</button><button class="btn-edit-target" onclick="silenciarAlertasHoy()">🔕 Silenciar hoy</button></div>
@@ -232,13 +254,13 @@
             <p>Seguimiento académico con asistente local (reglas + similitud del coseno), calendario con avisos escalonados, calculadora de nota necesaria y respaldo JSON con SHA-256.</p>
             <div class="spec-grid">
                 <div class="spec-box"><div class="spec-label">Programa</div><div class="spec-val">Métricas Pro NLP</div></div>
-                <div class="spec-box"><div class="spec-label">Versión Actual</div><div class="spec-val" id="modal-version-val">v4.4.2 (Build 2026)</div></div>
+                <div class="spec-box"><div class="spec-label">Versión Actual</div><button type="button" class="spec-val version-egg-btn" id="modal-version-val" onclick="clicAnioEasterEgg(event)" title="v4.4.2 (Build 2026)">v4.4.2 (Build 2026)</button></div>
                 <div class="spec-box"><div class="spec-label">Motor IA Local</div><div class="spec-val">Reglas + Coseno (sin TF-IDF)</div></div>
                 <div class="spec-box"><div class="spec-label">Persistencia</div><div class="spec-val">LocalStorage + JSON opcional</div></div>
             </div>
         </div>
         <div class="about-pane" id="pane-support">
-            <p><strong>Soporte:</strong> Aplicación estática sin backend propio. Los reportes usan Web3Forms con control antispam en cliente (no sustituye a un filtro en servidor).</p>
+            <p><strong>Estado del ciclo de vida:</strong> La rama <strong>v4.4.2</strong> cuenta con <strong>soporte activo</strong> dentro de la serie 4.4.x. Cuando se publique el salto a la futura rama <strong>4.5.x</strong>, podrás activar el aviso de fin de soporte desde tu <code>version.json</code> remoto con <code>eol: true</code> o <code>deprecated: true</code>.</p><p style="margin-top:8px;"><strong>Soporte:</strong> Aplicación estática sin backend propio. Los reportes usan Web3Forms con control antispam en cliente (no sustituye a un filtro en servidor).</p>
             <p style="margin-top:8px;"><strong>Cierre seguro:</strong> Si tienes cambios marcados como <strong>No guardado</strong>, el panel te avisa antes de cerrar o recargar.</p>
         </div>
         <div class="about-pane" id="pane-updates">
@@ -308,9 +330,10 @@ const ETIQUETAS_TIPO_EV={examen:'📝 Examen',tarea:'📌 Tarea',proyecto:'🛠�
 
 let modulos=[],notasCurso={},eventosCalendario=[],ponderacionesPorcentaje={},umbralObjetivo=7,metaModulosRequeridos=null;
 let modoNoMolestar=false,archivoJSONHandle=null,deferredInstallPrompt=null,cambiosSinGuardarArchivo=false;
-let minutosEstudio=25,minutosDescansoCorto=5,minutosDescansoLargo=15,timerInterval=null,tiempoRestanteSegundos=1500,duracionTotalSegundos=1500,temporizadorActivo=false,tipoPomodoroActual='work';
+let minutosEstudio=25,minutosDescansoCorto=5,minutosDescansoLargo=15,timerInterval=null,tiempoRestanteSegundos=1500,duracionTotalSegundos=1500,temporizadorActivo=false,timerFinTs=0,tipoPomodoroActual='work';
 let ultimoErrorCapturado=null,puntuacionValoracionActual=5,aperturaValoracionTs=0,temaAdjuntoActual=null,resolverAuditoriaActual=null;
 let ultimoSaludoTs=0,ultimaDespedidaTs=0,turnoConversacion=0;
+let clicsVersionCount=0,clicsVersionTimer=null,objetivoCelebrado=localStorage.getItem('smr_objetivo_celebrado')==='1';
 const resumenesDescargablesLocales={};
 let configAlertasCal={dias:[7,3,1,-1],silenciado:false},calMesVista=new Date().getMonth(),calAnioVista=new Date().getFullYear(),filtroFechaSeleccionada='',sesionesEstudioHoy={fecha:hoyISO(),cantidad:0};
 
@@ -390,17 +413,7 @@ async function enviarValoracionWeb3Forms(){
 const limpiarBulletInicial=s=>String(s||'').replace(/^[\s•\-*·▪▸►]+/g,'').replace(/^(?:y|pero|adem[aá]s|sin embargo|por tanto|as[ií]|en conclusi[oó]n|a esta etapa inicial|tres d[eé]cadas despu[eé]s)[,:;\s]+/i,'').replace(/\s+/g,' ').trim();
 
 function recortarEnLimitePalabra(txt, maxLen=175){
-    const s=String(txt||'').replace(/\s+/g,' ').trim();
-    if(s.length<=maxLen)return s;
-    const sub=s.slice(0,maxLen+1);
-    // Preferir cierre natural de oración dentro del rango útil
-    const sentenceEnd=Math.max(sub.lastIndexOf('. '),sub.lastIndexOf('! '),sub.lastIndexOf('? '));
-    if(sentenceEnd>=Math.floor(maxLen*0.45)){
-        return sub.slice(0,sentenceEnd+1).trim();
-    }
-    const cut=Math.max(sub.lastIndexOf('; '),sub.lastIndexOf(', '),sub.lastIndexOf(' '));
-    const limpio=(cut>Math.floor(maxLen*0.55)?sub.slice(0,cut):s.slice(0,maxLen)).replace(/[,;:\s]+$/,'');
-    return limpio+'…';
+    return completarOracionHastaPunto(txt, maxLen);
 }
 
 function extraerOracionCompletaCorta(segmento, rx, maxLen=175){
@@ -413,23 +426,26 @@ function extraerOracionCompletaCorta(segmento, rx, maxLen=175){
     return recortarEnLimitePalabra(lim,maxLen);
 }
 
-function extraerConceptosConTildes(textoBruto, enfoque='', limit=6){
+function extraerConceptosConTildes(textoBruto, enfoque='', limit=7){
     const limpio=sanearTextoEntradaSegura(textoBruto);
     const tokEnf=new Set(extraerTokensLimpios(enfoque));
     const counts=new Map();
-    const matches=limpio.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{3,}/g)||[];
+    const matches=limpio.match(/\b(?:[A-Z]{2,6}\d*|IPv[46]|CIDR|[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{4,})\b/g)||[];
     for(const raw of matches){
         const norm=normSinTildes(raw);
-        if(STOPWORDS_ES.has(norm))continue;
+        if(STOPWORDS_ES.has(norm)||/^(tema|bloque|resumen|apuntes|general|panorama|cierre|inicio|final)$/i.test(norm))continue;
+        const esSigla=/^(?:[A-Z]{2,6}\d*|IPv[46]|CIDR)$/.test(raw);
         const prev=counts.get(norm)||{display:raw,count:0,boost:0};
         prev.count+=1;
-        if(/[ÁÉÍÓÚÜÑáéíóúüñ]/.test(raw))prev.boost+=0.4;
-        if(tokEnf.has(norm))prev.boost+=2;
-        if(!prev.display.includes('ñ')&&raw.includes('ñ'))prev.display=raw;
+        if(esSigla)prev.boost+=2.2;
+        if(/[ÁÉÍÓÚÜÑáéíóúüñ]/.test(raw))prev.boost+=0.35;
+        if(tokEnf.has(norm))prev.boost+=1.4;
+        if(!esSigla&&!prev.display.includes('ñ')&&raw.includes('ñ'))prev.display=raw;
         counts.set(norm,prev);
     }
-    return [...counts.values()]
-        .filter(x=>x.count>=2||x.boost>=2)
+    const filtrados=[...counts.values()].filter(x=>x.count>=2||x.boost>=1.8);
+    const pool=filtrados.length?filtrados:[...counts.values()];
+    return pool
         .sort((a,b)=>(b.count+b.boost)-(a.count+a.boost))
         .slice(0,limit)
         .map(x=>x.display);
@@ -449,6 +465,22 @@ function inferirTituloResumen(textoBruto, tituloActual=''){
     return top.length?`Síntesis de ${top.join(', ')}`:'Resumen de apuntes';
 }
 
+function completarOracionHastaPunto(texto, maxLen=210){
+    const s=limpiarBulletInicial(String(texto||'').replace(/\s+/g,' ')).trim();
+    if(!s)return'';
+    const idxPunto=s.search(/[.!?…](?=\s|$)/);
+    if(idxPunto!==-1&&idxPunto+1<=maxLen+45){
+        return s.slice(0,idxPunto+1).trim();
+    }
+    if(s.length<=maxLen){
+        return /[.!?…]$/.test(s)?s:s+'…';
+    }
+    const sub=s.slice(0,maxLen+1);
+    const cut=Math.max(sub.lastIndexOf('. '),sub.lastIndexOf('; '),sub.lastIndexOf(', '),sub.lastIndexOf(' '));
+    const limpio=(cut>Math.floor(maxLen*0.55)?sub.slice(0,cut):s.slice(0,maxLen)).replace(/[,;:\s]+$/,'');
+    return /[.!?…]$/.test(limpio)?limpio:limpio+'…';
+}
+
 function construirSintesisEstructurada(textoBruto, enfoque=''){
     const limpio=sanearTextoEntradaSegura(textoBruto);
     if(!limpio)return null;
@@ -457,91 +489,88 @@ function construirSintesisEstructurada(textoBruto, enfoque=''){
     const esEncabezadoPrincipal=lineasBrutas.length>1&&(lineasBrutas[0].length<=120)&&!/[.!?]$/.test(lineasBrutas[0]);
     const cuerpoSinTitulo=esEncabezadoPrincipal?lineasBrutas.slice(1).join('\n'):limpio;
 
+    // 1) Detección dinámica de secciones por encabezados #/##/###/#### o líneas cortas tipo título
+    const secciones=[];
+    let seccionActual={titulo:'Introducción',lineas:[]};
+    for(let idx=0;idx<lineasBrutas.length;idx++){
+        const linea=lineasBrutas[idx];
+        const mdMatch=linea.match(/^#{1,4}\s+(.+)$/);
+        const lineaSinBullet=limpiarBulletInicial(linea);
+        const esTituloCorto=!mdMatch&&linea.length>=4&&linea.length<=85&&!/[.!?;:]$/.test(linea)&&!/^[-*•]/.test(linea)&&lineasBrutas.length>2;
+        if(mdMatch||esTituloCorto){
+            if(seccionActual.lineas.length)secciones.push(seccionActual);
+            const rawTit=limpiarTextoPlano((mdMatch?mdMatch[1]:lineaSinBullet),70);
+            seccionActual={titulo:rawTit||`Bloque ${secciones.length+1}`,lineas:[]};
+        }else{
+            seccionActual.lineas.push(linea);
+        }
+    }
+    if(seccionActual.lineas.length)secciones.push(seccionActual);
+
+    // 2) Segmentos limpios respetando oraciones completas
     const segmentos=cuerpoSinTitulo
         .split(/\n+/)
         .flatMap(l=>l.trim()?l.trim().replace(/([.!?…]+)\s+(?=[A-ZÁÉÍÓÚÑ0-9¿¡])/g,'$1|').split('|'):[])
         .map(s=>limpiarBulletInicial(s))
         .filter(s=>{
-            if(s.length<14)return false;
+            if(s.length<12)return false;
             const sn=normSinTildes(s);
-            if(esEncabezadoPrincipal&&primeraLineaNorm&&(sn===primeraLineaNorm||primeraLineaNorm.includes(sn)&&sn.length>25))return false;
+            if(esEncabezadoPrincipal&&primeraLineaNorm&&(sn===primeraLineaNorm||(primeraLineaNorm.includes(sn)&&sn.length>25)))return false;
             return true;
         });
 
-    const conceptos=extraerConceptosConTildes(limpio,enfoque,6);
-    const patrones=[
-        {etiqueta:'Origen y cálculo mecánico',rx:/\b(pascal|pascalina|1642|abaco|leibniz|calculador[ae]s?\s+mecanic)\b/},
-        {etiqueta:'Teoría y diseño programable',rx:/\b(babbage|lovelace|ada|maquina\s+analitica|turing|von\s+neumann)\b/},
-        {etiqueta:'Primera generación (válvulas)',rx:/\b(eniac|colossus|valvula|tubos?\s+de\s+vacio)\b/},
-        {etiqueta:'Transistor y circuitos integrados',rx:/\b(transistor|circuito\s+integrado|chip|silicio|microprocesador|4004|intel)\b/},
-        {etiqueta:'Computación personal y software',rx:/\b(ibm\s+pc|apple|microsoft|windows|sistema\s+operativo|pc)\b/},
-        {etiqueta:'Redes, web y era actual',rx:/\b(internet|arpanet|web|1991|movil|smartphone|inteligencia\s+artificial|ia|cloud)\b/}
-    ];
-
-    const hitos=[];
-    const esSeccionFinal=p=>/redes,\s*web\s*y\s*era\s*actual/i.test(p.etiqueta);
-    const inicioUltimoTercio=Math.floor(segmentos.length*(2/3));
-
-    for(const p of patrones){
-        let matchSeg=null;
-        if(esSeccionFinal(p)&&segmentos.length>=3){
-            matchSeg=segmentos.slice(inicioUltimoTercio).find(s=>p.rx.test(normSinTildes(s)));
-        }
-        if(!matchSeg){
-            matchSeg=segmentos.find(s=>p.rx.test(normSinTildes(s)));
-        }
-        if(matchSeg){
-            const idea=extraerOracionCompletaCorta(limpiarTextoPlano(matchSeg,260),p.rx,175);
-            hitos.push(`${p.etiqueta}: ${idea}`);
-        }
-    }
-
-    // Seleccionar hitos distribuidos cronológicamente para cubrir inicio, mitad y final del documento
-    let hitosSeleccionados=hitos;
-    if(hitos.length>4){
-        const picks=[
-            hitos[0],
-            hitos[Math.floor((hitos.length-1)*0.4)],
-            hitos[Math.floor((hitos.length-1)*0.75)],
-            hitos[hitos.length-1]
-        ];
-        const vistos=new Set();
-        hitosSeleccionados=picks.filter(h=>{if(vistos.has(h))return false;vistos.add(h);return true;});
-        for(const h of hitos){
-            if(hitosSeleccionados.length>=4)break;
-            if(!vistos.has(h)){vistos.add(h);hitosSeleccionados.push(h);}
-        }
-    }
-
-    // Cubrir tramos repartidos (inicio, mitad, final) si faltan hitos para no quedarse en un solo tramo
-    if(hitosSeleccionados.length<3&&segmentos.length>=3){
-        const idxs=[0,Math.floor(segmentos.length/2),segmentos.length-1];
-        for(const idx of idxs){
-            if(hitosSeleccionados.length>=4)break;
-            const seg=segmentos[idx];
-            if(!seg)continue;
-            const tramo=idx===0?'Inicio':idx===segmentos.length-1?'Cierre':'Desarrollo';
-            const idea=recortarEnLimitePalabra(limpiarTextoPlano(seg,220),170);
-            if(!hitosSeleccionados.some(h=>h.includes(idea.slice(0,30))))hitosSeleccionados.push(`${tramo}: ${idea}`);
-        }
-    }
-
+    const mitadEnfoque=enfoque+' '+limpio.slice(Math.floor(limpio.length*0.55));
+    const conceptos=extraerConceptosConTildes(mitadEnfoque,enfoque,6);
     const totalSeg=segmentos.length;
     const viñetas=[];
-    if(hitos.length>=2){
-        viñetas.push(`Panorama general (${totalSeg} fragmentos analizados): el texto aborda ${conceptos.length?conceptos.slice(0,4).join(', '):'sus ideas principales'}.`);
-        hitosSeleccionados.slice(0,4).forEach(h=>viñetas.push(h));
-        const normFull=normSinTildes(limpio);
-        const ausentes=[];
-        if(!/babbage|lovelace|von neumann/.test(normFull))ausentes.push('bases teóricas (Babbage/Lovelace/Von Neumann)');
-        if(!/transistor|microprocesador|4004/.test(normFull))ausentes.push('transistor y microprocesador');
-        if(!/ibm pc|apple|microsoft|windows/.test(normFull))ausentes.push('ordenadores personales');
-        if(!/movil|inteligencia artificial|20[012]\d/.test(normFull))ausentes.push('era móvil e IA reciente');
-        if(ausentes.length){
-            viñetas.push(`Cobertura incompleta en la fuente: no se desarrollan ${ausentes.join(', ')}; conviene complementar el apunte.`);
+
+    const conceptosStr=conceptos.length?conceptos.slice(0,6).join(', '):'sus ideas principales';
+    viñetas.push(`Panorama general — ${totalSeg} fragmentos · ${secciones.length} bloque(s) | Conceptos clave: ${conceptosStr}.`);
+
+    // 3) Si hay encabezados dinámicos, repartir hasta 5 bloques cubriendo inicio, centro y cierre
+    const seccionesConContenido=secciones.filter(sec=>sec.lineas.join(' ').trim().length>=14);
+    if(seccionesConContenido.length>=2){
+        let picks=[];
+        if(seccionesConContenido.length<=5){
+            picks=seccionesConContenido;
+        }else{
+            const n=seccionesConContenido.length;
+            const idxs=[0,Math.floor(n*0.25),Math.floor(n*0.5),Math.floor(n*0.75),n-1];
+            const uniq=[...new Set(idxs)];
+            picks=uniq.map(i=>seccionesConContenido[i]);
         }
+        picks.forEach((sec,i)=>{
+            const textoSec=sec.lineas.join(' ');
+            const oracionesSec=textoSec.replace(/([.!?…]+)\s+/g,'$1|').split('|').map(x=>limpiarBulletInicial(x)).filter(x=>x.length>=12);
+            const elegida=oracionesSec[0]||textoSec;
+            const etiqueta=limpiarTextoPlano(sec.titulo,'').trim()||`Bloque ${i+1}`;
+            viñetas.push(`${etiqueta}: ${completarOracionHastaPunto(elegida,195)}`);
+        });
+    }else if(segmentos.length>=2){
+        const targetCount=Math.min(5,segmentos.length);
+        const indices=[];
+        for(let i=0;i<targetCount;i++){
+            if(i===targetCount-1){
+                indices.push(Math.max(0,Math.floor(segmentos.length*0.85)));
+            }else{
+                indices.push(Math.min(segmentos.length-1,Math.floor((i/(targetCount-1))*((segmentos.length-1)*0.8))));
+            }
+        }
+        const etiquetas=targetCount===5
+            ?['Inicio','Bloque 2','Bloque 3','Bloque 4','Cierre']
+            :['Inicio','Desarrollo','Bloque 3','Cierre'].slice(0,targetCount);
+        const usados=new Set();
+        indices.forEach((idx,pos)=>{
+            let realIdx=idx;
+            while(realIdx<segmentos.length&&usados.has(realIdx))realIdx++;
+            if(realIdx>=segmentos.length)realIdx=segmentos.length-1;
+            usados.add(realIdx);
+            const seg=segmentos[realIdx];
+            const etiqueta=etiquetas[pos]||`Bloque ${pos+1}`;
+            viñetas.push(`${etiqueta}: ${completarOracionHastaPunto(seg,195)}`);
+        });
     }else{
-        viñetas.push(`Idea principal: ${recortarEnLimitePalabra(limpio,260)}`);
+        viñetas.push(`Idea principal: ${completarOracionHastaPunto(limpio,240)}`);
         if(conceptos.length)viñetas.push(`Conceptos destacados: ${conceptos.join(', ')}.`);
     }
 
@@ -595,6 +624,80 @@ function mostrarAvisoActualizacionAmigable(vNueva,vAnt=null,notas=''){
     if(t){document.getElementById('friendlyUpdateTitle').textContent=`🎉 ¡Panel actualizado a la v${v}!`;document.getElementById('friendlyUpdateBody').textContent=notas||`Ya estás usando v${v}. Tus datos locales siguen intactos.`;t.style.display='flex';}
 }
 const cerrarAvisoActualizacionAmigable=()=>{const t=document.getElementById('friendlyUpdateToast');if(t)t.style.display='none';};
+function mostrarNotificacionToast(titulo,cuerpo){
+    const t=document.getElementById('friendlyUpdateToast');
+    if(!t)return;
+    document.getElementById('friendlyUpdateTitle').textContent=titulo;
+    document.getElementById('friendlyUpdateBody').textContent=cuerpo;
+    t.style.display='flex';
+}
+function lanzarMiniConfeti(){
+    const colores=['#2563eb','#10b981','#f59e0b','#7c3aed','#ef4444'];
+    for(let i=0;i<26;i++){
+        const p=document.createElement('div');
+        p.className='confetti-piece';
+        p.style.left=Math.random()*100+'vw';
+        p.style.background=colores[i%colores.length];
+        p.style.animationDuration=(1.8+Math.random()*1.1)+'s';
+        p.style.animationDelay=(Math.random()*0.4)+'s';
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),3200);
+    }
+}
+function lanzarGatoVersion(){
+    const card=document.querySelector('#modalAcercaDe .modal-card');
+    if(!card)return;
+    let layer=card.querySelector('.cat-runner-layer');
+    if(!layer){
+        layer=document.createElement('div');
+        layer.className='cat-runner-layer';
+        card.appendChild(layer);
+    }
+    const cardRect=card.getBoundingClientRect();
+    const target=document.getElementById('modal-version-val')?.closest('.spec-box')||document.getElementById('modal-version-val');
+    const targetRect=target?target.getBoundingClientRect():null;
+    const trackY=targetRect
+        ?Math.max(54,Math.min(card.clientHeight-34,(targetRect.top-cardRect.top)+card.scrollTop+(targetRect.height*0.52)))
+        :185;
+    const startX=Math.max(24,Math.min(card.clientWidth-24,targetRect?(targetRect.left-cardRect.left+(targetRect.width*0.5)):card.clientWidth*0.5));
+    const goRight=startX<=card.clientWidth*0.55;
+    const endX=goRight?card.clientWidth+28:-28;
+    const flip=endX<startX?-1:1;
+
+    const el=document.createElement('div');
+    el.className='cat-runner';
+    el.style.setProperty('--cat-start-x',startX+'px');
+    el.style.setProperty('--cat-end-x',endX+'px');
+    el.style.setProperty('--cat-track-y',trackY+'px');
+    el.style.setProperty('--cat-dur','2.2s');
+    el.innerHTML=`<svg viewBox="0 0 64 40" aria-hidden="true" style="transform:scaleX(${flip})">
+        <path class="cat-tail" d="M11 22 Q2 12 6 5" fill="none" stroke="#334155" stroke-width="3.4" stroke-linecap="round"/>
+        <g class="cat-leg-b"><path d="M33 24 L37 35" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/><path d="M19 24 L15 35" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/></g>
+        <ellipse cx="26" cy="22" rx="15" ry="8.5" fill="#475569"/>
+        <g class="cat-leg-a"><path d="M35 25 L41 36" stroke="#334155" stroke-width="3.4" stroke-linecap="round"/><path d="M18 25 L22 36" stroke="#334155" stroke-width="3.4" stroke-linecap="round"/></g>
+        <circle cx="41" cy="15" r="7.5" fill="#475569"/>
+        <polygon points="36,11 34,4 41,9" fill="#475569"/>
+        <polygon points="44,10 48,4 47,12" fill="#475569"/>
+        <circle cx="43.5" cy="14.5" r="1.4" fill="#fef08a"/>
+        <polygon points="47.5,16 49.5,17 47.5,18" fill="#fb7185"/>
+    </svg>`;
+    layer.appendChild(el);
+    setTimeout(()=>el.remove(),2450);
+}
+function clicAnioEasterEgg(ev){
+    if(ev&&typeof ev.stopPropagation==='function')ev.stopPropagation();
+    clicsVersionCount++;
+    clearTimeout(clicsVersionTimer);
+    if(clicsVersionCount>=5){
+        clicsVersionCount=0;
+        lanzarMiniConfeti();
+        lanzarGatoVersion();
+        mostrarNotificacionToast('🐱 ¡Easter egg desbloqueado!','Un gato veloz cruzó sobre la versión. +10 de suerte para tu próximo examen.');
+        return;
+    }
+    clicsVersionTimer=setTimeout(()=>{clicsVersionCount=0;},1800);
+}
+function clicInsigniaVersion(){abrirAcercaPestana('updates');}
 async function comprobarVersionManualmente(){
     const b=document.getElementById('btnCheckVersionManual');if(!b)return;const orig=b.innerHTML;b.disabled=true;b.innerHTML='⏳ Buscando...';
     const r=await verificarActualizaciones(true);
@@ -607,7 +710,7 @@ async function verificarActualizaciones(esManual=false){
     try{
         const res=await fetch(`${manifestUrl}?nocache=${Date.now()}`,{cache:'no-store'});if(!res.ok)return{ok:false,hayNueva:false};
         const rem=await res.json(),vG=localStorage.getItem('smr_ultima_version_aplicada'),vAct=(vG&&compararVersionesSemver(vG,APP_INFO.version)>0)?vG:APP_INFO.version;
-        if(rem.version&&compararVersionesSemver(vAct,rem.version)<0){
+        if(rem.eol===true||rem.deprecated===true){const eolEl=document.getElementById('eolNoticeBar');if(eolEl){eolEl.style.display='flex';}}if(rem.version&&compararVersionesSemver(vAct,rem.version)<0){
             document.getElementById('updateTitle').innerHTML=`¡Nueva versión ${escaparHTML(rem.version)} disponible!`;
             document.getElementById('updateText').textContent=rem.notas||'Hay una actualización lista para descargar.';
             const linkEl=document.getElementById('updateLink');
@@ -625,7 +728,7 @@ async function verificarActualizaciones(esManual=false){
 function inicializarInfoSistema(){
     const y=document.getElementById('footer-year'),v=document.getElementById('footer-version-badge'),mv=document.getElementById('modal-version-val'),bt=document.querySelector('.software-badge');
     if(y)y.textContent=APP_INFO.anioDesarrollo;if(v)v.textContent='v'+APP_INFO.version;if(mv)mv.textContent=`v${APP_INFO.version} (Build ${APP_INFO.anioDesarrollo})`;
-    if(bt)bt.textContent=`v${APP_INFO.version} • ${APP_INFO.anioDesarrollo} • App Móvil + IA Local • MIT 📋`;
+    if(bt)bt.innerHTML=`v${escaparHTML(APP_INFO.version)} • ${escaparHTML(APP_INFO.anioDesarrollo)} • App Móvil + IA Local • MIT 📋`;
     document.title=`Panel de Control y Métricas Pro (v${APP_INFO.version})`;
 }
 
@@ -660,14 +763,32 @@ function cambiarModoPomodoro(min,tipo){
 function actualizarDisplayTemporizador(){document.getElementById('timer-display').innerText=`${String(Math.floor(tiempoRestanteSegundos/60)).padStart(2,'0')}:${String(tiempoRestanteSegundos%60).padStart(2,'0')}`;}
 function toggleTemporizador(){temporizadorActivo?detenerTemporizador():iniciarTemporizador();}
 function iniciarTemporizador(){
-    if(tiempoRestanteSegundos<=0)tiempoRestanteSegundos=duracionTotalSegundos;temporizadorActivo=true;
+    if(tiempoRestanteSegundos<=0)tiempoRestanteSegundos=duracionTotalSegundos;
+    temporizadorActivo=true;
+    timerFinTs=Date.now()+(tiempoRestanteSegundos*1000);
     const b=document.getElementById('btn-timer-toggle');b.innerText='Pausar';b.style.background='var(--warning)';
-    timerInterval=setInterval(()=>{tiempoRestanteSegundos--;actualizarDisplayTemporizador();if(tiempoRestanteSegundos<=0){detenerTemporizador();dispararAlertaDescanso();}},1e3);
+    timerInterval=setInterval(()=>{
+        const rest=Math.max(0,Math.ceil((timerFinTs-Date.now())/1000));
+        tiempoRestanteSegundos=rest;
+        actualizarDisplayTemporizador();
+        if(rest<=0){detenerTemporizador();dispararAlertaDescanso();}
+    },500);
 }
 function detenerTemporizador(){temporizadorActivo=false;clearInterval(timerInterval);const b=document.getElementById('btn-timer-toggle');b.innerText='Iniciar';b.style.background='var(--accent)';document.getElementById('estado-timer-txt').innerText='Pausado';}
 function reiniciarTemporizador(){detenerTemporizador();tiempoRestanteSegundos=duracionTotalSegundos;actualizarDisplayTemporizador();}
 function dispararAlertaDescanso(){
-    if(tipoPomodoroActual==='work'){if(sesionesEstudioHoy.fecha!==hoyISO())sesionesEstudioHoy={fecha:hoyISO(),cantidad:0};sesionesEstudioHoy.cantidad++;guardarTodoLocal();actualizarEnfoqueDiario();agregarMensajeChat('bot',`⏰ <strong>¡Ciclo #${sesionesEstudioHoy.cantidad} completado!</strong> Descansa ${minutosDescansoCorto} min.`);}
+    if(tipoPomodoroActual==='work'){
+        if(sesionesEstudioHoy.fecha!==hoyISO())sesionesEstudioHoy={fecha:hoyISO(),cantidad:0};
+        sesionesEstudioHoy.cantidad++;guardarTodoLocal();actualizarEnfoqueDiario();
+        const animosPomo=[
+            '¡Buen trabajo! Cada bloque suma más de lo que parece.',
+            '¡Genial! Has mantenido el foco, ahora date un respiro merecido.',
+            '¡Paso a paso se llega lejos! Estira un poco las piernas.',
+            '¡Brutal constancia! Disfruta del descanso y vuelve con energía.'
+        ];
+        const frase=elegirSinRepetir(animosPomo,'pomo_animo');
+        agregarMensajeChat('bot',`⏰ <strong>¡Ciclo #${sesionesEstudioHoy.cantidad} completado!</strong> ${frase} Descansa ${minutosDescansoCorto} min.`);
+    }
     else agregarMensajeChat('bot','🔔 <strong>¡Fin del descanso!</strong> Vuelve a modo <em>Estudio</em>.');
     if(!modoNoMolestar&&(esVistaMovil()||document.getElementById('assistantWindow').style.display!=='flex'))alternarAsistente();
 }
@@ -887,7 +1008,17 @@ function recalcularGlobal(){
     bC.innerHTML=modulos.map(m=>{const arr=notasCurso[m.id]||[];arr.forEach(n=>crono.push(typeof n.val==='number'?n.val:+n));const r=calcularPromedioModulo(m.id,arr);let p=0;if(r.tieneNotas){p=r.promedio;suma+=p;evals++;if(Math.round(p)>=5)ap++;}const pct=arr.length?Math.max(12,Math.min(100,((p-4)/6)*100)):0,col=p>=5?'#10b981':arr.length?'#ef4444':'var(--border-color)';return`<div class="bar-wrapper"><div style="font-size:.65rem;font-weight:700;color:var(--secondary);">${arr.length?p.toFixed(1):'-'}</div><div class="bar-fill" style="height:${pct}%;background:${col};"></div><span class="bar-label">${escaparHTML(m.id)}</span></div>`;}).join('');
     tC.innerHTML=crono.length?crono.map((n,i)=>`<div class="bar-wrapper"><div style="font-size:.6rem;font-weight:700;color:var(--secondary);">${n.toFixed(1)}</div><div class="bar-fill" style="height:${Math.max(12,Math.min(100,((n-4)/6)*100))}%;background:${n>=5?'#3b82f6':'#ef4444'};border-radius:50% 50% 0 0;width:16px;"></div><span class="bar-label">#${i+1}</span></div>`).join(''):'<div style="font-size:.75rem;color:var(--secondary);margin:auto;">Sin historial</div>';
     const g=evals?suma/evals:0;document.getElementById('nota-global').innerText=g.toFixed(2);document.getElementById('modulos-aprobados').innerText=`${ap} / ${meta}`;
-    document.getElementById('estado-global-txt').innerText=!evals?'Esperando datos':(g>=umbralObjetivo&&ap>=meta)?'¡Objetivo conseguido! 🚀':g>=5?'En rango positivo 👍':'Promedio bajo ⚠️';
+    const cumplido=evals>0&&g>=umbralObjetivo&&ap>=meta;
+    document.getElementById('estado-global-txt').innerText=!evals?'Esperando datos':cumplido?'¡Objetivo conseguido! 🚀':g>=5?'En rango positivo 👍':'Promedio bajo ⚠️';
+    if(cumplido&&!objetivoCelebrado){
+        objetivoCelebrado=true;
+        try{localStorage.setItem('smr_objetivo_celebrado','1');}catch{}
+        lanzarMiniConfeti();
+        mostrarNotificacionToast('🎉 ¡Objetivo conseguido!',`Has alcanzado una media de ${g.toFixed(2)} y ${ap} / ${meta} categorías superadas.`);
+    }else if(!cumplido&&objetivoCelebrado){
+        objetivoCelebrado=false;
+        try{localStorage.removeItem('smr_objetivo_celebrado');}catch{}
+    }
 }
 function filtrarTabla(){const q=document.getElementById('buscadorTabla').value.toLowerCase();document.querySelectorAll('.fila-modulo').forEach(f=>f.style.display=f.dataset.nombre.includes(q)?'':'none');renderizarNotasMovil();}
 function renderizarNotasMovil(){
@@ -1126,19 +1257,23 @@ function confirmarYDescargarPDF(){
 </body>
 </html>`;
 
-    const w=window.open('','_blank','noopener,noreferrer');
-    if(!w){return alert('Permite las ventanas emergentes para emitir el informe.');}
-    try{
-        w.document.open();
-        w.document.write(htmlDoc);
-        w.document.close();
-        w.focus();
-        setTimeout(()=>{try{w.print();}catch{}},350);
-    }catch{
-        const url=URL.createObjectURL(new Blob([htmlDoc],{type:'text/html;charset=utf-8'}));
-        w.location.href=url;
-        setTimeout(()=>URL.revokeObjectURL(url),12000);
+    const blobUrl=URL.createObjectURL(new Blob([htmlDoc],{type:'text/html;charset=utf-8'}));
+    const w=window.open(blobUrl,'_blank','noopener,noreferrer');
+    if(!w){
+        const a=document.createElement('a');
+        a.href=blobUrl;
+        a.download=`informe_academico_${hoyISO()}.html`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(()=>URL.revokeObjectURL(blobUrl),12000);
+        alert('ℹ️ El navegador bloqueó la ventana emergente. Se ha descargado el informe HTML para abrirlo y guardarlo como PDF.');
+        return;
     }
+    try{
+        w.onload=()=>{try{w.focus();setTimeout(()=>{try{w.print();}catch{}},250);}catch{}};
+    }catch{}
+    setTimeout(()=>URL.revokeObjectURL(blobUrl),60000);
 }
 
 function abrirModalAdjuntarTema(){
@@ -1146,24 +1281,66 @@ function abrirModalAdjuntarTema(){
     s.innerHTML=modulos.length?modulos.map(m=>`<option value="${escaparHTML(m.id)}">${escaparHTML(m.id)} - ${escaparHTML(m.nombre)}</option>`).join(''):'<option value="GEN">General</option>';
     setModalDisplay('modalAdjuntarTema',true);
 }
+function validarTextoApunte(texto, nombreArchivo=''){
+    if(!texto || !texto.trim()) return {ok:false, razon:'El texto o archivo está vacío.'};
+    if(texto.length > 200000) return {ok:false, razon:'El archivo es demasiado grande (máx. 200.000 caracteres).'};
+    const ext=(nombreArchivo.split('.').pop()||'').toLowerCase();
+    if(nombreArchivo && ['pdf','docx','doc','xlsx','xls','zip','png','jpg','jpeg'].includes(ext)){
+        return {ok:false, razon:`El formato .${ext} es binario y no se puede leer como texto plano en local. Exporta o copia el texto (.txt/.md).`};
+    }
+    const malos=(texto.match(/[\uFFFD\x00-\x08\x0E-\x1F]/g)||[]).length;
+    if(texto.length>20 && (malos/texto.length)>0.05){
+        return {ok:false, razon:'El archivo contiene demasiados caracteres ilegibles o corruptos.'};
+    }
+    return {ok:true, razon:''};
+}
 function cargarArchivoTemaLocal(e){
     const f=e.target.files?.[0];if(!f)return;
+    const ext=(f.name.split('.').pop()||'').toLowerCase();
+    if(['pdf','docx','doc','xlsx','xls','zip','png','jpg','jpeg'].includes(ext)){
+        alert(`⚠️ No se puede leer .${ext} directamente en local. Copia el texto o usa un archivo .txt / .md / .csv.`);
+        e.target.value='';
+        return;
+    }
     const reader=new FileReader();
-    reader.onload=()=>{document.getElementById('textareaContenidoTema').value=String(reader.result||'');if(!document.getElementById('inputTituloTema').value)document.getElementById('inputTituloTema').value=f.name.replace(/\.[^.]+$/,'');};
+    reader.onerror=()=>{alert('⚠️ Error al leer el archivo local.');e.target.value='';};
+    reader.onload=()=>{
+        const contenido=String(reader.result||'');
+        const val=validarTextoApunte(contenido, f.name);
+        if(!val.ok){alert('⚠️ '+val.razon);e.target.value='';return;}
+        document.getElementById('textareaContenidoTema').value=contenido;
+        if(!document.getElementById('inputTituloTema').value)document.getElementById('inputTituloTema').value=f.name.replace(/\.[^.]+$/,'');
+    };
     reader.readAsText(f);
 }
 function ejecutarResumenTemaAdjunto(){
     const asig=document.getElementById('selectAsignaturaTema').value||'GEN';
     const raw=document.getElementById('textareaContenidoTema').value;
+    const val=validarTextoApunte(raw,'');
+    if(!val.ok)return alert('⚠️ '+val.razon);
     const titulo=inferirTituloResumen(raw,document.getElementById('inputTituloTema').value);
     const res=analizarResumenExtractivo(raw,titulo);
-    if(!res)return alert('Introduce o adjunta algún texto para resumir.');
-    temaAdjuntoActual={asignatura:asig,titulo,resumen:res};
+    if(!res||!res.oraciones||!res.oraciones.length)return alert('⚠️ Fallo al extraer ideas útiles del texto. Prueba con apuntes más completos.');
+    const bloques=sanearTextoEntradaSegura(raw).split(/\n{2,}/).map(b=>b.trim()).filter(b=>b.length>=12);
+    const estadoCobertura=res.total>=4?'ok':'parcial';
+    const badgeCobertura=estadoCobertura==='ok'
+        ?`<span style="color:var(--success-text);font-weight:700;">✅ Cobertura completa (${res.total} fragmentos · ${bloques.length||1} bloque(s))</span>`
+        :`<span style="color:var(--warning);font-weight:700;">⚠️ Resumen parcial (texto corto: ${res.total} fragmento(s))</span>`;
+    temaAdjuntoActual={asignatura:asig,titulo,resumen:res,bloques,estado:estadoCobertura};
     actualizarBannerTemaAdjunto();
     const idRes='res_'+Date.now();
     resumenesDescargablesLocales[idRes]={titulo:`${asig} - ${titulo}`,texto:res.oraciones.join('\n• '),conceptos:res.conceptos||[]};
     setModalDisplay('modalAdjuntarTema',false);
-    agregarMensajeChat('bot',`✨ Síntesis lista para <strong>${escaparHTML(titulo)}</strong> (${escaparHTML(asig)}):<br>• ${res.oraciones.map(escaparHTML).join('<br>• ')}<div class="summary-actions-row"><button class="summary-download-btn" onclick="descargarResumenTXT('${idRes}')">📄 TXT</button><button class="summary-download-btn pdf-btn" onclick="descargarResumenPDF('${idRes}')">📘 PDF Estudio</button></div>`);
+    const viñetasHTML=res.oraciones.map(v=>{
+        const sep=v.indexOf(':');
+        if(sep>0&&sep<65){
+            const head=v.slice(0,sep).trim()||'Bloque';
+            const body=v.slice(sep+1).trim();
+            return `<strong>${escaparHTML(head)}:</strong> ${escaparHTML(body)}`;
+        }
+        return escaparHTML(v);
+    }).join('<br>• ');
+    agregarMensajeChat('bot',`✨ Síntesis lista para <strong>${escaparHTML(titulo)}</strong> (${escaparHTML(asig)}):<br><div style="font-size:.76rem;margin:4px 0 6px;">${badgeCobertura}</div>• ${viñetasHTML}<div class="summary-actions-row"><button class="summary-download-btn" onclick="descargarResumenTXT('${idRes}')">📄 TXT</button><button class="summary-download-btn pdf-btn" onclick="descargarResumenPDF('${idRes}')">📘 PDF Estudio</button></div>`);
 }
 function actualizarBannerTemaAdjunto(){
     const b=document.getElementById('attachedTopicBanner');if(!b)return;
@@ -1181,19 +1358,54 @@ function descargarResumenTXT(id){
 function descargarResumenPDF(id){
     const r=resumenesDescargablesLocales[id];if(!r)return;
     const lineas=String(r.texto||'').split(/\n+/).map(l=>l.replace(/^[•\-*]+\s*/,'').trim()).filter(Boolean);
-    const conceptos=Array.isArray(r.conceptos)&&r.conceptos.length?r.conceptos:[];
+    const conceptos=Array.isArray(r.conceptos)&&r.conceptos.length?[...new Set(r.conceptos)].slice(0,7):[];
     const fecha=new Date().toLocaleDateString('es-ES',{dateStyle:'long'});
-    const chipsHTML=conceptos.length
-        ?`<div class="chips-wrap">${conceptos.map(c=>`<span class="chip">${escaparHTML(c)}</span>`).join('')}</div>`
-        :'';
-    const bulletsHTML=lineas.map((l,idx)=>{
+
+    let panoramaTexto='';
+    const bloquesEstudio=[];
+    lineas.forEach((l,i)=>{
+        if(i===0 && /^panorama general/i.test(l)){
+            panoramaTexto=l.replace(/^panorama general\s*[—:-]\s*/i,'').trim();
+            return;
+        }
         const sep=l.indexOf(':');
-        const tieneEtiqueta=sep>0&&sep<48;
-        const head=tieneEtiqueta?`<div class="card-kicker">${escaparHTML(l.slice(0,sep))}</div>`:`<div class="card-kicker">Punto ${idx+1}</div>`;
-        const body=tieneEtiqueta?escaparHTML(l.slice(sep+1).trim()):escaparHTML(l);
-        return `<article class="study-card"><div class="card-num">${String(idx+1).padStart(2,'0')}</div><div class="card-content">${head}<p>${body}</p></div></article>`;
+        const tieneEtiqueta=sep>0&&sep<55;
+        const tituloBloque=tieneEtiqueta?l.slice(0,sep).trim():`Punto clave ${bloquesEstudio.length+1}`;
+        const cuerpoBloque=tieneEtiqueta?l.slice(sep+1).trim():l;
+        bloquesEstudio.push({titulo:tituloBloque,cuerpo:cuerpoBloque});
+    });
+
+    const chipsHTML=conceptos.length
+        ?`<div class="chips-section"><div class="mini-label">Conceptos y términos clave</div><div class="chips-wrap">${conceptos.map(c=>`<span class="chip">${escaparHTML(c)}</span>`).join('')}</div></div>`
+        :'';
+
+    const panoramaHTML=panoramaTexto
+        ?`<section class="overview-box"><div class="overview-badge">Visión global</div><p>${escaparHTML(panoramaTexto)}</p></section>`
+        :'';
+
+    const preguntasRepaso=[
+        '¿Qué problema resuelve y en qué escenario falla?',
+        '¿Cómo lo explicarías en 30 segundos sin mirar apuntes?',
+        '¿Qué diferencia clave hay frente a alternativas cercanas?',
+        '¿Qué error típico conviene evitar en examen o práctica?'
+    ];
+
+    const cardsHTML=bloquesEstudio.map((b,idx)=>{
+        const num=String(idx+1).padStart(2,'0');
+        const pregunta=preguntasRepaso[idx%preguntasRepaso.length];
+        return `<article class="study-card">
+            <div class="card-head">
+                <span class="card-num">${num}</span>
+                <h2 class="card-title">${escaparHTML(b.titulo)}</h2>
+            </div>
+            <p class="card-body">${escaparHTML(b.cuerpo)}</p>
+            <div class="recall-prompt"><strong>Pregunta de repaso:</strong> ${escaparHTML(pregunta)}</div>
+        </article>`;
     }).join('');
-    const checklistHTML=lineas.slice(0,3).map((_,i)=>`<label class="chk-item"><span class="chk-box"></span><span>Repasar y explicar con mis palabras el bloque #${i+1}</span></label>`).join('');
+
+    const checklistHTML=bloquesEstudio.map(b=>
+        `<tr><td><span class="chk-box"></span></td><td><strong>${escaparHTML(b.titulo)}</strong></td><td>Dominado / Repasar</td></tr>`
+    ).join('');
 
     const htmlDoc=`<!DOCTYPE html>
 <html lang="es">
@@ -1201,39 +1413,46 @@ function descargarResumenPDF(id){
 <meta charset="UTF-8">
 <title>Ficha de Estudio — ${escaparHTML(r.titulo)}</title>
 <style>
-  :root{--ink:#0f172a;--muted:#475569;--line:#dbeafe;--card:#f8fafc;--brand:#1d4ed8;--brand2:#0f766e;--accent:#eff6ff;}
+  :root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--soft:#f8fafc;--brand:#1d4ed8;--brand2:#0f766e;--accent:#eff6ff;}
   *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#eef2f6;color:var(--ink);padding:26px;line-height:1.55;}
-  .toolbar{max-width:860px;margin:0 auto 14px;display:flex;justify-content:flex-end;gap:10px;}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#eef2f6;color:var(--ink);padding:24px;line-height:1.58;}
+  .toolbar{max-width:880px;margin:0 auto 14px;display:flex;justify-content:flex-end;gap:10px;}
   .btn-pdf{background:var(--brand);color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13.5px;}
-  .sheet{max-width:860px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;border:1px solid #cbd5e1;box-shadow:0 18px 40px rgba(15,23,42,.09);}
-  .header{background:linear-gradient(135deg,#0f172a 0%,var(--brand) 62%,var(--brand2) 100%);color:#fff;padding:28px 32px;}
+  .sheet{max-width:880px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;border:1px solid #cbd5e1;box-shadow:0 18px 40px rgba(15,23,42,.09);}
+  .header{background:linear-gradient(135deg,#0f172a 0%,var(--brand) 62%,var(--brand2) 100%);color:#fff;padding:28px 34px;}
   .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:999px;margin-bottom:10px;}
   .header h1{font-size:23px;font-weight:800;letter-spacing:-.02em;}
   .header .sub{font-size:13px;opacity:.92;margin-top:6px;}
-  .body{padding:26px 32px 32px;display:flex;flex-direction:column;gap:20px;}
+  .body{padding:26px 34px 32px;display:flex;flex-direction:column;gap:18px;}
+  .mini-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px;}
   .chips-wrap{display:flex;flex-wrap:wrap;gap:7px;}
-  .chip{background:var(--accent);color:var(--brand);border:1px solid var(--line);font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;}
-  .cards{display:flex;flex-direction:column;gap:11px;}
-  .study-card{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid #e2e8f0;border-left:4px solid var(--brand);border-radius:12px;padding:13px 15px;}
-  .card-num{font-size:12px;font-weight:800;color:var(--brand);background:#dbeafe;min-width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-  .card-kicker{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--brand2);margin-bottom:3px;}
-  .card-content p{font-size:13.8px;color:var(--ink);}
-  .study-box{border:1.5px dashed #94a3b8;border-radius:14px;padding:15px 18px;background:#fcfcfd;}
+  .chip{background:var(--accent);color:var(--brand);border:1px solid #bfdbfe;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;}
+  .overview-box{background:#f0fdf4;border:1px solid #bbf7d0;border-left:4px solid var(--brand2);border-radius:12px;padding:13px 16px;}
+  .overview-badge{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--brand2);margin-bottom:4px;}
+  .overview-box p{font-size:13.5px;color:var(--ink);}
+  .cards{display:grid;grid-template-columns:1fr;gap:12px;}
+  .study-card{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:14px;padding:14px 17px;}
+  .card-head{display:flex;align-items:center;gap:10px;margin-bottom:7px;}
+  .card-num{font-size:12px;font-weight:800;color:var(--brand);background:#dbeafe;min-width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .card-title{font-size:15px;font-weight:800;color:var(--ink);}
+  .card-body{font-size:13.8px;color:var(--ink);margin-bottom:8px;}
+  .recall-prompt{font-size:12.5px;color:#334155;background:#fff;border:1px dashed #cbd5e1;border-radius:9px;padding:8px 11px;}
+  .study-box{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fcfcfd;}
   .study-box h2{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px;}
-  .chk-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
-  .chk-item{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink);}
-  .chk-box{width:14px;height:14px;border:1.5px solid #475569;border-radius:3px;display:inline-block;flex-shrink:0;}
-  .notes-lines{border-top:1px solid #e2e8f0;padding-top:10px;font-size:12px;color:var(--muted);}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px;}
+  th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;}
+  th{font-size:11px;text-transform:uppercase;color:var(--muted);}
+  .chk-box{width:14px;height:14px;border:1.5px solid #475569;border-radius:3px;display:inline-block;}
+  .notes-lines{font-size:12px;color:var(--muted);}
   .notes-lines .line{height:24px;border-bottom:1px dotted #cbd5e1;}
-  .footer{background:#f8fafc;border-top:1px solid #e2e8f0;padding:13px 32px;display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);}
+  .footer{background:var(--soft);border-top:1px solid var(--line);padding:13px 34px;display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);}
   @page{size:A4 portrait;margin:12mm;}
-  .study-card,.study-box{break-inside:avoid;page-break-inside:avoid;}
+  .study-card,.study-box,.overview-box{break-inside:avoid;page-break-inside:avoid;}
   @media print{
     body{background:#fff;padding:0;}
     .toolbar{display:none;}
     .sheet{border:none;box-shadow:none;border-radius:0;max-width:none;}
-    .header,.card-num,.chip,.study-card{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .header,.card-num,.chip,.study-card,.overview-box{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   }
 </style>
 </head>
@@ -1241,18 +1460,22 @@ function descargarResumenPDF(id){
 <div class="toolbar"><button class="btn-pdf" onclick="window.print()">🖨️ Guardar como PDF / Imprimir</button></div>
 <div class="sheet">
   <div class="header">
-    <div class="tag">Ficha de Estudio Local · Sin Conexión</div>
+    <div class="tag">Ficha de Estudio Activo · Sin Conexión</div>
     <h1>${escaparHTML(r.titulo)}</h1>
-    <div class="sub">Emitido el ${escaparHTML(fecha)} · Resumen estructurado para repaso activo</div>
+    <div class="sub">Emitido el ${escaparHTML(fecha)} · Resumen estructurado, preguntas de repaso y autoevaluación</div>
   </div>
   <div class="body">
     ${chipsHTML}
-    <div class="cards">${bulletsHTML}</div>
+    ${panoramaHTML}
+    <div class="cards">${cardsHTML}</div>
     <div class="study-box">
-      <h2>Autoevaluación y Notas de Repaso</h2>
-      <div class="chk-list">${checklistHTML}</div>
+      <h2>Checklist de Repaso Activo</h2>
+      <table>
+        <thead><tr><th style="width:36px;">OK</th><th>Bloque</th><th style="width:150px;">Estado</th></tr></thead>
+        <tbody>${checklistHTML}</tbody>
+      </table>
       <div class="notes-lines">
-        <div>Dudas o ejemplos propios:</div>
+        <div>Dudas, ejemplos propios o esquemas rápidos:</div>
         <div class="line"></div>
         <div class="line"></div>
       </div>
@@ -1266,19 +1489,23 @@ function descargarResumenPDF(id){
 </body>
 </html>`;
 
-    const w=window.open('','_blank','noopener,noreferrer');
-    if(!w){return alert('Permite las ventanas emergentes para exportar la ficha en PDF.');}
-    try{
-        w.document.open();
-        w.document.write(htmlDoc);
-        w.document.close();
-        w.focus();
-        setTimeout(()=>{try{w.print();}catch{}},300);
-    }catch{
-        const url=URL.createObjectURL(new Blob([htmlDoc],{type:'text/html;charset=utf-8'}));
-        w.location.href=url;
-        setTimeout(()=>URL.revokeObjectURL(url),10000);
+    const blobUrl=URL.createObjectURL(new Blob([htmlDoc],{type:'text/html;charset=utf-8'}));
+    const w=window.open(blobUrl,'_blank');
+    if(!w){
+        const a=document.createElement('a');
+        a.href=blobUrl;
+        a.download='ficha_estudio.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(()=>URL.revokeObjectURL(blobUrl),12000);
+        alert('ℹ️ El navegador bloqueó la ventana emergente. Se ha descargado la ficha HTML para abrirla y guardarla como PDF.');
+        return;
     }
+    try{
+        w.onload=()=>{try{w.focus();setTimeout(()=>{try{w.print();}catch{}},250);}catch{}};
+    }catch{}
+    setTimeout(()=>URL.revokeObjectURL(blobUrl),60000);
 }
 
 function ordenarModulosPorPrioridad(){
@@ -1313,13 +1540,39 @@ function agregarMensajeChat(autor,html){
 }
 function enviarSugerencia(txt){document.getElementById('assistantInput').value=txt;enviarMensajeAsistente();}
 function mostrarAyudaAsistente(){
-    agregarMensajeChat('bot',`<div class="help-group"><div class="help-group-title">Comandos rápidos</div><div class="help-item"><strong>resumen</strong> · estado de tus categorías y media.</div><div class="help-item"><strong>agenda</strong> · próximas entregas y exámenes.</div><div class="help-item"><strong>plan de estudio de 5 días</strong> · reparto sugerido.</div><div class="help-item"><strong>recuerda X: Y</strong> / <strong>memoria</strong> · guardar y consultar notas.</div><div class="help-item"><strong>chiste</strong> · humor local sin repetición.</div><div class="help-item"><strong>adiós</strong> · despedida (te avisa si hay cambios sin guardar).</div></div>`);
+    agregarMensajeChat('bot',`<div class="help-group"><div class="help-group-title">Comandos disponibles</div><div class="help-item"><strong>"resumen"</strong>: Consulta tu promedio global.</div><div class="help-item"><strong>"consejo"</strong>: Diagnóstico táctico de notas y hábitos de estudio.</div><div class="help-item"><strong>"ánimo" / "mal"</strong>: Apoyo emocional profundo y motivación.</div><div class="help-item"><strong>"chiste"</strong>: Chistes variados sin repetir (24 opciones).</div><div class="help-item"><strong>"simular [nota]"</strong>: Calcula cómo variaría tu media global (Ej: <code>simular 8.5</code>).</div><div class="help-item"><strong>"simular [código] [nota]"</strong>: Calcula cómo variaría el promedio de una asignatura (Ej: <code>simular AW 9</code>).</div><div class="help-item"><strong>"limpiar"</strong>: Reinicia el chat.</div><div class="help-item"><strong>"agenda"</strong> / <strong>"plan de estudio"</strong> / <strong>"memoria"</strong> / <strong>"adiós"</strong>.</div></div>`);
 }
 
+const CHISTES_24=[
+    '¿Por qué el libro de matemáticas estaba triste? Porque tenía demasiados problemas.',
+    'Un programador entra a una cafetería y pide un café... y luego entra en un bucle infinito esperando la taza.',
+    '¿Qué le dice un bit a otro? Nos vemos en el bus.',
+    '¿Cuál es el colmo de un programador? No tener espacio ni para respirar en el disco.',
+    '—Doctor, tengo memoria de pez. —¿Desde cuándo? —¿Desde cuándo qué?',
+    '¿Por qué la variable se puso nerviosa? Porque tenía demasiados cambios de estado.',
+    '¿Qué hace una abeja en el gimnasio? ¡Zum-ba!',
+    'Estudiar con Pomodoro es como ir al gimnasio: al principio cuesta, luego pesa y al final agradeces haberlo hecho.',
+    '¿Por qué el calendario siempre está ocupado? Porque tiene los días contados.',
+    'Un JSON y un CSV entran a un bar: el JSON trae llaves y el CSV viene separado por comas.',
+    '—¿Qué hace un pez en el cine? —¡Nada!',
+    '¿Por qué los pájaros no usan Facebook? Porque ya tienen Twitter.',
+    '¿Qué le dice una impresora a otra? —¿Esa hoja es tuya o es impresión mía?',
+    'Si un café se enfría mientras estudias, no es un fallo: es una característica del modo concentración.',
+    '—¿Cuál es el café más peligroso del mundo? —El ex-preso.',
+    '¿Por qué el computador fue al médico? Porque tenía un virus y no se le quitaba con reiniciar.',
+    'El mejor momento para empezar a repasar fue ayer. El segundo mejor momento es antes de que salga el aviso del examen.',
+    '¿Qué hace una rata con una ametralladora? ¡Ra-ta-ta-ta-ta!',
+    '—Oye, ¿te sabes el chiste del perro? —No. —Pues se llamaba "Chiste".',
+    'Un hombre le dice a otro: "Tu perro muerde?". "No". Lo acaricia y le muerde. "Me dijiste que no mordía!" "Ese no es mi perro".',
+    '¿Cómo se llama un boomerang que no vuelve? Palo.',
+    '¿Qué le dice un cero a un ocho? ¡Qué cinturón más bonito!',
+    'El Wi-Fi y la motivación tienen algo en común: ambos desaparecen justo cuando más los necesitas.',
+    '¿Por qué los estudiantes de informática confunden Halloween con Navidad? Porque OCT 31 = DEC 25.'
+];
+
 const INTENCIONES_NLP=[
-    {id:'estres',palabras:['estres','estresado','estresada','agobiado','agobiada','ansiedad','saturado','saturada','no puedo mas','colapso'],respuesta:()=>'Respira 4 segundos, pausa 4 y suelta en 6. Elige <strong>una sola tarea</strong> de 15 minutos y activa el <strong>Pomodoro</strong>; no hace falta resolver todo hoy.'},
-    {id:'mal_dia',palabras:['mal dia','triste','cansado','cansada','agotado','agotada','desanimado','desanimada','frustrado','frustrada','bajon'],respuesta:()=>'Siento que estés teniendo un día pesado 💙. Hoy cumple con lo mínimo viable, guarda tu progreso si hiciste algo y deja el resto para mañana.'},
-    {id:'logro',palabras:['aprobe','aprobado','logre','consegui','excelente','sacar buena nota','bien hecho','por fin','genial dia'],respuesta:()=>'¡Qué buena noticia! 🎉 Tómate un minuto para celebrarlo y, si añadiste notas o eventos, acuérdate de marcarlo como <strong>Guardado</strong>.'}
+    {id:'estres',palabras:['estres','estresado','estresada','agobiado','agobiada','ansiedad','saturado','saturada','no puedo mas','colapso'],respuesta:()=>'Respira 4 segundos, mantén 4 y suelta en 6. Elige <strong>una sola tarea</strong> de 15 minutos y activa el <strong>Pomodoro</strong>; no hace falta resolverlo todo hoy.'},
+    {id:'logro',palabras:['aprobe','aprobado','logre','consegui','excelente','buena nota','bien hecho','por fin','genial dia'],respuesta:()=>'¡Qué buena noticia! Tómate un minuto para celebrarlo y, si añadiste notas o eventos, acuérdate de marcarlo como <strong>Guardado</strong>.'}
 ];
 
 function procesarRespuestaAsistente(raw){
@@ -1328,22 +1581,60 @@ function procesarRespuestaAsistente(raw){
     const norm=normSinTildes(msg);
     const now=Date.now();
 
+    if(/^limpiar(\s+chat)?$/.test(norm)){
+        const c=document.getElementById('assistantMessages');
+        if(c)c.innerHTML='';
+        return 'Chat reiniciado. ¿En qué te ayudo ahora?';
+    }
     if(/^(hola|buenas|hey|que tal|hola asistente)/.test(norm)){
         ultimoSaludoTs=now;
-        return elegirSinRepetir(['¡Hola! ¿En qué te echo una mano hoy? 😊','¡Buenas! Aquí estoy, dime qué necesitas.','¡Hola! ¿Revisamos notas, agenda o enfocamos un rato?'],'saludo');
+        return elegirSinRepetir(['¡Hola! ¿En qué te echo una mano hoy?','¡Buenas! Aquí estoy, dime qué necesitas.','¡Hola! ¿Revisamos notas, agenda o enfocamos un rato?'],'saludo');
     }
     if(/\b(adios|hasta luego|chao|nos vemos|me voy|cerrar)\b/.test(norm)){
         ultimaDespedidaTs=now;
         const hayDatos=(modulos.length>0||eventosCalendario.length>0);
         const avisoPendiente=(hayDatos&&cambiosSinGuardarArchivo)?'<br><br>⚠️ Tienes cambios marcados como <strong>No guardado</strong>. Exporta o vincula tu respaldo antes de cerrar.':'';
-        return elegirSinRepetir(['¡Hasta luego! Que vaya muy bien 👋','¡Nos vemos pronto! Cuídate.','¡Chao! Aquí sigo cuando vuelvas.'],'despedida')+avisoPendiente;
+        return elegirSinRepetir(['¡Hasta luego! Que vaya muy bien.','¡Nos vemos pronto! Cuídate.','¡Chao! Aquí sigo cuando vuelvas.'],'despedida')+avisoPendiente;
     }
     if(/\b(como estas|que tal estas)\b/.test(norm)){
-        return 'Funcionando al 100% en local y listo para ayudarte 😄. ¿Tú cómo vas?';
+        return 'Funcionando al 100% en local y listo para ayudarte. ¿Tú cómo vas?';
     }
     if(/\b(ayuda|comandos|que puedes hacer)\b/.test(norm)){
         mostrarAyudaAsistente();
-        return 'Te he dejado el índice de comandos arriba.';
+        return 'Te he dejado la lista completa de comandos arriba.';
+    }
+
+    const matchSimMod=msg.match(/^simular\s+([a-zA-Z0-9_-]+)\s+(\d+(?:[.,]\d+)?)$/i);
+    if(matchSimMod){
+        const cod=matchSimMod[1].toUpperCase();
+        const notaSim=parseFloat(matchSimMod[2].replace(',','.'));
+        if(isNaN(notaSim)||notaSim<0||notaSim>10)return 'Introduce una nota válida entre 0 y 10. Ej: <code>simular AW 9</code>.';
+        const mod=modulos.find(m=>m.id===cod);
+        if(!mod)return `No encontré la categoría <strong>${escaparHTML(cod)}</strong>. Códigos disponibles: ${modulos.map(m=>`<code>${escaparHTML(m.id)}</code>`).join(', ')||'ninguno'}.`;
+        const arr=notasCurso[cod]||[];
+        const actual=arr.length?calcularPromedioModulo(cod,arr).promedio:null;
+        const sim=calcularPromedioModulo(cod,[...arr,{val:notaSim,peso:1,tipo:'tareas'}]).promedio;
+        const diff=actual!==null?sim-actual:0;
+        return `🔮 <strong>Simulación en ${escaparHTML(cod)} (${escaparHTML(mod.nombre)})</strong> con un <strong>${notaSim.toFixed(2)}</strong>:<br>• Media actual: ${actual!==null?actual.toFixed(2):'Sin notas'}<br>• Media simulada: <strong>${sim.toFixed(2)}</strong>${actual!==null?` (${diff>=0?'+':''}${diff.toFixed(2)})`:''}`;
+    }
+
+    const matchSimGlobal=msg.match(/^simular\s+(\d+(?:[.,]\d+)?)$/i);
+    if(matchSimGlobal){
+        const notaSim=parseFloat(matchSimGlobal[1].replace(',','.'));
+        if(isNaN(notaSim)||notaSim<0||notaSim>10)return 'Introduce una nota válida entre 0 y 10. Ej: <code>simular 8.5</code>.';
+        if(!modulos.length)return 'Crea al menos una categoría para simular tu media global.';
+        let sumaAct=0,evalsAct=0,sumaSim=0,evalsSim=0;
+        modulos.forEach(m=>{
+            const arr=notasCurso[m.id]||[];
+            const rA=calcularPromedioModulo(m.id,arr);
+            if(rA.tieneNotas){sumaAct+=rA.promedio;evalsAct++;}
+            const rS=calcularPromedioModulo(m.id,[...arr,{val:notaSim,peso:1,tipo:'tareas'}]);
+            if(rS.tieneNotas){sumaSim+=rS.promedio;evalsSim++;}
+        });
+        const gAct=evalsAct?sumaAct/evalsAct:0;
+        const gSim=evalsSim?sumaSim/evalsSim:notaSim;
+        const diff=gSim-gAct;
+        return `🔮 <strong>Simulación global</strong> añadiendo un <strong>${notaSim.toFixed(2)}</strong>:<br>• Media actual: ${evalsAct?gAct.toFixed(2):'Sin notas'}<br>• Media simulada: <strong>${gSim.toFixed(2)}</strong> (${diff>=0?'+':''}${diff.toFixed(2)})`;
     }
 
     const matchRecuerda=msg.match(/^recuerda\s+([^:]+):\s*(.+)$/i);
@@ -1357,14 +1648,23 @@ function procesarRespuestaAsistente(raw){
         return '<strong>Memoria activa/referencia:</strong><br>'+mem.slice(-6).map(m=>`• <strong>${escaparHTML(m.k)}:</strong> ${escaparHTML(m.v)} <em>(${m.estado})</em>`).join('<br>');
     }
 
+    if(/\b(animo|mal|mal dia|triste|cansado|cansada|agotado|agotada|desanimado|desanimada|frustrado|frustrada|bajon)\b/.test(norm)){
+        return elegirSinRepetir([
+            'Siento que estés pasando un momento pesado. Un mal día no define tu capacidad ni tu esfuerzo. Hoy basta con dar un paso pequeño, descansar sin culpa y volver mañana con la mente más clara.',
+            'Sé que cuesta cuando el ánimo está bajo, pero no estás solo ni tienes que poder con todo hoy. Respira, haz lo mínimo que te dé tranquilidad y cuida de ti primero.',
+            'Cada progreso real tiene días grises. Date permiso para bajar el ritmo un rato; incluso avanzar un 1% hoy sigue siendo avanzar. ¡Ánimo, puedes con esto!'
+        ],'animo');
+    }
+
     for(const intent of INTENCIONES_NLP){
         if(intent.palabras.some(p=>norm.includes(p)))return intent.respuesta();
     }
 
     if(/\b(resumen|media|estado|notas)\b/.test(norm)){
         const media=document.getElementById('nota-global').textContent;
+        const ap=document.getElementById('modulos-aprobados').textContent;
         const est=document.getElementById('estado-global-txt').textContent;
-        return `📊 <strong>Media global:</strong> ${media} · ${escaparHTML(est)} · <strong>Categorías:</strong> ${modulos.length}.`;
+        return `📊 <strong>Resumen global:</strong><br>• Media global: <strong>${media}</strong><br>• Categorías superadas: <strong>${ap}</strong><br>• Estado: ${escaparHTML(est)}`;
     }
     if(/\b(agenda|entrega|entregas|examen|examenes|calendario)\b/.test(norm)){
         if(!eventosCalendario.length)return 'No tienes entregas ni exámenes agendados.';
@@ -1372,7 +1672,10 @@ function procesarRespuestaAsistente(raw){
     }
     if(/\b(consejo|prioridad|enfoque)\b/.test(norm)){
         const prio=ordenarModulosPorPrioridad()[0];
-        return prio?`🎯 Prioridad sugerida: <strong>${escaparHTML(prio.id)} (${escaparHTML(prio.nombre)})</strong>.`:'Añade categorías para calcular prioridades.';
+        const ses=(sesionesEstudioHoy.fecha===hoyISO()?sesionesEstudioHoy.cantidad:0);
+        if(!prio)return 'Añade categorías y notas para darte un diagnóstico táctico personalizado.';
+        const tip=prio.prom===null?'Aún no tiene notas; empieza con un bloque corto de estudio y registra tu primera práctica.':prio.prom<5?'Está por debajo del aprobado: prioriza ejercicios resueltos y repasa los fallos más frecuentes.':`Va bien (${prio.prom.toFixed(2)}), pero puedes subirla preparando el siguiente examen con un Pomodoro.`;
+        return `🎯 <strong>Diagnóstico táctico:</strong><br>• Prioridad #1: <strong>${escaparHTML(prio.id)} (${escaparHTML(prio.nombre)})</strong><br>• Hábito de hoy: ${ses} sesión(es) Pomodoro completada(s).<br>• Acción sugerida: ${tip}`;
     }
     if(/plan de estudio/.test(norm)){
         const dias=parseInt((norm.match(/(\d+)\s*dias?/)||[])[1],10)||5;
@@ -1385,25 +1688,15 @@ function procesarRespuestaAsistente(raw){
         return `⏱️ Temporizador ${temporizadorActivo?'iniciado':'pausado'} (${document.getElementById('timer-display').textContent}).`;
     }
     if(/\b(chiste|brom|rie|chistes)\b/.test(norm)){
-        return elegirSinRepetir([
-            '¿Por qué el libro de matemáticas estaba triste? Porque tenía demasiados problemas 😄.',
-            'Un bug entra a un bar... y el camarero dice: "No servimos recursión".',
-            '¿Qué le dice un bit a otro? Nos vemos en el bus.',
-            '¿Cuál es el colmo de un programador? No tener espacio ni para respirar en el disco.',
-            '—Doctor, tengo memoria de pez. —¿Desde cuándo? —¿Desde cuándo qué?',
-            '¿Por qué la variable se puso nerviosa? Porque tenía demasiados cambios de estado.',
-            '¿Qué hace una abeja en el gimnasio? ¡Zum-ba!',
-            'Estudiar con Pomodoro es como ir al gimnasio: al principio cuesta, luego duele un poco y al final agradeces haberlo hecho.',
-            '¿Por qué el calendario siempre está ocupado? Porque tiene los días contados.',
-            'Un archivo JSON y un CSV entran a un café; el JSON trae llaves y el CSV viene separado por comas.'
-        ],'chiste');
+        const chiste=elegirSinRepetir(CHISTES_24,'chiste');
+        return `<span>😂 <strong>Chiste:</strong> ${chiste}</span>`;
     }
 
     const memMatch=buscarEnMemoriaEvolutiva(msg);
     if(memMatch){
         return `🧠 Encontré algo relacionado (${Math.round(memMatch.similitud*100)}%): <strong>${escaparHTML(memMatch.dato.k)}</strong> → ${escaparHTML(memMatch.dato.v)}.`;
     }
-    return 'No he pillado del todo ese comando. Prueba con <strong>resumen</strong>, <strong>agenda</strong>, <strong>consejo</strong> o <strong>ayuda</strong>.';
+    return 'No he pillado del todo ese comando. Prueba con <strong>resumen</strong>, <strong>consejo</strong>, <strong>simular 8.5</strong> o <strong>ayuda</strong>.';
 }
 
 function enviarMensajeAsistente(){
