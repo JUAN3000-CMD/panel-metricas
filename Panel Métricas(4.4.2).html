@@ -454,7 +454,7 @@ function extraerConceptosConTildes(textoBruto, enfoque='', limit=7){
 function inferirTituloResumen(textoBruto, tituloActual=''){
     const limpio=sanearTextoEntradaSegura(textoBruto);
     const tActual=limpiarTextoPlano(tituloActual,90);
-    if(tActual&&!/^(tema adjunto|sin titulo|documento|texto)$/i.test(normSinTildes(tActual)))return tActual;
+    if(tActual&&!/^(tema adjunto|sin titulo|documento|texto)$/i.test(normSinTildes(tActual)))return tActual.replace(/\s*-\s*Diferencia clave.*$/i,'').trim();
     const lineas=limpio.split(/\n+/).map(l=>limpiarBulletInicial(l).replace(/^#+\s*/,'')).filter(Boolean);
     const candidato=lineas.find(l=>l.length>=8&&l.length<=95&&!/[.!?]$/.test(l))||lineas[0]||'';
     if(candidato){
@@ -482,99 +482,95 @@ function completarOracionHastaPunto(texto, maxLen=210){
 }
 
 function construirSintesisEstructurada(textoBruto, enfoque=''){
-    const limpio=sanearTextoEntradaSegura(textoBruto);
-    if(!limpio)return null;
-    const lineasBrutas=limpio.split(/\n+/).map(l=>l.trim()).filter(Boolean);
-    const primeraLineaNorm=normSinTildes(lineasBrutas[0]||'');
-    const esEncabezadoPrincipal=lineasBrutas.length>1&&(lineasBrutas[0].length<=120)&&!/[.!?]$/.test(lineasBrutas[0]);
-    const cuerpoSinTitulo=esEncabezadoPrincipal?lineasBrutas.slice(1).join('\n'):limpio;
+    const limpio = sanearTextoEntradaSegura(textoBruto);
+    if (!limpio) return null;
 
-    // 1) Detección dinámica de secciones por encabezados #/##/###/#### o líneas cortas tipo título
-    const secciones=[];
-    let seccionActual={titulo:'Introducción',lineas:[]};
-    for(let idx=0;idx<lineasBrutas.length;idx++){
-        const linea=lineasBrutas[idx];
-        const mdMatch=linea.match(/^#{1,4}\s+(.+)$/);
-        const lineaSinBullet=limpiarBulletInicial(linea);
-        const esTituloCorto=!mdMatch&&linea.length>=4&&linea.length<=85&&!/[.!?;:]$/.test(linea)&&!/^[-*•]/.test(linea)&&lineasBrutas.length>2;
-        if(mdMatch||esTituloCorto){
-            if(seccionActual.lineas.length)secciones.push(seccionActual);
-            const rawTit=limpiarTextoPlano((mdMatch?mdMatch[1]:lineaSinBullet),70);
-            seccionActual={titulo:rawTit||`Bloque ${secciones.length+1}`,lineas:[]};
-        }else{
-            seccionActual.lineas.push(linea);
+    const lineas = limpio.split(/\n+/).map(l => l.replace(/\r/g, '').trim()).filter(Boolean);
+    const esRuidoUI = (l) => /^(o\s+)?(haz clic|pulsa|abre|selecciona|cierra|guarda|siguiente|anterior)\b/i.test(l);
+    const esComandoODirectiva = (l) =>
+        /^(sudo|systemctl|chmod|chown|chroot|service|apt|ufw|ip|ss|curl|vsftpd)\b/i.test(l) ||
+        /^[a-z0-9_]+\s*=\s*(YES|NO|[a-z0-9_./-]+)$/i.test(l);
+    const esHeading = (l) =>
+        !esRuidoUI(l) && !esComandoODirectiva(l) && (
+            /^#{1,4}\s+/.test(l) ||
+            (/^[A-ZÁÉÍÓÚÑ0-9].{3,75}$/.test(l) && !/[.;:]$/.test(l))
+        );
+
+    // 1) Agrupar secciones y pegar pregunta + respuesta inmediata
+    const bloques = [];
+    let actual = { titulo: 'Conceptos generales', parrafos: [], comandos: [] };
+    let pendientePregunta = '';
+
+    for (const l of lineas) {
+        if (esRuidoUI(l)) continue;
+        if (esComandoODirectiva(l)) {
+            actual.comandos.push(limpiarTextoPlano(l, 120));
+            continue;
         }
-    }
-    if(seccionActual.lineas.length)secciones.push(seccionActual);
-
-    // 2) Segmentos limpios respetando oraciones completas
-    const segmentos=cuerpoSinTitulo
-        .split(/\n+/)
-        .flatMap(l=>l.trim()?l.trim().replace(/([.!?…]+)\s+(?=[A-ZÁÉÍÓÚÑ0-9¿¡])/g,'$1|').split('|'):[])
-        .map(s=>limpiarBulletInicial(s))
-        .filter(s=>{
-            if(s.length<12)return false;
-            const sn=normSinTildes(s);
-            if(esEncabezadoPrincipal&&primeraLineaNorm&&(sn===primeraLineaNorm||(primeraLineaNorm.includes(sn)&&sn.length>25)))return false;
-            return true;
-        });
-
-    const mitadEnfoque=enfoque+' '+limpio.slice(Math.floor(limpio.length*0.55));
-    const conceptos=extraerConceptosConTildes(mitadEnfoque,enfoque,6);
-    const totalSeg=segmentos.length;
-    const viñetas=[];
-
-    const conceptosStr=conceptos.length?conceptos.slice(0,6).join(', '):'sus ideas principales';
-    viñetas.push(`Panorama general — ${totalSeg} fragmentos · ${secciones.length} bloque(s) | Conceptos clave: ${conceptosStr}.`);
-
-    // 3) Si hay encabezados dinámicos, repartir hasta 5 bloques cubriendo inicio, centro y cierre
-    const seccionesConContenido=secciones.filter(sec=>sec.lineas.join(' ').trim().length>=14);
-    if(seccionesConContenido.length>=2){
-        let picks=[];
-        if(seccionesConContenido.length<=5){
-            picks=seccionesConContenido;
-        }else{
-            const n=seccionesConContenido.length;
-            const idxs=[0,Math.floor(n*0.25),Math.floor(n*0.5),Math.floor(n*0.75),n-1];
-            const uniq=[...new Set(idxs)];
-            picks=uniq.map(i=>seccionesConContenido[i]);
-        }
-        picks.forEach((sec,i)=>{
-            const textoSec=sec.lineas.join(' ');
-            const oracionesSec=textoSec.replace(/([.!?…]+)\s+/g,'$1|').split('|').map(x=>limpiarBulletInicial(x)).filter(x=>x.length>=12);
-            const elegida=oracionesSec[0]||textoSec;
-            const etiqueta=limpiarTextoPlano(sec.titulo,'').trim()||`Bloque ${i+1}`;
-            viñetas.push(`${etiqueta}: ${completarOracionHastaPunto(elegida,195)}`);
-        });
-    }else if(segmentos.length>=2){
-        const targetCount=Math.min(5,segmentos.length);
-        const indices=[];
-        for(let i=0;i<targetCount;i++){
-            if(i===targetCount-1){
-                indices.push(Math.max(0,Math.floor(segmentos.length*0.85)));
-            }else{
-                indices.push(Math.min(segmentos.length-1,Math.floor((i/(targetCount-1))*((segmentos.length-1)*0.8))));
+        if (esHeading(l)) {
+            const tituloLimpio = limpiarTextoPlano(l.replace(/^#{1,4}\s+/, ''), 75);
+            if (/\?\s*$/.test(tituloLimpio)) {
+                pendientePregunta = tituloLimpio;
+                continue;
             }
+            if (actual.parrafos.length || actual.comandos.length) bloques.push(actual);
+            actual = { titulo: tituloLimpio, parrafos: [], comandos: [] };
+            continue;
         }
-        const etiquetas=targetCount===5
-            ?['Inicio','Bloque 2','Bloque 3','Bloque 4','Cierre']
-            :['Inicio','Desarrollo','Bloque 3','Cierre'].slice(0,targetCount);
-        const usados=new Set();
-        indices.forEach((idx,pos)=>{
-            let realIdx=idx;
-            while(realIdx<segmentos.length&&usados.has(realIdx))realIdx++;
-            if(realIdx>=segmentos.length)realIdx=segmentos.length-1;
-            usados.add(realIdx);
-            const seg=segmentos[realIdx];
-            const etiqueta=etiquetas[pos]||`Bloque ${pos+1}`;
-            viñetas.push(`${etiqueta}: ${completarOracionHastaPunto(seg,195)}`);
-        });
-    }else{
-        viñetas.push(`Idea principal: ${completarOracionHastaPunto(limpio,240)}`);
-        if(conceptos.length)viñetas.push(`Conceptos destacados: ${conceptos.join(', ')}.`);
+        const textoLinea = limpiarBulletInicial(l);
+        if (pendientePregunta) {
+            actual.parrafos.push(`${pendientePregunta} ${textoLinea}`);
+            pendientePregunta = '';
+        } else {
+            actual.parrafos.push(textoLinea);
+        }
+    }
+    if (pendientePregunta) actual.parrafos.push(pendientePregunta);
+    if (actual.parrafos.length || actual.comandos.length) bloques.push(actual);
+
+    const fuente = bloques.filter(b => b.parrafos.join(' ').trim().length >= 20 || b.comandos.length);
+    if (!fuente.length) return null;
+
+    // 2) Frecuencia de términos + selección con cobertura (evita redundancia)
+    const freq = new Map();
+    extraerTokensLimpios(limpio).forEach(t => freq.set(t, (freq.get(t) || 0) + 1));
+
+    const conceptos = extraerConceptosConTildes(limpio, enfoque, 7);
+    const comandosUnicos = [...new Set(fuente.flatMap(b => b.comandos))].slice(0, 8);
+    const vistosTokens = new Set();
+
+    const oraciones = [];
+    const palabras = limpio.split(/\s+/).filter(Boolean).length;
+    oraciones.push(`Guía de estudio: ~${palabras} palabras · ${fuente.length} bloque(s) | Claves: ${(conceptos.slice(0, 5).join(', ') || 'resumen general')}.`);
+
+    fuente.slice(0, 4).forEach((b, i) => {
+        const candidatos = b.parrafos.join(' ').split(/(?<=[.!?…])\s+/).map(s => s.trim()).filter(s => s.length >= 20);
+        let mejor = candidatos[0] || b.comandos.join(' · ');
+        let mejorScore = -Infinity;
+
+        for (const cand of candidatos) {
+            const toks = extraerTokensLimpios(cand);
+            const novedad = toks.reduce((acc, t) => acc + (freq.get(t) || 0) * (vistosTokens.has(t) ? 0.25 : 1), 0);
+            const bonoDefinicion = /\b(permite|sirve|impide|requiere|evita|por defecto|consiste|diferencia|protocolo|puerto)\b/i.test(normSinTildes(cand)) ? 1.8 : 0;
+            const penalizacionCorta = toks.length < 5 ? -2 : 0;
+            const score = (novedad / Math.max(1, Math.sqrt(toks.length))) + bonoDefinicion + penalizacionCorta;
+            if (score > mejorScore) { mejorScore = score; mejor = cand; }
+        }
+
+        extraerTokensLimpios(mejor).forEach(t => vistosTokens.add(t));
+        const extraCmd = b.comandos.length ? ` [Cmd: ${b.comandos.slice(0, 2).join(' ; ')}]` : '';
+        oraciones.push(`${b.titulo || `Punto ${i + 1}`}: ${completarOracionHastaPunto(mejor, 220)}${extraCmd}`);
+    });
+
+    if (comandosUnicos.length && oraciones.length < MAX_ORACIONES_RESUMEN) {
+        oraciones.push(`Comandos y directivas: ${comandosUnicos.slice(0, 5).join(' | ')}.`);
     }
 
-    return{oraciones:viñetas.slice(0,MAX_ORACIONES_RESUMEN),conceptos,total:totalSeg||1};
+    return {
+        oraciones: oraciones.slice(0, MAX_ORACIONES_RESUMEN),
+        conceptos: [...new Set([...conceptos, ...comandosUnicos.map(c => c.split(/[\s=]/)[0].toUpperCase())])].slice(0, 7),
+        total: fuente.length
+    };
 }
 
 function analizarResumenExtractivo(fuenteBruta,enfoque=''){
@@ -1392,14 +1388,16 @@ function descargarResumenPDF(id){
 
     const cardsHTML=bloquesEstudio.map((b,idx)=>{
         const num=String(idx+1).padStart(2,'0');
+        const esPregunta=/\?\s*$/.test(b.titulo)||/\?\s*$/.test(b.cuerpo);
         const pregunta=preguntasRepaso[idx%preguntasRepaso.length];
+        const repasoHTML=esPregunta?'':`<div class="recall-prompt"><strong>Autoevaluación:</strong> ${escaparHTML(pregunta)}</div>`;
         return `<article class="study-card">
             <div class="card-head">
                 <span class="card-num">${num}</span>
                 <h2 class="card-title">${escaparHTML(b.titulo)}</h2>
             </div>
             <p class="card-body">${escaparHTML(b.cuerpo)}</p>
-            <div class="recall-prompt"><strong>Pregunta de repaso:</strong> ${escaparHTML(pregunta)}</div>
+            ${repasoHTML}
         </article>`;
     }).join('');
 
