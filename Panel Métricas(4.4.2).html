@@ -260,13 +260,14 @@
             </div>
         </div>
         <div class="about-pane" id="pane-support">
-            <p><strong>Estado del ciclo de vida:</strong> La rama <strong>v4.4.2</strong> cuenta con <strong>soporte activo</strong> dentro de la serie 4.4.x. Cuando se publique el salto a la futura rama <strong>4.5.x</strong>, podrás activar el aviso de fin de soporte desde tu <code>version.json</code> remoto con <code>eol: true</code> o <code>deprecated: true</code>.</p><p style="margin-top:8px;"><strong>Soporte:</strong> Aplicación estática sin backend propio. Los reportes usan Web3Forms con control antispam en cliente (no sustituye a un filtro en servidor).</p>
+            <p><strong>Estado del ciclo de vida:</strong> La versión <strong>v4.4.2</strong> cuenta con <strong>soporte activo</strong> dentro de la serie 4.4.x.</p>
+            <p style="margin-top:8px;"><strong>Soporte:</strong> Todos tus datos se almacenan de forma local en tu dispositivo. Puedes enviar valoraciones o reportar incidencias desde el botón <strong>⭐ Valorar</strong>.</p>
             <p style="margin-top:8px;"><strong>Cierre seguro:</strong> Si tienes cambios marcados como <strong>No guardado</strong>, el panel te avisa antes de cerrar o recargar.</p>
         </div>
         <div class="about-pane" id="pane-updates">
-            <p><strong>⚡ v4.4.2 (Seguridad reforzada):</strong> Validación estricta de URLs <code>https:</code> en enlaces remotos, revocación segura de URLs de Blob, generación de informes y resúmenes sin <code>document.write</code>, límite de tamaño en importación JSON y banco ampliado de chistes.</p>
-            <p style="margin-top:6px;"><strong>🛡️ v4.4.1:</strong> Auditoría de importación JSON + buscador manual de versión.</p>
-            <p style="margin-top:6px;"><strong>📱🖥️ v4.4.0:</strong> Navegación móvil inferior, áreas seguras y soporte PWA.</p>
+            <p><strong>⚡ v4.4.2:</strong> Mayor seguridad al abrir enlaces y archivos importados, generación más fiable de informes y resúmenes, y nuevos chistes en el asistente.</p>
+            <p style="margin-top:6px;"><strong>🛡️ v4.4.1:</strong> Comprobación de seguridad al importar copias de respaldo y búsqueda manual de nuevas versiones.</p>
+            <p style="margin-top:6px;"><strong>📱🖥️ v4.4.0:</strong> Navegación inferior adaptada a móviles y opción de instalar el panel como aplicación.</p>
         </div>
         <div class="about-pane" id="pane-license">
             <p><strong>Licencia MIT</strong> (uso libre, académico y comercial). Se proporciona "tal cual", sin garantía expresa ni implícita.</p>
@@ -868,8 +869,8 @@ function marcarCambiosSinGuardar(dirty=true){
 }
 function actualizarEstadoBotonGuardado(ok){if(ok)localStorage.setItem('smr_respaldo_creado','true');marcarCambiosSinGuardar(!ok);}
 function inicializarBienvenidaAleatoria(){const c=document.getElementById('assistantMessages');if(c&&!c.children.length)c.innerHTML=`<div class="msg bot">¡Hola! Qué alegría verte por aquí 😊 Soy tu <strong>Asistente Pro NLP (v${APP_INFO.version})</strong>. Pídeme <strong>ayuda</strong>, cuéntame cómo vas o usa los accesos rápidos.</div>`;}
-function cargarTemaInicial(){if(localStorage.getItem('smr_tema')==='dark'){document.body.setAttribute('data-theme','dark');document.getElementById('btn-theme').innerText='☀️ Tema';}}
-function alternarTema(){const d=document.body.getAttribute('data-theme')==='dark';document.body.toggleAttribute('data-theme',!d);localStorage.setItem('smr_tema',d?'light':'dark');document.getElementById('btn-theme').innerText=d?'🌙 Tema':'☀️ Tema';}
+function cargarTemaInicial(){const esOscuro=localStorage.getItem('smr_tema')==='dark';if(esOscuro){document.body.setAttribute('data-theme','dark');}else{document.body.removeAttribute('data-theme');}const btn=document.getElementById('btn-theme');if(btn)btn.innerText=esOscuro?'☀️ Tema':'🌙 Tema';}
+function alternarTema(){const d=document.body.getAttribute('data-theme')==='dark';if(d){document.body.removeAttribute('data-theme');}else{document.body.setAttribute('data-theme','dark');}localStorage.setItem('smr_tema',d?'light':'dark');const btn=document.getElementById('btn-theme');if(btn)btn.innerText=d?'🌙 Tema':'☀️ Tema';}
 function cargarEstadoInicial(){
     try{
         const gM=localStorage.getItem('smr_modulos_list');if(gM!==null)modulos=sanearModulos(JSON.parse(gM));
